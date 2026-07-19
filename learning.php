@@ -1,6 +1,20 @@
 <?php
-require_once 'config/constants.php';
-session_start();
+    require_once 'config/constants.php';
+    require_once 'config/db.php';
+
+    session_start();
+
+    $sql = "
+        SELECT
+            id,
+            class_name,
+            description
+        FROM classes
+        WHERE status = 'Active'
+        ORDER BY id ASC
+        ";
+
+    $result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -110,8 +124,10 @@ session_start();
         <div class="row g-4">
 
             <?php
-            for($i=1; $i<=12; $i++)
-            {
+                if(mysqli_num_rows($result) > 0)
+                {
+                    while($row = mysqli_fetch_assoc($result))
+                    {
             ?>
                 <div class="col-lg-3 col-md-4 col-sm-6">
 
@@ -122,33 +138,34 @@ session_start();
                             <i class="bi bi-mortarboard-fill class-icon"></i>
 
                             <h4 class="mt-3">
-                                Std <?php echo $i; ?>
+                                <?php echo htmlspecialchars($row['class_name']); ?>
                             </h4>
 
                             <p class="text-muted mb-2">
-                                Explore subjects, notes and learning materials.
+                                <?php echo htmlspecialchars($row['description']); ?>
                             </p>
 
                         </div>
 
                         <div class="card-footer card-footer-custom text-center">
 
-                            <a href="subjects.php?class=<?php echo $i; ?>"
-                               class="btn btn-primary">
+                            <a
+                                href="subjects.php?class_id=<?php echo $row['id']; ?>"
+                                class="btn btn-primary">
 
                                 Explore
 
                                 <i class="bi bi-arrow-right ms-1"></i>
 
                             </a>
-
                         </div>
 
                     </div>
 
                 </div>
             <?php
-            }
+                    }
+                }
             ?>
 
         </div>
