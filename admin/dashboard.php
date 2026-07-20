@@ -1,0 +1,297 @@
+<?php
+require_once '../config/constants.php';
+require_once '../config/db.php';
+
+session_start();
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Counts
+|--------------------------------------------------------------------------
+*/
+
+$class_count = 0;
+$subject_count = 0;
+$chapter_count = 0;
+$student_count = 0;
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM classes WHERE status='Active'"
+);
+$class_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM subjects WHERE status='Active'"
+);
+$subject_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM chapters WHERE status='Active'"
+);
+$chapter_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM students"
+);
+$student_count = mysqli_fetch_assoc($result)['total'];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="css/sidebar_design.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.main-content{
+    margin-left:250px;
+}
+
+.topbar{
+    background:#fff;
+    padding:15px 25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.dashboard-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.dashboard-card h2{
+    font-weight:700;
+}
+
+.quick-action{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.quick-action:hover{
+    transform:translateY(-5px);
+}
+
+.table-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<?php include 'static/admin_sidebar.php'; ?>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <!-- Top Bar -->
+
+    <div class="topbar d-flex justify-content-between">
+
+        <h4 class="mb-0">
+            Dashboard
+        </h4>
+
+        <div>
+            Welcome Admin
+        </div>
+
+    </div>
+
+    <div class="container-fluid p-4">
+
+        <!-- Stats -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body">
+
+                        <h6>Active Classes</h6>
+
+                        <h2 class="text-primary">
+                            <?php echo $class_count; ?>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body">
+
+                        <h6>Active Subjects</h6>
+
+                        <h2 class="text-success">
+                            <?php echo $subject_count; ?>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body">
+
+                        <h6>Active Chapters</h6>
+
+                        <h2 class="text-warning">
+                            <?php echo $chapter_count; ?>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body">
+
+                        <h6>Students</h6>
+
+                        <h2 class="text-danger">
+                            <?php echo $student_count; ?>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <h4 class="mb-3">
+            Quick Actions
+        </h4>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-3">
+                <a href="classes/add.php"
+                   class="btn btn-primary w-100 p-4 quick-action">
+                    + Add Class
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="subjects/add.php"
+                   class="btn btn-success w-100 p-4 quick-action">
+                    + Add Subject
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="chapters/add.php"
+                   class="btn btn-warning w-100 p-4 quick-action">
+                    + Add Chapter
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="tests/add.php"
+                   class="btn btn-danger w-100 p-4 quick-action">
+                    + Add Test
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Recent Students -->
+
+        <div class="card table-card">
+
+            <div class="card-header bg-white">
+
+                <h5 class="mb-0">
+                    Recent Student Registrations
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                        <tr>
+                            <th>SID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Added Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>SID000001</td>
+                            <td>Harsh Patel</td>
+                            <td>Std 6</td>
+                            <td>Today</td>
+                        </tr>
+
+                        <tr>
+                            <td>SID000002</td>
+                            <td>Rahul Shah</td>
+                            <td>Std 5</td>
+                            <td>Today</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
