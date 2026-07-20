@@ -1,20 +1,101 @@
 <?php
-require_once 'config/constants.php';
-session_start();
+    require_once 'config/constants.php';
+    require_once 'config/db.php';
 
-$class = $_GET['class'] ?? 10;
-$subject = $_GET['subject'] ?? 'Mathematics';
-$chapter = $_GET['chapter'] ?? 1;
+    session_start();
 
-/*
-|--------------------------------------------------------------------------
-| Demo Data
-|--------------------------------------------------------------------------
-*/
+    $class_id = (int)($_GET['class_id'] ?? 0);
+    $subject_id = (int)($_GET['subject_id'] ?? 0);
+    $chapter_id = (int)($_GET['chapter_id'] ?? 0);
+    $next_chapter_id = (int)($_GET['next_chapter_id'] ?? 0);
 
-$chapterTitle = "Chapter ".$chapter." : Real Numbers";
+    if($subject_id <= 0 || $chapter_id <= 0)
+    {
+        header("Location: learning.php");
+        exit;
+    }
 
-$videoUrl = "https://www.youtube.com/embed/deKVBpFy3TM?si=GWwTTRhpGQ4TU6FQ";
+    $sql = "
+    SELECT
+        s.id,
+        s.subject_name,
+        s.description,
+        c.class_name,
+        c.id AS class_id
+    FROM subjects s
+    INNER JOIN classes c
+        ON c.id = s.class_id
+    WHERE s.id = ?
+    AND s.status = 'Active'
+    LIMIT 1
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $subject_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+
+    $subject = mysqli_fetch_assoc($result);
+
+    if(!$subject)
+    {
+        die("Invalid Subject");
+    }
+
+    $sql = "
+    SELECT
+        id,
+        chapter_name,
+        description
+    FROM chapters
+    WHERE subject_id = ?
+    AND status = 'Active'
+    ORDER BY id ASC
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $subject_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $chapters_result = mysqli_stmt_get_result($stmt);
+
+    $sql = "
+    SELECT
+        id,
+        chapter_name,
+        description
+    FROM chapters
+    WHERE id = ?
+    AND status = 'Active'
+    LIMIT 1
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $chapter_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $chapter = mysqli_stmt_get_result($stmt)->fetch_assoc();
+
+    $videoUrl = "https://www.youtube.com/embed/deKVBpFy3TM?si=GWwTTRhpGQ4TU6FQ"; // Placeholder video URL, replace with actual video URL from database if available
 
 ?>
 
@@ -26,7 +107,7 @@ $videoUrl = "https://www.youtube.com/embed/deKVBpFy3TM?si=GWwTTRhpGQ4TU6FQ";
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
-    <?php echo $chapterTitle; ?> |
+    <?php echo $chapter['chapter_name']; ?> |
     <?php echo SITE_NAME; ?>
 </title>
 
@@ -122,12 +203,12 @@ body{
             <div class="col-md-8">
 
                 <h1 class="fw-bold">
-                    <?php echo $chapterTitle; ?>
+                    <?php echo htmlspecialchars($chapter['chapter_name']); ?>
                 </h1>
 
                 <p class="mb-0">
-                    Std <?php echo $class; ?> →
-                    <?php echo htmlspecialchars($subject); ?>
+                    <?php echo htmlspecialchars($subject['class_name']); ?> →
+                    <?php echo htmlspecialchars($subject['subject_name']); ?>
                 </p>
 
             </div>
@@ -376,13 +457,15 @@ body{
 
                     </h5>
 
-                    <?php for($i=1;$i<=10;$i++) { ?>
+                    <?php 
+                        foreach ($chapters_result as $chapter) {
+                    ?>
 
                         <div class="chapter-item">
 
-                            <a href="lesson.php?class=<?php echo $class; ?>&subject=<?php echo urlencode($subject); ?>&chapter=<?php echo $i; ?>">
+                            <a href="lesson.php?class_id=<?php echo $class_id; ?>&subject_id=<?php echo $subject_id; ?>&chapter_id=<?php echo $chapter['id']; ?>">
 
-                                Chapter <?php echo $i; ?>
+                                <?php echo htmlspecialchars($chapter['chapter_name']); ?>
 
                             </a>
 

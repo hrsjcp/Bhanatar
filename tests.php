@@ -1,4 +1,5 @@
 <?php
+header("Location: index.php");
 require_once 'config/constants.php';
 session_start();
 ?>

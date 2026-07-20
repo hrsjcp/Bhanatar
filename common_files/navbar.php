@@ -19,9 +19,9 @@
                     <a class="nav-link" href="learning.php">Learning</a>
                 </li>
 
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link" href="tests.php">Tests</a>
-                </li>
+                </li> -->
 
                 <li class="nav-item">
                     <a class="nav-link" href="login.php">Login</a>
