@@ -9,56 +9,56 @@
     <ul>
 
         <li>
-            <a href="dashboard.php">
+            <a href="<?php echo ADMIN_URL; ?>dashboard.php">
                 <i class="bi bi-speedometer2"></i>
                 Dashboard
             </a>
         </li>
 
         <li>
-            <a href="classes/list.php">
+            <a href="<?php echo ADMIN_URL; ?>classes/list.php">
                 <i class="bi bi-mortarboard"></i>
                 Classes
             </a>
         </li>
 
         <li>
-            <a href="subjects/list.php">
+            <a href="<?php echo ADMIN_URL; ?>subjects/list.php">
                 <i class="bi bi-book"></i>
                 Subjects
             </a>
         </li>
 
         <li>
-            <a href="chapters/list.php">
+            <a href="<?php echo ADMIN_URL; ?>chapters/list.php">
                 <i class="bi bi-journal-text"></i>
                 Chapters
             </a>
         </li>
 
         <li>
-            <a href="lessons/list.php">
+            <a href="<?php echo ADMIN_URL; ?>lessons/list.php">
                 <i class="bi bi-file-earmark-text"></i>
                 Lessons
             </a>
         </li>
 
         <li>
-            <a href="tests/list.php">
+            <a href="<?php echo ADMIN_URL; ?>tests/list.php">
                 <i class="bi bi-pencil-square"></i>
                 Tests
             </a>
         </li>
 
         <li>
-            <a href="students/list.php">
+            <a href="<?php echo ADMIN_URL; ?>students/list.php">
                 <i class="bi bi-people-fill"></i>
                 Students
             </a>
         </li>
 
         <li>
-            <a href="settings.php">
+            <a href="<?php echo ADMIN_URL; ?>settings.php">
                 <i class="bi bi-gear"></i>
                 Settings
             </a>
