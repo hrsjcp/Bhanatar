@@ -8,6 +8,10 @@
 
     define('SITE_NAME', 'LearnMe');
 
+    define('SITE_URL', 'http://localhost:8080/dashboard/LearnMe/');
+
+    define('ADMIN_URL', SITE_URL . 'admin/');
+
     /*
     |--------------------------------------------------------------------------
     | Database Configuration
