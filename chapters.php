@@ -16,31 +16,31 @@ $chapters = [
 
     [
         'id' => 1,
-        'title' => 'Chapter 1 : Real Numbers',
+        'title' => 'Real Numbers',
         'description' => 'Learn about natural numbers, integers, rational numbers and irrational numbers.'
     ],
 
     [
         'id' => 2,
-        'title' => 'Chapter 2 : Polynomials',
+        'title' => 'Polynomials',
         'description' => 'Introduction to polynomials, factors and algebraic expressions.'
     ],
 
     [
         'id' => 3,
-        'title' => 'Chapter 3 : Pair of Linear Equations',
+        'title' => 'Pair of Linear Equations',
         'description' => 'Solve linear equations using graphical and algebraic methods.'
     ],
 
     [
         'id' => 4,
-        'title' => 'Chapter 4 : Quadratic Equations',
+        'title' => 'Quadratic Equations',
         'description' => 'Understanding quadratic equations and their solutions.'
     ],
 
     [
         'id' => 5,
-        'title' => 'Chapter 5 : Arithmetic Progressions',
+        'title' => 'Arithmetic Progressions',
         'description' => 'Learn sequences, series and arithmetic progression formulas.'
     ]
 

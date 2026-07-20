@@ -1,8 +1,68 @@
 <?php
-require_once 'config/constants.php';
-session_start();
+    require_once 'config/constants.php';
+    require_once 'config/db.php';
 
-$class = isset($_GET['class']) ? (int)$_GET['class'] : 1;
+    session_start();
+
+    $class_id = (int)($_GET['class_id'] ?? 0);
+
+    if($class_id <= 0)
+    {
+        header("Location: learning.php");
+        exit;
+    }
+
+    $sql = "
+    SELECT *
+    FROM classes
+    WHERE id = ?
+    AND status = 'Active'
+    LIMIT 1
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $class_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $class_result = mysqli_stmt_get_result($stmt);
+
+    $class = mysqli_fetch_assoc($class_result);
+
+    if(!$class)
+    {
+        die("Invalid Class");
+    }
+
+    $sql = "
+    SELECT
+        id,
+        subject_name,
+        description,
+        icon,
+        color
+    FROM subjects
+    WHERE class_id = ?
+    AND status = 'Active'
+    ORDER BY subject_name ASC
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $class_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $subjects_result = mysqli_stmt_get_result($stmt);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -64,7 +124,7 @@ $class = isset($_GET['class']) ? (int)$_GET['class'] : 1;
     <div class="container text-center">
 
         <h1 class="fw-bold">
-            Standard <?php echo $class; ?>
+            <?php echo htmlspecialchars($class['class_name']); ?>
         </h1>
 
         <p class="lead mb-0">
@@ -88,71 +148,12 @@ $class = isset($_GET['class']) ? (int)$_GET['class'] : 1;
             </li>
 
             <li class="breadcrumb-item active">
-                Std <?php echo $class; ?>
+                <?php echo htmlspecialchars($class['class_name']); ?>
             </li>
         </ol>
     </nav>
 
 </div>
-
-<?php
-
-/*
-    Later this data will come from database.
-*/
-
-$subjects = [
-
-    [
-        'name' => 'Mathematics',
-        'icon' => 'bi-calculator',
-        'color' => 'primary'
-    ],
-
-    [
-        'name' => 'Science',
-        'icon' => 'bi-flask',
-        'color' => 'success'
-    ],
-
-    [
-        'name' => 'English',
-        'icon' => 'bi-book',
-        'color' => 'danger'
-    ],
-
-    [
-        'name' => 'Gujarati',
-        'icon' => 'bi-journal-text',
-        'color' => 'warning'
-    ],
-
-    [
-        'name' => 'Hindi',
-        'icon' => 'bi-translate',
-        'color' => 'secondary'
-    ],
-
-    [
-        'name' => 'Social Science',
-        'icon' => 'bi-globe-central-south-asia',
-        'color' => 'info'
-    ],
-
-    [
-        'name' => 'Sanskrit',
-        'icon' => 'bi-mortarboard',
-        'color' => 'dark'
-    ],
-
-    [
-        'name' => 'Computer',
-        'icon' => 'bi-laptop',
-        'color' => 'primary'
-    ]
-];
-
-?>
 
 <!-- Subjects -->
 <section class="py-5">
@@ -173,7 +174,12 @@ $subjects = [
 
         <div class="row g-4">
 
-            <?php foreach($subjects as $subject){ ?>
+            <?php 
+                if(mysqli_num_rows($subjects_result) > 0)
+                {
+                    while($subject = mysqli_fetch_assoc($subjects_result))
+                    {
+            ?>
 
                 <div class="col-lg-3 col-md-4 col-sm-6">
 
@@ -187,14 +193,14 @@ $subjects = [
                             </i>
 
                             <h5 class="mt-3">
-                                <?php echo $subject['name']; ?>
+                                <?php echo $subject['subject_name']; ?>
                             </h5>
 
                             <p class="text-muted small">
-                                Notes, Chapters, Videos & Practice Material
+                                <?php echo $subject['description']; ?>
                             </p>
 
-                            <a href="chapters.php?class=<?php echo $class; ?>&subject=<?php echo urlencode($subject['name']); ?>"
+                            <a href="chapters.php?class=<?php echo $class['id']; ?>&subject=<?php echo urlencode($subject['subject_name']); ?>"
                                class="btn btn-outline-<?php echo $subject['color']; ?>">
 
                                 View Chapters
@@ -207,7 +213,25 @@ $subjects = [
 
                 </div>
 
-            <?php } ?>
+            <?php
+                }
+            }
+            else
+                {
+            ?>
+            <div class="col-12">
+
+                <div class="alert alert-warning text-center">
+
+                    No subjects available for this class.
+
+                </div>
+
+            </div>
+
+            <?php
+            }
+            ?>
 
         </div>
 
