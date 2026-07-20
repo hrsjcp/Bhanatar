@@ -145,19 +145,16 @@
                                 <?php echo htmlspecialchars($row['description']); ?>
                             </p>
 
-                        </div>
-
-                        <div class="card-footer card-footer-custom text-center">
-
                             <a
                                 href="subjects.php?class_id=<?php echo $row['id']; ?>"
-                                class="btn btn-primary">
+                                class="btn btn-primary mt-2">
 
                                 Explore
 
                                 <i class="bi bi-arrow-right ms-1"></i>
 
                             </a>
+
                         </div>
 
                     </div>

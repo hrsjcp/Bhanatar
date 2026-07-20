@@ -8,6 +8,10 @@ CREATE TABLE subjects
 
     description VARCHAR(255) DEFAULT NULL,
 
+    icon VARCHAR(100) DEFAULT 'bi-book',
+
+    color VARCHAR(50) DEFAULT 'primary',
+
     status ENUM('Active','Inactive')
     DEFAULT 'Active',
 
