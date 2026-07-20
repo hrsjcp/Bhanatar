@@ -200,7 +200,7 @@
                                 <?php echo $subject['description']; ?>
                             </p>
 
-                            <a href="chapters.php?class=<?php echo $class['id']; ?>&subject=<?php echo urlencode($subject['subject_name']); ?>"
+                            <a href="chapters.php?class_id=<?php echo $class['id']; ?>&subject_id=<?php echo $subject['id']; ?>"
                                class="btn btn-outline-<?php echo $subject['color']; ?>">
 
                                 View Chapters
