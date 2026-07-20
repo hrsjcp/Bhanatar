@@ -1,50 +1,74 @@
 <?php
-require_once 'config/constants.php';
-session_start();
+    require_once 'config/constants.php';
+    require_once 'config/db.php';
 
-$class = isset($_GET['class']) ? (int)$_GET['class'] : 1;
-$subject = isset($_GET['subject']) ? $_GET['subject'] : 'Mathematics';
+    session_start();
 
-/*
-|--------------------------------------------------------------------------
-| Temporary Static Data
-| Later this will come from database
-|--------------------------------------------------------------------------
-*/
+    $class_id = (int)($_GET['class_id'] ?? 0);
+    $subject_id = (int)($_GET['subject_id'] ?? 0);
 
-$chapters = [
+    if($subject_id <= 0)
+    {
+        header("Location: learning.php");
+        exit;
+    }
 
-    [
-        'id' => 1,
-        'title' => 'Real Numbers',
-        'description' => 'Learn about natural numbers, integers, rational numbers and irrational numbers.'
-    ],
+    $sql = "
+    SELECT
+        s.id,
+        s.subject_name,
+        s.description,
+        c.class_name,
+        c.id AS class_id
+    FROM subjects s
+    INNER JOIN classes c
+        ON c.id = s.class_id
+    WHERE s.id = ?
+    AND s.status = 'Active'
+    LIMIT 1
+    ";
 
-    [
-        'id' => 2,
-        'title' => 'Polynomials',
-        'description' => 'Introduction to polynomials, factors and algebraic expressions.'
-    ],
+    $stmt = mysqli_prepare($conn, $sql);
 
-    [
-        'id' => 3,
-        'title' => 'Pair of Linear Equations',
-        'description' => 'Solve linear equations using graphical and algebraic methods.'
-    ],
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $subject_id
+    );
 
-    [
-        'id' => 4,
-        'title' => 'Quadratic Equations',
-        'description' => 'Understanding quadratic equations and their solutions.'
-    ],
+    mysqli_stmt_execute($stmt);
 
-    [
-        'id' => 5,
-        'title' => 'Arithmetic Progressions',
-        'description' => 'Learn sequences, series and arithmetic progression formulas.'
-    ]
+    $result = mysqli_stmt_get_result($stmt);
 
-];
+    $subject = mysqli_fetch_assoc($result);
+
+    if(!$subject)
+    {
+        die("Invalid Subject");
+    }
+
+    $sql = "
+    SELECT
+        id,
+        chapter_name,
+        description
+    FROM chapters
+    WHERE subject_id = ?
+    AND status = 'Active'
+    ORDER BY id ASC
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $subject_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $chapters_result = mysqli_stmt_get_result($stmt);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -53,7 +77,7 @@ $chapters = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
-    <?php echo htmlspecialchars($subject); ?> Chapters |
+    <?php echo htmlspecialchars($subject['subject_name']); ?> Chapters |
     <?php echo SITE_NAME; ?>
 </title>
 
@@ -121,11 +145,11 @@ body{
     <div class="container text-center">
 
         <h1 class="fw-bold">
-            <?php echo htmlspecialchars($subject); ?>
+            <?php echo htmlspecialchars($subject['subject_name']); ?>
         </h1>
 
         <p class="lead mb-0">
-            Standard <?php echo $class; ?> Learning Chapters
+            <?php echo $subject['class_name']; ?> <?php echo $subject['subject_name']; ?> Subject Learning Chapters
         </p>
 
     </div>
@@ -149,13 +173,13 @@ body{
             </li>
 
             <li class="breadcrumb-item">
-                <a href="subjects.php?class=<?php echo $class; ?>">
-                    Std <?php echo $class; ?>
+                <a href="subjects.php?class=<?php echo $subject['class_name']; ?>">
+                    <?php echo $subject['class_name']; ?>
                 </a>
             </li>
 
             <li class="breadcrumb-item active">
-                <?php echo htmlspecialchars($subject); ?>
+                <?php echo htmlspecialchars($subject['subject_name']); ?>
             </li>
 
         </ol>
@@ -184,7 +208,7 @@ body{
 
         <div class="row g-4">
 
-            <?php foreach($chapters as $chapter){ ?>
+            <?php foreach($chapters_result as $chapter){ ?>
 
                 <div class="col-lg-4 col-md-6">
 
@@ -197,7 +221,7 @@ body{
                             </div>
 
                             <h5 class="mt-4">
-                                <?php echo $chapter['title']; ?>
+                                <?php echo $chapter['chapter_name']; ?>
                             </h5>
 
                             <p class="text-muted">
@@ -205,7 +229,7 @@ body{
                             </p>
 
                             <a
-                                href="lesson.php?class=<?php echo $class; ?>&subject=<?php echo urlencode($subject); ?>&chapter=<?php echo $chapter['id']; ?>"
+                                href="lesson.php?class_id=<?php echo urlencode($subject['class_id']); ?>&subject_id=<?php echo urlencode($subject['id']); ?>&chapter_id=<?php echo $chapter['id']; ?>"
                                 class="btn btn-primary">
 
                                 <i class="bi bi-book me-1"></i>
