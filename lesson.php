@@ -7,7 +7,7 @@
     $class_id = (int)($_GET['class_id'] ?? 0);
     $subject_id = (int)($_GET['subject_id'] ?? 0);
     $chapter_id = (int)($_GET['chapter_id'] ?? 0);
-    $next_chapter_id = (int)($_GET['next_chapter_id'] ?? 0);
+    $next_chapter = [];
 
     if($subject_id <= 0 || $chapter_id <= 0)
     {
@@ -101,6 +101,7 @@
         lesson_no,
         lesson_title,
         short_description,
+        quick_notes,
         lesson_content,
         video_url,
         notes_file,
@@ -341,12 +342,7 @@ body{
                         </h4>
 
                         <div class="quick-note">
-
-                            Real Numbers include Rational Numbers
-                            and Irrational Numbers.
-                            Every integer is a rational number,
-                            but every rational number is not an integer.
-
+                            <?php echo $lesson['quick_notes']; ?>
                         </div>
 
                     </div>
@@ -369,28 +365,7 @@ body{
 
                         <div class="chapter-content">
 
-                            <p>
-                                Real numbers are all numbers that can be found
-                                on the number line. These include natural
-                                numbers, whole numbers, integers, rational
-                                numbers and irrational numbers.
-                            </p>
-
-                            <p>
-                                Rational numbers can be expressed in the
-                                form p/q where q ≠ 0.
-                            </p>
-
-                            <p>
-                                Irrational numbers cannot be represented
-                                as a simple fraction. Examples include
-                                √2, π and e.
-                            </p>
-
-                            <p>
-                                Understanding real numbers is the foundation
-                                of algebra and higher mathematics.
-                            </p>
+                            <?php echo $lesson['short_description']; ?>
 
                         </div>
 
@@ -428,7 +403,7 @@ body{
 
                                 <i class="bi bi-cloud-download"></i>
 
-                                Download PDF
+                                Lesson PDF
 
                             </a>
 

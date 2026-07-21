@@ -10,6 +10,8 @@ CREATE TABLE lessons
 
     short_description VARCHAR(500),
 
+    quick_notes TEXT,
+
     lesson_content LONGTEXT,
 
     video_url VARCHAR(500),
