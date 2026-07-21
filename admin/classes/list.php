@@ -11,12 +11,22 @@ SELECT
     description,
     status
 FROM classes
-ORDER BY id ASC
+ORDER BY id DESC
 ";
 
 $result = mysqli_query($conn, $sql);
 
 $class_count = mysqli_num_rows($result);
+
+$sql = "
+SELECT COUNT(*) AS total
+FROM classes
+WHERE status = 'Active'
+";
+
+$row = mysqli_fetch_assoc(mysqli_query($conn, $sql));
+
+$active_class_count = $row['total'];
 ?>
 
 <!DOCTYPE html>
@@ -104,21 +114,25 @@ body{
         <div class="row mb-4">
 
             <div class="col-md-4">
-
                 <div class="card count-card">
-
                     <div class="card-body">
-
                         <h6>Total Classes</h6>
-
                         <h2 class="text-primary">
                             <?php echo $class_count; ?>
                         </h2>
-
                     </div>
-
                 </div>
+            </div>
 
+            <div class="col-md-4">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Active Classes</h6>
+                        <h2 class="text-success">
+                            <?php echo $active_class_count; ?>
+                        </h2>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -367,6 +381,7 @@ document
     });
 
 });
+console.log(result);
 
 </script>
 
