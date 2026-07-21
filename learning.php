@@ -189,60 +189,7 @@
 
 </section>
 
-<!-- Information Section -->
-<section class="bg-white py-5">
-
-    <div class="container">
-
-        <div class="row text-center">
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-book-half text-primary fs-1"></i>
-
-                <h4 class="mt-3">
-                    Subjects
-                </h4>
-
-                <p class="text-muted">
-                    Learn subject-wise concepts in an organized way.
-                </p>
-
-            </div>
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-file-earmark-text text-success fs-1"></i>
-
-                <h4 class="mt-3">
-                    Notes
-                </h4>
-
-                <p class="text-muted">
-                    Download notes and study materials anytime.
-                </p>
-
-            </div>
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-play-circle text-danger fs-1"></i>
-
-                <h4 class="mt-3">
-                    Video Learning
-                </h4>
-
-                <p class="text-muted">
-                    Watch video lectures for better understanding.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+<?php include 'common_files/direct_access.php'; ?>
 
 <?php include 'common_files/footer.php'; ?>
 
