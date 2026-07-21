@@ -14,6 +14,7 @@ SELECT
     email,
     standard,
     reason_for_join,
+    status,
     added_date
 FROM students
 ORDER BY id DESC
@@ -22,6 +23,16 @@ ORDER BY id DESC
 $result = mysqli_query($conn, $sql);
 
 $student_count = mysqli_num_rows($result);
+
+$sql = "
+SELECT COUNT(*) AS total
+FROM students
+WHERE status = 'Active'
+";
+
+$row = mysqli_fetch_assoc(mysqli_query($conn, $sql));
+
+$active_student_count = $row['total'];
 
 ?>
 
@@ -139,23 +150,25 @@ body{
         <div class="row mb-4">
 
             <div class="col-md-4">
-
                 <div class="card count-card">
-
                     <div class="card-body">
-
                         <h6>Total Students</h6>
-
-                        <h2 class="text-info">
-
+                        <h2 class="text-primary">
                             <?php echo $student_count; ?>
-
                         </h2>
-
                     </div>
-
                 </div>
+            </div>
 
+            <div class="col-md-4">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Active Students</h6>
+                        <h2 class="text-success">
+                            <?php echo $active_student_count; ?>
+                        </h2>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -215,6 +228,8 @@ body{
                                 <th>Standard</th>
 
                                 <th>Reason</th>
+
+                                <th>Status</th>
 
                                 <th>Added Date</th>
 
@@ -307,6 +322,27 @@ body{
                                     );
                                     ?>
 
+                                </td>
+
+                                <td>
+                                    <?php
+                                    if($row['status'] == 'Active')
+                                    {
+                                    ?>
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    <?php
+                                    }
+                                    else
+                                    {
+                                    ?>
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+                                    <?php
+                                    }
+                                    ?>
                                 </td>
 
                                 <td>

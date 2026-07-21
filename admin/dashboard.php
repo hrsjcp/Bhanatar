@@ -35,7 +35,7 @@ $chapter_count = mysqli_fetch_assoc($result)['total'];
 
 $result = mysqli_query(
     $conn,
-    "SELECT COUNT(*) total FROM students"
+    "SELECT COUNT(*) total FROM students WHERE status='Active'"
 );
 $student_count = mysqli_fetch_assoc($result)['total'];
 ?>
@@ -186,7 +186,7 @@ body{
 
                     <div class="card-body">
 
-                        <h6>Students</h6>
+                        <h6>Active Students</h6>
 
                         <h2 class="text-danger">
                             <?php echo $student_count; ?>
