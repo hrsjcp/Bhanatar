@@ -36,19 +36,19 @@
             </a>
         </li>
 
-        <li>
+        <!-- <li>
             <a href="<?php echo ADMIN_URL; ?>lessons/list.php">
                 <i class="bi bi-file-earmark-text"></i>
                 Lessons
             </a>
-        </li>
+        </li> -->
 
-        <li>
+        <!-- <li>
             <a href="<?php echo ADMIN_URL; ?>tests/list.php">
                 <i class="bi bi-pencil-square"></i>
                 Tests
             </a>
-        </li>
+        </li> -->
 
         <li>
             <a href="<?php echo ADMIN_URL; ?>students/list.php">
