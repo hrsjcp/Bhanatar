@@ -244,7 +244,24 @@ body{
 
                 </div>
 
-            <?php } ?>
+            <?php }
+                if(mysqli_num_rows($chapters_result) == 0)
+                {
+            ?>
+            <div class="col-12">
+
+                <div class="alert alert-warning text-center">
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                    No chapters available for this subject.
+
+                </div>
+
+            </div>
+            <?php
+                }
+            ?>
 
         </div>
 

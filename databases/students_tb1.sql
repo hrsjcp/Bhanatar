@@ -16,5 +16,8 @@ CREATE TABLE students
 
     reason_for_join TEXT,
 
+    status ENUM('Active','Suspended')
+    DEFAULT 'Active',
+
     added_date DATETIME NOT NULL
 );

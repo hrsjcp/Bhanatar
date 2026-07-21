@@ -493,7 +493,7 @@ body{
 
             <!-- Subject Progress -->
 
-            <div class="card lesson-sidebar-card mb-4">
+            <!-- <div class="card lesson-sidebar-card mb-4">
 
                 <div class="card-body text-center">
 
@@ -513,7 +513,7 @@ body{
 
                 </div>
 
-            </div>
+            </div> -->
 
             <!-- Next Chapter -->
 

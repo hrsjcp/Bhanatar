@@ -160,10 +160,28 @@
                     </div>
 
                 </div>
-            <?php
+                <?php
+                        }   
                     }
+                    else
+                    {
+                ?>
+
+                    <div class="col-12">
+
+                        <div class="alert alert-warning text-center shadow-sm">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            No classes available at the moment.
+
+                        </div>
+
+                    </div>
+
+                <?php
                 }
-            ?>
+                ?>
 
         </div>
 
