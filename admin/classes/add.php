@@ -268,21 +268,11 @@ body{
                                     name="status"
                                     class="form-select">
 
-                                    <option value="Active"
-                                        <?php
-                                        echo (($_POST['status'] ?? '') == 'Active')
-                                            ? 'selected'
-                                            : '';
-                                        ?>>
+                                    <option value="Active">
                                         Active
                                     </option>
 
-                                    <option value="Inactive"
-                                        <?php
-                                        echo (($_POST['status'] ?? '') == 'Inactive')
-                                            ? 'selected'
-                                            : '';
-                                        ?>>
+                                    <option value="Inactive" selected>
                                         Inactive
                                     </option>
 

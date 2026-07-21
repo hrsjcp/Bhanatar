@@ -11,7 +11,7 @@ SELECT
     description,
     status
 FROM classes
-ORDER BY id ASC
+ORDER BY id DESC
 ";
 
 $result = mysqli_query($conn, $sql);

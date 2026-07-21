@@ -15,8 +15,7 @@ SELECT
 FROM subjects s
 INNER JOIN classes c
     ON c.id = s.class_id
-ORDER BY c.class_name ASC,
-         s.subject_name ASC
+ORDER BY s.id DESC
 ";
 
 $result = mysqli_query($conn, $sql);

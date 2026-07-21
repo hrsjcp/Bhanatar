@@ -223,6 +223,8 @@
 
                 <div class="alert alert-warning text-center">
 
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
                     No subjects available for this class.
 
                 </div>
