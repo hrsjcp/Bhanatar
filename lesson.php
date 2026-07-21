@@ -7,7 +7,7 @@
     $class_id = (int)($_GET['class_id'] ?? 0);
     $subject_id = (int)($_GET['subject_id'] ?? 0);
     $chapter_id = (int)($_GET['chapter_id'] ?? 0);
-    $next_chapter_id = (int)($_GET['next_chapter_id'] ?? 0);
+    $next_chapter = [];
 
     if($subject_id <= 0 || $chapter_id <= 0)
     {
@@ -95,7 +95,34 @@
 
     $chapter = mysqli_stmt_get_result($stmt)->fetch_assoc();
 
-    $videoUrl = "https://www.youtube.com/embed/deKVBpFy3TM?si=GWwTTRhpGQ4TU6FQ"; // Placeholder video URL, replace with actual video URL from database if available
+    $sql = "
+    SELECT
+        id,
+        lesson_no,
+        lesson_title,
+        short_description,
+        quick_notes,
+        lesson_content,
+        video_url,
+        notes_file,
+        pdf_file
+    FROM lessons
+    WHERE chapter_id = ?
+    AND status = 'Active'
+    ORDER BY lesson_no ASC
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "i",
+        $chapter_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $lessons_result = mysqli_stmt_get_result($stmt); // Placeholder video URL, replace with actual video URL from database if available
 
 ?>
 
@@ -218,7 +245,7 @@ body{
                 <div class="text-md-end">
 
                     <span class="badge bg-success p-2">
-                        Learning Mode
+                        Learning
                     </span>
 
                 </div>
@@ -266,145 +293,132 @@ body{
                 </div>
 
             </div> -->
+            <?php
+                if(mysqli_num_rows($lessons_result) > 0)
+                    {
+                        while($lesson = mysqli_fetch_assoc($lessons_result))
+                        {
+            ?>
 
-            <!-- Video -->
+                <!-- Video -->
 
-            <div class="card lesson-card mb-4">
+                <div class="card lesson-card mb-4">
 
-                <div class="card-body">
+                    <div class="card-body">
 
-                    <h4 class="section-title">
+                        <h4 class="section-title">
 
-                        <i class="bi bi-play-circle-fill text-danger"></i>
+                            <i class="bi bi-play-circle-fill text-danger"></i>
 
-                        Video Lecture
+                            Video Lecture
 
-                    </h4>
+                        </h4>
 
-                    <div class="ratio ratio-16x9 video-frame">
+                        <div class="ratio ratio-16x9 video-frame">
 
-                        <iframe
-                            src="<?php echo $videoUrl; ?>"
-                            allowfullscreen>
-                        </iframe>
+                            <iframe
+                                src="<?php echo htmlspecialchars($lesson['video_url']); ?>"
+                                allowfullscreen>
+                            </iframe>
 
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Quick Notes -->
-
-            <div class="card lesson-card mb-4">
-
-                <div class="card-body">
-
-                    <h4 class="section-title">
-
-                        <i class="bi bi-lightbulb-fill text-warning"></i>
-
-                        Quick Notes
-
-                    </h4>
-
-                    <div class="quick-note">
-
-                        Real Numbers include Rational Numbers
-                        and Irrational Numbers.
-                        Every integer is a rational number,
-                        but every rational number is not an integer.
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Quick Notes -->
 
-            <!-- Learning Content -->
+                <div class="card lesson-card mb-4">
 
-            <div class="card lesson-card mb-4">
+                    <div class="card-body">
 
-                <div class="card-body">
+                        <h4 class="section-title">
 
-                    <h4 class="section-title">
+                            <i class="bi bi-lightbulb-fill text-warning"></i>
 
-                        <i class="bi bi-book-fill text-primary"></i>
+                            Quick Notes
 
-                        Chapter Explanation
+                        </h4>
 
-                    </h4>
-
-                    <div class="chapter-content">
-
-                        <p>
-                            Real numbers are all numbers that can be found
-                            on the number line. These include natural
-                            numbers, whole numbers, integers, rational
-                            numbers and irrational numbers.
-                        </p>
-
-                        <p>
-                            Rational numbers can be expressed in the
-                            form p/q where q ≠ 0.
-                        </p>
-
-                        <p>
-                            Irrational numbers cannot be represented
-                            as a simple fraction. Examples include
-                            √2, π and e.
-                        </p>
-
-                        <p>
-                            Understanding real numbers is the foundation
-                            of algebra and higher mathematics.
-                        </p>
+                        <div class="quick-note">
+                            <?php echo $lesson['quick_notes']; ?>
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Learning Content -->
 
-            <!-- Resources -->
+                <div class="card lesson-card mb-4">
 
-            <div class="card lesson-card mb-4">
+                    <div class="card-body">
 
-                <div class="card-body">
+                        <h4 class="section-title">
 
-                    <h4 class="section-title">
+                            <i class="bi bi-book-fill text-primary"></i>
 
-                        <i class="bi bi-download"></i>
+                            Chapter Explanation
 
-                        Study Resources
+                        </h4>
 
-                    </h4>
+                        <div class="chapter-content">
 
-                    <div class="d-flex flex-wrap gap-3">
+                            <?php echo $lesson['short_description']; ?>
 
-                        <a href="#"
-                           class="btn btn-outline-primary action-btn">
-
-                            <i class="bi bi-file-earmark-pdf"></i>
-
-                            Download Notes
-
-                        </a>
-
-                        <a href="#"
-                           class="btn btn-outline-success action-btn">
-
-                            <i class="bi bi-cloud-download"></i>
-
-                            Download PDF
-
-                        </a>
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Resources -->
+
+                <div class="card lesson-card mb-4">
+
+                    <div class="card-body">
+
+                        <h4 class="section-title">
+
+                            <i class="bi bi-download"></i>
+
+                            Study Resources
+
+                        </h4>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <a href="#"
+                            class="btn btn-outline-primary action-btn">
+
+                                <i class="bi bi-file-earmark-pdf"></i>
+
+                                Download Notes
+
+                            </a>
+
+                            <a href="#"
+                            class="btn btn-outline-success action-btn">
+
+                                <i class="bi bi-cloud-download"></i>
+
+                                Lesson PDF
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php } } else { ?>
+
+                <div class="alert alert-warning">
+                    No lessons available for this chapter.
+                </div>
+            <?php } ?>
 
             <!-- Practice -->
 
