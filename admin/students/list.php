@@ -325,24 +325,11 @@ body{
                                 </td>
 
                                 <td>
-                                    <?php
-                                    if($row['status'] == 'Active')
-                                    {
-                                    ?>
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    <?php
-                                    }
-                                    else
-                                    {
-                                    ?>
-                                        <span class="badge bg-danger">
-                                            Inactive
-                                        </span>
-                                    <?php
-                                    }
-                                    ?>
+                                    <?php if($row['status'] == 'Active') { ?>
+                                        <span class="badge bg-success">Active</span>
+                                    <?php } else { ?>
+                                        <span class="badge bg-danger">Inactive</span>
+                                    <?php } ?>
                                 </td>
 
                                 <td>

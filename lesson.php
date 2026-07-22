@@ -302,30 +302,37 @@ body{
 
                 <!-- Video -->
 
-                <div class="card lesson-card mb-4">
+                <?php
+                    if(!empty(trim($lesson['video_url']))) {
+                ?>
+                    <div class="card lesson-card mb-4">
 
-                    <div class="card-body">
+                        <div class="card-body">
 
-                        <h4 class="section-title">
+                            <h4 class="section-title">
 
-                            <i class="bi bi-play-circle-fill text-danger"></i>
+                                <i class="bi bi-play-circle-fill text-danger"></i>
 
-                            Video Lecture
+                                Video Lecture
 
-                        </h4>
+                            </h4>
 
-                        <div class="ratio ratio-16x9 video-frame">
+                            <div class="ratio ratio-16x9 video-frame">
 
-                            <iframe
-                                src="<?php echo htmlspecialchars($lesson['video_url']); ?>"
-                                allowfullscreen>
-                            </iframe>
+                                <iframe
+                                    src="<?php echo htmlspecialchars($lesson['video_url']); ?>"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                <?php
+                    }
+                ?>
 
                 <!-- Quick Notes -->
 
@@ -373,6 +380,10 @@ body{
 
                 </div>
 
+                <?php 
+                    if(!empty(trim($lesson['notes_file'])) || !empty(trim($lesson['pdf_file']))) {
+                ?>
+
                 <!-- Resources -->
 
                 <div class="card lesson-card mb-4">
@@ -389,31 +400,28 @@ body{
 
                         <div class="d-flex flex-wrap gap-3">
 
-                            <a href="#"
-                            class="btn btn-outline-primary action-btn">
-
-                                <i class="bi bi-file-earmark-pdf"></i>
-
-                                Download Notes
-
-                            </a>
-
-                            <a href="#"
-                            class="btn btn-outline-success action-btn">
-
-                                <i class="bi bi-cloud-download"></i>
-
-                                Lesson PDF
-
-                            </a>
-
+                            <?php if(!empty(trim($lesson['notes_file']))) { ?>
+                                <a href="#"
+                                    class="btn btn-outline-primary action-btn">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                    Download Notes
+                                </a>
+                            <?php }
+                                if(!empty(trim($lesson['pdf_file']))) {
+                            ?>
+                                <a href="#"
+                                    class="btn btn-outline-success action-btn">
+                                    <i class="bi bi-cloud-download"></i>
+                                    Lesson PDF
+                                </a>
+                            <?php } ?>
                         </div>
 
                     </div>
 
                 </div>
 
-            <?php } } else { ?>
+            <?php } } } else { ?>
 
                 <div class="alert alert-warning">
                     No lessons available for this chapter.
