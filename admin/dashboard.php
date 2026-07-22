@@ -38,6 +38,29 @@ $result = mysqli_query(
     "SELECT COUNT(*) total FROM students WHERE status='Active'"
 );
 $student_count = mysqli_fetch_assoc($result)['total'];
+
+/*
+|--------------------------------------------------------------------------
+| Recent Students
+|--------------------------------------------------------------------------
+*/
+
+$student_sql = "
+SELECT
+    student_id,
+    name,
+    standard,
+    status,
+    added_date
+FROM students
+ORDER BY id DESC
+LIMIT 10
+";
+
+$student_result = mysqli_query(
+    $conn,
+    $student_sql
+);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -260,37 +283,68 @@ body{
                             <th>SID</th>
                             <th>Name</th>
                             <th>Class</th>
+                            <th>Status</th>
                             <th>Added Date</th>
                         </tr>
 
                     </thead>
 
                     <tbody>
+                        <?php
+                        if(mysqli_num_rows($student_result) > 0)
+                        {
+                            while($student = mysqli_fetch_assoc($student_result))
+                            {
+                        ?>
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        <?php echo htmlspecialchars($student['student_id']); ?>
+                                    </span>
+                                </td>
 
-                        <tr>
-                            <td>SID000001</td>
-                            <td>Harsh Patel</td>
-                            <td>Std 6</td>
-                            <td>Today</td>
-                        </tr>
+                                <td>
+                                    <?php echo htmlspecialchars($student['name']); ?>
+                                </td>
 
-                        <tr>
-                            <td>SID000002</td>
-                            <td>Rahul Shah</td>
-                            <td>Std 5</td>
-                            <td>Today</td>
-                        </tr>
+                                <td>
+                                    <?php echo htmlspecialchars($student['standard']); ?>
+                                </td>
 
+                                <td>
+                                    <?php if($student['status'] == 'Active') { ?>
+                                        <span class="badge bg-success">Active</span>
+                                    <?php } else { ?>
+                                        <span class="badge bg-danger">Inactive</span>
+                                    <?php } ?>
+                                </td>
+
+                                <td>
+                                    <?php echo date(
+                                        "d M Y",
+                                        strtotime(
+                                            $student['added_date']
+                                        )
+                                    ); ?>
+                                </td>
+                            </tr>
+                        <?php
+                            }
+                        }
+                        else
+                        {
+                        ?>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">
+                                    No students registered yet.
+                                </td>
+                            </tr>
+                        <?php } ?>
                     </tbody>
-
                 </table>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 </body>
