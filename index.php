@@ -1,6 +1,6 @@
 <?php
     require_once 'config/constants.php';
-    session_start();
+    require_once 'common_files/auth_admin.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

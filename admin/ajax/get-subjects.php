@@ -1,6 +1,7 @@
 <?php
-
 require_once '../../config/db.php';
+require_once '../../common_files/auth_admin.php';
+requireAdmin();
 
 $class_id = (int)(
     $_GET['class_id'] ?? 0
