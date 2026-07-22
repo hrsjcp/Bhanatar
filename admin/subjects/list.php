@@ -197,7 +197,7 @@ body{
                     <div class="col-md-6 text-end">
 
                         <a href="add.php"
-                           class="btn btn-success">
+                           class="btn btn-primary">
 
                             <i class="bi bi-plus-circle"></i>
 

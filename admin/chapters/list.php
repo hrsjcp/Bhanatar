@@ -203,7 +203,7 @@ body{
 
                         <a
                             href="add.php"
-                            class="btn btn-warning">
+                            class="btn btn-primary">
 
                             <i class="bi bi-plus-circle"></i>
 
