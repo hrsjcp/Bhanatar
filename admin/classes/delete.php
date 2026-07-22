@@ -72,7 +72,6 @@ if(!$class)
 $sql = "
 DELETE FROM classes
 WHERE id = ?
-LIMIT 1
 ";
 
 $stmt = mysqli_prepare(
