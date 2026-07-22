@@ -1,9 +1,7 @@
 <?php
-
 require_once 'config/constants.php';
 require_once 'config/db.php';
-
-session_start();
+require_once 'common_files/auth_admin.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -344,6 +342,8 @@ body{
     <?php } ?>
 
 </div>
+
+<?php include 'common_files/direct_access.php' ?>
 
 <?php include 'common_files/footer.php'; ?>
 

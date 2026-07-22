@@ -1,6 +1,6 @@
 <?php
     require_once 'config/constants.php';
-    session_start();
+    require_once 'common_files/auth_admin.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -124,7 +124,7 @@
                             your performance.
                         </p>
 
-                        <a href="tests.php" class="btn btn-success">
+                        <a href="tests.php" class="btn btn-success disabled">
                             View Tests
                         </a>
 

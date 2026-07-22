@@ -23,7 +23,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
     }
     else
     {
-        // Check Email
         $sql = "SELECT id FROM students WHERE email = ? LIMIT 1";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "s", $email);
@@ -36,7 +35,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         }
         else
         {
-            // Check Mobile
             $sql = "SELECT id FROM students WHERE mobile_number = ? LIMIT 1";
             $stmt = mysqli_prepare($conn, $sql);
             mysqli_stmt_bind_param($stmt, "s", $mobile_number);
@@ -49,82 +47,40 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
             }
             else
             {
-                $hashed_password = password_hash(
-                    $password,
-                    PASSWORD_DEFAULT
-                );
-
+                $hashed_password = password_hash($password,PASSWORD_DEFAULT);
                 $added_date = date('Y-m-d H:i:s');
 
-                $sql = "
-                INSERT INTO students
-                (
-                    student_id,
-                    name,
-                    mobile_number,
-                    email,
-                    standard,
-                    password,
-                    reason_for_join,
-                    added_date
-                )
-                VALUES
-                (
-                    '',
-                    ?, ?, ?, ?, ?, ?, ?
-                )
-                ";
+                $sql = "INSERT INTO students
+                (student_id,name,mobile_number,email,standard,password,reason_for_join,added_date)
+                VALUES('',?,?,?,?,?,?,?)";
 
                 $stmt = mysqli_prepare($conn, $sql);
 
                 mysqli_stmt_bind_param(
-                    $stmt,
-                    "sssssss",
-                    $name,
-                    $mobile_number,
-                    $email,
-                    $standard,
-                    $hashed_password,
-                    $reason_for_join,
-                    $added_date
+                    $stmt,"sssssss",
+                    $name,$mobile_number,$email,$standard,
+                    $hashed_password,$reason_for_join,$added_date
                 );
 
                 if(mysqli_stmt_execute($stmt))
                 {
                     $id = mysqli_insert_id($conn);
 
-                    $generated_student_id =
-                        'SID' .
-                        str_pad(
-                            $id,
-                            6,
-                            '0',
-                            STR_PAD_LEFT
-                        );
+                    $generated_student_id = 'SID' . str_pad($id,6,'0',STR_PAD_LEFT);
 
-                    $sql = "
-                    UPDATE students
-                    SET student_id = ?
-                    WHERE id = ?
-                    ";
-
-                    $stmt2 = mysqli_prepare($conn, $sql);
-
-                    mysqli_stmt_bind_param(
-                        $stmt2,
-                        "si",
-                        $generated_student_id,
-                        $id
+                    $stmt2 = mysqli_prepare(
+                        $conn,
+                        "UPDATE students SET student_id=? WHERE id=?"
                     );
 
+                    mysqli_stmt_bind_param($stmt2,"si",$generated_student_id,$id);
                     mysqli_stmt_execute($stmt2);
 
                     $success = true;
                 }
                 else
                 {
-                    $_SESSION['error'] =
-                        "Registration failed. Please try again.";
+                    $_SESSION['error'] = "Registration failed. Please try again.";
                 }
             }
         }
@@ -136,439 +92,233 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Student Registration | <?php echo SITE_NAME; ?></title>
+<title>Register | <?php echo SITE_NAME; ?></title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
-
 body{
-    background:#f4f6f9;
-}
-
-.page-header{
+    min-height:100vh;
     background:linear-gradient(135deg,#1e2023,#0a58ca);
-    color:#fff;
-    padding:60px 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
 }
-
 .register-card{
     border:none;
     border-radius:20px;
-    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
-
-.section-title{
-    font-weight:700;
+.left-panel{
+    background:linear-gradient(135deg,#0a58ca,#052c65);
+    color:#fff;
+    padding:50px;
+    height:100%;
 }
-
-.form-control,
-.form-select{
-    min-height:48px;
+.right-panel{
+    background:#fff;
+    padding:40px;
 }
-
-.required{
-    color:red;
+.portal-icon{font-size:80px;}
+.form-control,.form-select{min-height:50px;}
+.password-wrapper{position:relative;}
+.password-toggle{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    z-index:5;
 }
-
-.info-box{
-    background:#eef5ff;
-    border-left:5px solid #0d6efd;
-    padding:15px;
-    border-radius:10px;
+@media(max-width:768px){
+    .left-panel{display:none;}
+    .right-panel{padding:25px;}
 }
-
 </style>
 </head>
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+<?php if($success){ ?>
 
-<!-- Header -->
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="card border-0 shadow-lg">
+<div class="card-body p-5 text-center">
 
-<section class="page-header">
+<i class="bi bi-check-circle-fill text-success" style="font-size:90px"></i>
 
-    <div class="container text-center">
+<h1 class="mt-3 text-success">Registration Successful</h1>
 
-        <h1 class="fw-bold">
-            Student Registration
-        </h1>
+<p class="lead text-muted">Welcome to Learning Portal</p>
 
-        <p class="lead mb-0">
-            Join our Learning Portal and start your learning journey.
-        </p>
+<div class="alert alert-success text-start mt-4">
+<h5>Your Login Credentials</h5>
+<hr>
+<p><strong>Student ID:</strong> <?php echo $generated_student_id; ?></p>
+<p><strong>Password:</strong> <?php echo htmlspecialchars($password); ?></p>
+</div>
 
-    </div>
+<a href="login.php" class="btn btn-success btn-lg">
+<i class="bi bi-box-arrow-in-right"></i> Proceed To Login
+</a>
 
-</section>
-
-<?php if(isset($_SESSION['error'])) { ?>
-   <div class="alert alert-danger">
-
-        <i class="bi bi-exclamation-triangle-fill"></i>
-
-        <?php
-        echo $_SESSION['error'];
-        unset($_SESSION['error']);
-        ?>
-
-    </div>
-<?php } ?>
-
-<?php if($success) { ?>
-   
-    <div class="container py-5">
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-8">
-
-                <div class="card border-0 shadow-lg">
-
-                    <div class="card-body p-5 text-center">
-
-                        <i class="bi bi-check-circle-fill text-success"
-                        style="font-size:80px;"></i>
-
-                        <h1 class="text-success mt-3">
-                            Registration Successful
-                        </h1>
-
-                        <p class="lead text-muted">
-                            Welcome to Learning Portal
-                        </p>
-
-                        <div class="alert alert-success mt-4 text-start">
-
-                            <h5>
-                                <i class="bi bi-person-badge-fill"></i>
-                                Your Login Credentials
-                            </h5>
-
-                            <hr>
-
-                            <p class="mb-2">
-                                <strong>Student ID:</strong>
-                                <?php echo $generated_student_id; ?>
-                            </p>
-
-                            <p class="mb-0">
-                                <strong>Password:</strong>
-                                <?php echo htmlspecialchars($password); ?>
-                            </p>
-
-                        </div>
-
-                        <div class="alert alert-warning text-start">
-
-                            <strong>Important Notice:</strong>
-
-                            <ul class="mb-0 mt-2">
-                                <li>Save your Student ID safely.</li>
-                                <li>Save your password safely.</li>
-                                <li>You will need these credentials to login.</li>
-                                <li>Do not share them with anyone.</li>
-                            </ul>
-
-                        </div>
-
-                        <a href="login.php"
-                        class="btn btn-success btn-lg mt-3">
-
-                            <i class="bi bi-box-arrow-in-right"></i>
-
-                            Proceed To Login
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 <?php } else { ?>
-   
-    <div class="container py-5">
 
-        <div class="row justify-content-center">
-
-            <div class="col-lg-8">
-
-                <div class="card register-card">
-
-                    <div class="card-body p-4 p-md-5">
-
-                        <div class="text-center mb-4">
-
-                            <h2 class="section-title">
-                                Admission Form
-                            </h2>
-
-                            <p class="text-muted">
-                                Fill in the details below.
-                            </p>
-
-                        </div>
-
-                        <div class="info-box mb-4">
-
-                            <strong>Note:</strong>
-                            Student ID will be generated automatically
-                            after successful registration.
-
-                        </div>
-
-                        <form method="POST">
-
-                            <!-- Name -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Full Name
-                                    <span class="required">*</span>
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="name"
-                                    class="form-control"
-                                    placeholder="Enter Full Name"
-                                    required>
-
-                            </div>
-
-                            <!-- Mobile -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Mobile Number
-                                    <span class="required">*</span>
-                                </label>
-
-                                <input
-                                    type="tel"
-                                    name="mobile_number"
-                                    class="form-control"
-                                    maxlength="10"
-                                    pattern="[0-9]{10}"
-                                    placeholder="Enter Mobile Number"
-                                    required>
-
-                            </div>
-
-                            <!-- Email -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Email Address
-                                    <span class="required">*</span>
-                                </label>
-
-                                <input
-                                    type="email"
-                                    name="email"
-                                    class="form-control"
-                                    placeholder="Enter Email Address"
-                                    required>
-
-                            </div>
-
-                            <!-- Standard -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Standard
-                                    <span class="required">*</span>
-                                </label>
-
-                                <select
-                                    name="standard"
-                                    class="form-select"
-                                    required>
-
-                                    <option value="">
-                                        Select Standard
-                                    </option>
-
-                                    <?php for($i=1; $i<=12; $i++) { ?>
-
-                                        <option value="Std <?php echo $i; ?>">
-                                            Std <?php echo $i; ?>
-                                        </option>
-
-                                    <?php } ?>
-
-                                </select>
-
-                            </div>
-
-                            <!-- Password -->
-
-                            <div class="row">
-
-                                <div class="col-md-6 mb-3">
-
-                                    <label class="form-label">
-                                        Password
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <div class="input-group">
-
-                                        <input
-                                            type="password"
-                                            id="password"
-                                            name="password"
-                                            class="form-control"
-                                            placeholder="Enter Password"
-                                            minlength="6"
-                                            required>
-
-                                        <span class="input-group-text"
-                                            onclick="togglePassword('password', this)"
-                                            style="cursor:pointer;">
-
-                                            <i class="bi bi-eye"></i>
-
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-
-                                    <label class="form-label">
-                                        Confirm Password
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <div class="input-group">
-
-                                        <input
-                                            type="password"
-                                            id="confirm_password"
-                                            name="confirm_password"
-                                            class="form-control"
-                                            placeholder="Confirm Password"
-                                            minlength="6"
-                                            required>
-
-                                        <span class="input-group-text"
-                                            onclick="togglePassword('confirm_password', this)"
-                                            style="cursor:pointer;">
-
-                                            <i class="bi bi-eye"></i>
-
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="alert alert-info">
-
-                                <strong>Password Requirements:</strong>
-
-                                <ul class="mb-0 mt-2">
-                                    <li>Minimum 6 characters</li>
-                                    <li>Use letters and numbers</li>
-                                    <li>Keep it secure and memorable</li>
-                                </ul>
-
-                            </div>
-
-                            <!-- Reason -->
-
-                            <div class="mb-4">
-
-                                <label class="form-label">
-                                    Reason For Joining
-                                </label>
-
-                                <textarea
-                                    name="reason_for_join"
-                                    rows="4"
-                                    class="form-control"
-                                    placeholder="Tell us why you want to join our learning portal..."></textarea>
-
-                            </div>
-
-                            <!-- Buttons -->
-
-                            <div class="d-flex gap-2">
-
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary flex-fill">
-
-                                    <i class="bi bi-person-plus-fill"></i>
-
-                                    Register
-
-                                </button>
-
-                                <a
-                                    href="login.php"
-                                    class="btn btn-outline-secondary">
-
-                                    Login
-
-                                </a>
-
-                            </div>
-
-                        </form>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-11">
+
+<div class="card register-card">
+
+<div class="row g-0">
+
+<div class="col-md-5">
+<div class="left-panel d-flex flex-column justify-content-center">
+
+<div class="text-center">
+
+<i class="bi bi-mortarboard-fill portal-icon"></i>
+
+<h2 class="mt-4 fw-bold">Learning Portal</h2>
+
+<p class="mt-3">Start Your Learning Journey Today</p>
+
+<hr>
+
+<p>📚 Study Notes</p>
+<p>📝 Practice Questions</p>
+<p>🎯 Online Tests</p>
+<p>🏆 Track Progress</p>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-7">
+<div class="right-panel">
+
+<div class="text-center mb-4">
+<h2 class="fw-bold">Create Account</h2>
+<p class="text-muted">Join Learning Portal</p>
+</div>
+
+<?php
+if(isset($_SESSION['error']))
+{
+    echo '<div class="alert alert-danger">'.$_SESSION['error'].'</div>';
+    unset($_SESSION['error']);
+}
+?>
+
+<div class="alert alert-info">
+Student ID will be generated automatically after registration.
+</div>
+
+<form method="POST">
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Mobile Number</label>
+<input type="tel" name="mobile_number" class="form-control" maxlength="10" required>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Email</label>
+<input type="email" name="email" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Standard</label>
+<select name="standard" class="form-select" required>
+<option value="">Select Standard</option>
+<?php for($i=1;$i<=12;$i++){ ?>
+<option value="Std <?php echo $i; ?>">Std <?php echo $i; ?></option>
+<?php } ?>
+</select>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Password</label>
+<div class="password-wrapper">
+<input type="password" id="password" name="password" class="form-control" minlength="6" required>
+<i class="bi bi-eye-slash password-toggle" onclick="togglePassword('password',this)"></i>
+</div>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Confirm Password</label>
+<div class="password-wrapper">
+<input type="password" id="confirm_password" name="confirm_password" class="form-control" minlength="6" required>
+<i class="bi bi-eye-slash password-toggle" onclick="togglePassword('confirm_password',this)"></i>
+</div>
+</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Reason For Joining</label>
+<textarea name="reason_for_join" rows="4" class="form-control"></textarea>
+</div>
+
+<button type="submit" class="btn btn-primary w-100 py-3">
+<i class="bi bi-person-plus-fill"></i> Create Account
+</button>
+
+<div class="text-center mt-4">
+Already have an account?
+<a href="login.php">Login Here</a>
+</div>
+
+<div class="text-center mt-3">
+<a href="index.php" class="btn btn-outline-secondary">
+<i class="bi bi-arrow-left"></i> Back To Home
+</a>
+</div>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
 
 <?php } ?>
 
-<?php include 'common_files/footer.php'; ?>
-
 <script>
-
-function togglePassword(fieldId, element)
-{
-    let field = document.getElementById(fieldId);
-
-    let icon = element.querySelector('i');
-
-    if(field.type === "password")
-    {
-        field.type = "text";
-        icon.classList.remove("bi-eye");
-        icon.classList.add("bi-eye-slash");
-    }
-    else
-    {
-        field.type = "password";
-        icon.classList.remove("bi-eye-slash");
-        icon.classList.add("bi-eye");
+function togglePassword(id, icon){
+    const field = document.getElementById(id);
+    if(field.type === 'password'){
+        field.type='text';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }else{
+        field.type='password';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
     }
 }
-
 </script>
 
 </body>
