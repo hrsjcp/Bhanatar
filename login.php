@@ -1,6 +1,140 @@
 <?php
 require_once 'config/constants.php';
+require_once 'config/db.php';
 session_start();
+
+if($_SERVER['REQUEST_METHOD'] === 'POST')
+{
+    $student_id = trim($_POST['student_id']);
+    $password   = trim($_POST['password']);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Login
+    |--------------------------------------------------------------------------
+    */
+
+    if ($student_id === 'ADM000001' && $password === 'admin@123') {
+        $_SESSION['is_logged_in'] = true;
+        $_SESSION['is_admin_loggedIn'] = true;
+        $_SESSION['user_type']    = 'admin';
+
+        $_SESSION['admin_id']     = 'ADM000001';
+        $_SESSION['admin_name']   = 'Administrator';
+
+        header('Location: index.php');
+        exit;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Student Login
+    |--------------------------------------------------------------------------
+    */
+
+    $sql = "
+    SELECT
+        id,
+        student_id,
+        name,
+        email,
+        standard,
+        password,
+        status
+    FROM students
+    WHERE student_id = ?
+    LIMIT 1
+    ";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "s",
+        $student_id
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+
+    if(mysqli_num_rows($result) === 0)
+    {
+        $_SESSION['error'] =
+            "Invalid Student ID or Password.";
+
+        header('Location: login.php');
+        exit;
+    }
+
+    $student = mysqli_fetch_assoc($result);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Password Validation
+    |--------------------------------------------------------------------------
+    */
+
+    if(
+        !password_verify(
+            $password,
+            $student['password']
+        )
+    )
+    {
+        $_SESSION['error'] =
+            "Invalid Student ID or Password.";
+
+        header('Location: login.php');
+        exit;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Account Status Check
+    |--------------------------------------------------------------------------
+    */
+
+    if(
+        strtolower($student['status']) === 'suspended'
+    )
+    {
+        $_SESSION['error'] =
+            "Your account has been suspended. Please contact administrator.";
+
+        header('Location: login.php');
+        exit;
+    }
+
+    if(
+        strtolower($student['status']) !== 'active'
+    )
+    {
+        $_SESSION['error'] =
+            "Your account is not active.";
+
+        header('Location: login.php');
+        exit;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Login Success
+    |--------------------------------------------------------------------------
+    */
+
+    $_SESSION['is_logged_in'] = true;
+    $_SESSION['user_type']    = 'student';
+
+    $_SESSION['student_db_id'] = $student['id'];
+
+    $_SESSION['student_id'] = $student['student_id'];
+
+    $_SESSION['student_name'] = $student['name'];
+
+    header('Location: index.php');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -171,8 +305,7 @@ body{
                             }
                             ?>
 
-                            <form action="login-process.php"
-                                  method="POST">
+                            <form method="POST">
 
                                 <!-- Student ID -->
 

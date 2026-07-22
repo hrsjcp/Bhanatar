@@ -1,9 +1,7 @@
 <?php
-
 require_once 'config/constants.php';
 require_once 'config/db.php';
-
-session_start();
+require_once 'common_files/auth_admin.php';
 
 /*
 |--------------------------------------------------------------------------
