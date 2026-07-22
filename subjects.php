@@ -241,60 +241,7 @@
 
 </section>
 
-<!-- Features -->
-<section class="bg-white py-5">
-
-    <div class="container">
-
-        <div class="row text-center">
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-journal-bookmark fs-1 text-primary"></i>
-
-                <h4 class="mt-3">
-                    Study Notes
-                </h4>
-
-                <p class="text-muted">
-                    Easy-to-understand notes prepared by experts.
-                </p>
-
-            </div>
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-camera-video fs-1 text-danger"></i>
-
-                <h4 class="mt-3">
-                    Video Lessons
-                </h4>
-
-                <p class="text-muted">
-                    Learn concepts through engaging video content.
-                </p>
-
-            </div>
-
-            <div class="col-md-4 mb-4">
-
-                <i class="bi bi-patch-question fs-1 text-success"></i>
-
-                <h4 class="mt-3">
-                    Practice Questions
-                </h4>
-
-                <p class="text-muted">
-                    Strengthen concepts with practice exercises.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+<?php include 'common_files/direct_access.php'; ?>
 
 <?php include 'common_files/footer.php'; ?>
 
