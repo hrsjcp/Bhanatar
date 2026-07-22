@@ -164,7 +164,7 @@ body{
     );
 
     text-align:center;
-    padding:20px;
+    padding:10px;
 }
 
 .video-icon{
@@ -209,6 +209,12 @@ body{
     border-color:#dc2626;
 }
 
+.lesson-card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
 </style>
 
 </head>
@@ -251,86 +257,42 @@ body{
         ?>
 
         <div class="col-lg-3 col-md-6">
-
             <div class="card video-card h-100">
-
                 <div class="video-header">
-
-                    <i class="bi bi-play-circle-fill video-icon"></i>
-
+                    <div class="card lesson-card">
+                        <div class="card-body" style="padding: 10px;">
+                            <div class="ratio ratio-16x9 video-frame">
+                                <iframe
+                                    src="<?php echo htmlspecialchars($row['video_url']); ?>"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="card-body">
-
-                    <div class="lesson-title">
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['lesson_title']
-                        );
-                        ?>
-
+                <div class="card-body" style="padding: 8px 0px 8px 15px;">
+                    <div class="video-info mb-1">
+                        <strong>Lesson:</strong>
+                        <?php echo htmlspecialchars($row['lesson_title']); ?>
                     </div>
 
-                    <div class="video-info mb-2">
-
-                        <strong>
-                            Class:
-                        </strong>
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['class_name']
-                        );
-                        ?>
-
+                    <div class="video-info mb-1">
+                        <strong>Class:</strong>
+                        <?php echo htmlspecialchars($row['class_name']); ?>
                     </div>
 
-                    <div class="video-info mb-2">
-
-                        <strong>
-                            Subject:
-                        </strong>
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['subject_name']
-                        );
-                        ?>
-
+                    <div class="video-info mb-1">
+                        <strong>Subject:</strong>
+                        <?php echo htmlspecialchars($row['subject_name']); ?>
                     </div>
 
-                    <div class="video-info">
-
-                        <strong>
-                            Chapter:
-                        </strong>
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['chapter_name']
-                        );
-                        ?>
-
+                    <div class="video-info mb-1">
+                        <strong>Lesson:</strong>
+                        <?php echo htmlspecialchars($row['chapter_name']); ?>
                     </div>
 
                 </div>
-
-                <div class="card-footer bg-white border-0">
-
-                    <a
-                        href="<?php echo htmlspecialchars($row['video_url']); ?>"
-                        target="_blank"
-                        class="btn watch-btn text-white w-100">
-
-                        <i class="bi bi-play-fill"></i>
-
-                        Watch Video
-
-                    </a>
-
-                </div>
-
             </div>
 
         </div>
@@ -405,6 +367,8 @@ body{
     <?php } ?>
 
 </div>
+
+<?php include 'common_files/direct_access.php' ?>
 
 <?php include 'common_files/footer.php'; ?>
 
