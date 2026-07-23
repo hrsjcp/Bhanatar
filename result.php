@@ -1,0 +1,172 @@
+<?php
+require_once 'config/constants.php';
+require_once 'config/db.php';
+session_start();
+
+$test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+$key = 'result_' . $test_id;
+
+if ($test_id <= 0 || !isset($_SESSION[$key])) {
+    require 'page-not-found.php';
+    exit;
+}
+
+$result = $_SESSION[$key];
+
+$stmt = $conn->prepare("SELECT test_name,passing_marks,total_marks,test_type FROM tests WHERE id=?");
+$stmt->bind_param("i", $test_id);
+$stmt->execute();
+$test = $stmt->get_result()->fetch_assoc();
+
+$pass = $result['obtained_marks'] >= ($test['passing_marks'] ?? 0);
+?>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fb
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #4d8cff);
+            color: #fff;
+            border-radius: 18px;
+            padding: 35px
+        }
+
+        .cardx {
+            background: #fff;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08)
+        }
+
+        .stat {
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            background: #f8f9fa
+        }
+
+        .score {
+            font-size: 60px;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="hero mb-4 text-center">
+            <h2><?= htmlspecialchars($test['test_name']) ?></h2>
+            <p class="mb-2"><?= htmlspecialchars($test['test_type']) ?></p>
+
+            <div class="score"><?= $result['obtained_marks'] ?> / <?= $result['total_marks'] ?></div>
+
+            <h3>
+                <?php if ($pass) { ?>
+                    <span class="badge bg-success fs-5">PASSED</span>
+                <?php } else { ?>
+                    <span class="badge bg-danger fs-5">FAILED</span>
+                <?php } ?>
+            </h3>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="cardx stat">
+                    <h6>Percentage</h6>
+                    <h2><?= $result['percentage'] ?>%</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="cardx stat">
+                    <h6>Correct</h6>
+                    <h2 class="text-success"><?= $result['correct'] ?></h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="cardx stat">
+                    <h6>Wrong</h6>
+                    <h2 class="text-danger"><?= $result['wrong'] ?></h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="cardx stat">
+                    <h6>Not Answered</h6>
+                    <h2 class="text-warning"><?= $result['not_answered'] ?></h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cardx mt-4">
+
+            <h4 class="mb-3">Performance Summary</h4>
+
+            <div class="mb-3">
+                <label>Score</label>
+                <div class="progress" style="height:22px">
+                    <div class="progress-bar bg-success"
+                        style="width:<?= $result['percentage'] ?>%">
+                        <?= $result['percentage'] ?>%
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Total Questions</th>
+                    <td><?= $result['total_marks'] ?></td>
+                </tr>
+
+                <tr>
+                    <th>Obtained Marks</th>
+                    <td><?= $result['obtained_marks'] ?></td>
+                </tr>
+
+                <tr>
+                    <th>Passing Marks</th>
+                    <td><?= $test['passing_marks'] ?></td>
+                </tr>
+
+                <tr>
+                    <th>Submitted At</th>
+                    <td><?= $result['submitted_at'] ?></td>
+                </tr>
+
+            </table>
+
+            <div class="d-flex gap-3 flex-wrap">
+
+                <a href="review-test.php?id=<?= $test_id ?>" class="btn btn-primary">
+                    <i class="bi bi-eye"></i> Review Answers
+                </a>
+
+                <a href="tests.php" class="btn btn-success">
+                    <i class="bi bi-house"></i> Back to Tests
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
