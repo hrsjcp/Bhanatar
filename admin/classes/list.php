@@ -31,281 +31,275 @@ $active_class_count = $row['total'];
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Manage Classes</title>
+    <title>Manage Classes</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
 
-<link href="../css/sidebar_design.css" rel="stylesheet">
+    <link href="../css/sidebar_design.css" rel="stylesheet">
 
-<style>
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .main-content {
+            margin-left: 250px;
+        }
 
-.main-content{
-    margin-left:250px;
-}
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
+        .page-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.page-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
+        .count-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.count-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
+        .count-card h2 {
+            font-weight: 700;
+        }
 
-.count-card h2{
-    font-weight:700;
-}
+        .table th {
+            background: #f8f9fa;
+        }
 
-.table th{
-    background:#f8f9fa;
-}
-
-.action-btn{
-    padding:5px 10px;
-}
-
-</style>
+        .action-btn {
+            padding: 5px 10px;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <!-- Top Bar -->
-    <div class="topbar d-flex justify-content-between">
-        <h4 class="mb-0">
-            Manage Classes
-        </h4>
-        <div>
-            Welcome Admin
+        <!-- Top Bar -->
+        <div class="topbar d-flex justify-content-between">
+            <h4 class="mb-0">
+                Manage Classes
+            </h4>
+            <div>
+                Welcome Admin
+            </div>
         </div>
-    </div>
 
-    <div class="container-fluid p-4">
+        <div class="container-fluid p-4">
 
-        <!-- Summary Card -->
+            <!-- Summary Card -->
 
-        <div class="row mb-4">
+            <div class="row mb-4">
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Total Classes</h6>
-                        <h2 class="text-primary">
-                            <?php echo $class_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Total Classes</h6>
+                            <h2 class="text-primary">
+                                <?php echo $class_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Active Classes</h6>
-                        <h2 class="text-success">
-                            <?php echo $active_class_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Active Classes</h6>
+                            <h2 class="text-success">
+                                <?php echo $active_class_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Inactive Classes</h6>
-                        <h2 class="text-warning">
-                            <?php echo $class_count - $active_class_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Inactive Classes</h6>
+                            <h2 class="text-warning">
+                                <?php echo $class_count - $active_class_count; ?>
+                            </h2>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-        </div>
-
-        <?php if(isset($_SESSION['success'])) { ?>
-
-        <div class="alert alert-success">
-
-            <i class="bi bi-check-circle-fill"></i>
-
-            <?php
-            echo $_SESSION['success'];
-            unset($_SESSION['success']);
-            ?>
-
-        </div>
-
-        <?php } ?>
-
-        <?php if(isset($_SESSION['error'])) { ?>
-
-        <div class="alert alert-danger">
-
-            <i class="bi bi-exclamation-triangle-fill"></i>
-
-            <?php
-            echo $_SESSION['error'];
-            unset($_SESSION['error']);
-            ?>
-
-        </div>
-
-        <?php } ?>
-
-        <!-- Table Card -->
-
-        <div class="card page-card">
-
-            <div class="card-header bg-white">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-6">
-
-                        <h5 class="mb-0">
-                            Class List
-                        </h5>
-
-                    </div>
-
-                    <div class="col-md-6 text-end">
-
-                        <a href="add.php"
-                           class="btn btn-primary">
-
-                            <i class="bi bi-plus-circle"></i>
-
-                            Add Class
-
-                        </a>
-
-                    </div>
-
                 </div>
 
             </div>
 
-            <div class="card-body">
+            <?php if (isset($_SESSION['success'])) { ?>
 
-                <div class="row mb-3">
+                <div class="alert alert-success">
 
-                    <div class="col-md-4">
+                    <i class="bi bi-check-circle-fill"></i>
 
-                        <input
-                            type="text"
-                            id="searchInput"
-                            class="form-control"
-                            placeholder="Search Class...">
+                    <?php
+                    echo $_SESSION['success'];
+                    unset($_SESSION['success']);
+                    ?>
+
+                </div>
+
+            <?php } ?>
+
+            <?php if (isset($_SESSION['error'])) { ?>
+
+                <div class="alert alert-danger">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    <?php
+                    echo $_SESSION['error'];
+                    unset($_SESSION['error']);
+                    ?>
+
+                </div>
+
+            <?php } ?>
+
+            <!-- Table Card -->
+
+            <div class="card page-card">
+
+                <div class="card-header bg-white">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6">
+
+                            <h5 class="mb-0">
+                                Class List
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6 text-end">
+
+                            <a href="add.php"
+                                class="btn btn-primary">
+
+                                <i class="bi bi-plus-circle"></i>
+
+                                Add Class
+
+                            </a>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div class="table-responsive">
+                <div class="card-body">
 
-                    <table
-                        class="table table-bordered table-hover"
-                        id="classTable">
+                    <div class="row mb-3">
 
-                        <thead>
+                        <div class="col-md-4">
 
-                            <tr>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="form-control"
+                                placeholder="Search Class...">
 
-                                <th width="80">
-                                    ID
-                                </th>
+                        </div>
 
-                                <th>
-                                    Class Name
-                                </th>
+                    </div>
 
-                                <th>
-                                    Description
-                                </th>
+                    <div class="table-responsive">
 
-                                <th width="120">
-                                    Status
-                                </th>
+                        <table
+                            class="table table-bordered table-hover"
+                            id="classTable">
 
-                                <th width="180">
-                                    Actions
-                                </th>
+                            <thead>
 
-                            </tr>
+                                <tr>
 
-                        </thead>
+                                    <th width="80">
+                                        ID
+                                    </th>
 
-                        <tbody>
+                                    <th>
+                                        Class Name
+                                    </th>
 
-                        <?php
-                        if(mysqli_num_rows($result) > 0)
-                        {
-                            while($row = mysqli_fetch_assoc($result))
-                            {
-                        ?>
+                                    <th>
+                                        Description
+                                    </th>
 
-                            <tr>
+                                    <th width="120">
+                                        Status
+                                    </th>
 
-                                <td>
-                                    <?php echo $row['id']; ?>
-                                </td>
+                                    <th width="180">
+                                        Actions
+                                    </th>
 
-                                <td>
-                                    <?php echo htmlspecialchars($row['class_name']); ?>
-                                </td>
+                                </tr>
 
-                                <td>
-                                    <?php echo htmlspecialchars($row['description']); ?>
-                                </td>
+                            </thead>
 
-                                <td>
+                            <tbody>
 
-                                    <?php
-                                    if($row['status'] == 'Active')
-                                    {
-                                    ?>
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    <?php
-                                    }
-                                    else
-                                    {
-                                    ?>
-                                        <span class="badge bg-danger">
-                                            Inactive
-                                        </span>
-                                    <?php
-                                    }
-                                    ?>
+                                <?php
+                                if (mysqli_num_rows($result) > 0) {
+                                    while ($row = mysqli_fetch_assoc($result)) {
+                                ?>
 
-                                </td>
+                                        <tr>
 
-                                <td>
+                                            <td>
+                                                <?php echo $row['id']; ?>
+                                            </td>
 
-                                    <!-- <a
+                                            <td>
+                                                <?php echo htmlspecialchars($row['class_name']); ?>
+                                            </td>
+
+                                            <td>
+                                                <?php echo htmlspecialchars($row['description']); ?>
+                                            </td>
+
+                                            <td>
+
+                                                <?php
+                                                if ($row['status'] == 'Active') {
+                                                ?>
+                                                    <span class="badge bg-success">
+                                                        Active
+                                                    </span>
+                                                <?php
+                                                } else {
+                                                ?>
+                                                    <span class="badge bg-danger">
+                                                        Inactive
+                                                    </span>
+                                                <?php
+                                                }
+                                                ?>
+
+                                            </td>
+
+                                            <td>
+
+                                                <!-- <a
                                         href="edit.php?id=<?php echo $row['id']; ?>"
                                         class="btn btn-warning btn-sm action-btn">
 
@@ -313,69 +307,69 @@ body{
 
                                     </a> -->
 
-                                    <a
-                                        href="delete.php?id=<?php echo $row['id']; ?>"
-                                        class="btn btn-danger btn-sm action-btn"
-                                        onclick="return confirm('Are you sure you want to delete this class?');">
+                                                <a
+                                                    href="delete.php?id=<?php echo $row['id']; ?>"
+                                                    class="btn btn-danger btn-sm action-btn"
+                                                    onclick="return confirm('Are you sure you want to delete this class?');">
 
-                                        <i class="bi bi-trash"></i>
+                                                    <i class="bi bi-trash"></i>
 
-                                    </a>
+                                                </a>
 
-                                <?php if($row['status'] == 'Active') { ?>
+                                                <?php if ($row['status'] == 'Active') { ?>
 
-                                    <a
-                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Inactive"
-                                        class="btn btn-danger btn-sm"
-                                        title="Deactivate Class"
-                                        onclick="return confirm('Are you sure you want to deactivate this class?');">
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Inactive"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Deactivate Class"
+                                                        onclick="return confirm('Are you sure you want to deactivate this class?');">
 
-                                        <i class="bi bi-x-lg"></i>
+                                                        <i class="bi bi-x-lg"></i>
 
-                                    </a>
+                                                    </a>
 
-                                <?php } else { ?>
+                                                <?php } else { ?>
 
-                                    <a
-                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
-                                        class="btn btn-success btn-sm"
-                                        title="Activate Class"
-                                        onclick="return confirm('Are you sure you want to activate this class?');">
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                                        class="btn btn-success btn-sm"
+                                                        title="Activate Class"
+                                                        onclick="return confirm('Are you sure you want to activate this class?');">
 
-                                        <i class="bi bi-check-lg"></i>
+                                                        <i class="bi bi-check-lg"></i>
 
-                                    </a>
+                                                    </a>
 
-                                <?php } ?>
+                                                <?php } ?>
 
-                                </td>
+                                            </td>
 
-                            </tr>
+                                        </tr>
 
-                        <?php
-                            }
-                        }
-                        else
-                        {
-                        ?>
+                                    <?php
+                                    }
+                                } else {
+                                    ?>
 
-                            <tr>
+                                    <tr>
 
-                                <td colspan="5" class="text-center">
+                                        <td colspan="5" class="text-center">
 
-                                    No Classes Found
+                                            No Classes Found
 
-                                </td>
+                                        </td>
 
-                            </tr>
+                                    </tr>
 
-                        <?php
-                        }
-                        ?>
+                                <?php
+                                }
+                                ?>
 
-                        </tbody>
+                            </tbody>
 
-                    </table>
+                        </table>
+
+                    </div>
 
                 </div>
 
@@ -385,38 +379,35 @@ body{
 
     </div>
 
-</div>
+    <script>
+        document
+            .getElementById('searchInput')
+            .addEventListener('keyup', function() {
 
-<script>
+                let filter =
+                    this.value.toLowerCase();
 
-document
-.getElementById('searchInput')
-.addEventListener('keyup', function() {
+                let rows =
+                    document.querySelectorAll(
+                        '#classTable tbody tr'
+                    );
 
-    let filter =
-        this.value.toLowerCase();
+                rows.forEach(function(row) {
 
-    let rows =
-        document.querySelectorAll(
-            '#classTable tbody tr'
-        );
+                    let text =
+                        row.innerText.toLowerCase();
 
-    rows.forEach(function(row){
+                    row.style.display =
+                        text.includes(filter) ?
+                        '' :
+                        'none';
 
-        let text =
-            row.innerText.toLowerCase();
+                });
 
-        row.style.display =
-            text.includes(filter)
-            ? ''
-            : 'none';
-
-    });
-
-});
-console.log(result);
-
-</script>
+            });
+        console.log(result);
+    </script>
 
 </body>
+
 </html>
