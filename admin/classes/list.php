@@ -94,17 +94,13 @@ body{
 <div class="main-content">
 
     <!-- Top Bar -->
-
     <div class="topbar d-flex justify-content-between">
-
         <h4 class="mb-0">
             Manage Classes
         </h4>
-
         <div>
             Welcome Admin
         </div>
-
     </div>
 
     <div class="container-fluid p-4">
@@ -130,6 +126,17 @@ body{
                         <h6>Active Classes</h6>
                         <h2 class="text-success">
                             <?php echo $active_class_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Inactive Classes</h6>
+                        <h2 class="text-warning">
+                            <?php echo $class_count - $active_class_count; ?>
                         </h2>
                     </div>
                 </div>

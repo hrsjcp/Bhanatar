@@ -153,6 +153,9 @@ body{
 
 </style>
 
+<!-- Footer CSS -->
+    <link rel="stylesheet" href="assets/css/footer.css">
+
 </head>
 
 <body>

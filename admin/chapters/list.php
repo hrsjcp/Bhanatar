@@ -112,15 +112,12 @@ body{
 <div class="main-content">
 
     <div class="topbar d-flex justify-content-between">
-
         <h4 class="mb-0">
             Manage Chapters
         </h4>
-
         <div>
             Welcome Admin
         </div>
-
     </div>
 
     <div class="container-fluid p-4">
@@ -179,6 +176,16 @@ body{
                 </div>
             </div>
 
+            <div class="col-md-4">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Inactive Chapters</h6>
+                        <h2 class="text-warning">
+                            <?php echo $chapter_count - $active_chapter_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
 
         </div>
 
