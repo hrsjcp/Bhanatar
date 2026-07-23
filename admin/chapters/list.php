@@ -366,13 +366,13 @@ body{
 
                                 <td>
 
-                                    <a
+                                    <!-- <a
                                         href="edit.php?id=<?php echo $row['id']; ?>"
                                         class="btn btn-warning btn-sm">
 
                                         <i class="bi bi-pencil-square"></i>
 
-                                    </a>
+                                    </a> -->
 
                                     <a
                                         href="delete.php?id=<?php echo $row['id']; ?>"
