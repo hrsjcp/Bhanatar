@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $success_message = '';
@@ -139,7 +139,7 @@ body{
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+<?php include 'admin/static/admin_sidebar.php'; ?>
 
 <div class="main-content">
 
@@ -173,7 +173,7 @@ body{
                                 Class Information
                             </h5>
 
-                            <a href="list.php"
+                            <a href="show-class"
                                class="btn btn-secondary btn-sm">
 
                                 <i class="bi bi-arrow-left"></i>
@@ -295,7 +295,7 @@ body{
                                 </button>
 
                                 <a
-                                    href="list.php"
+                                    href="show-class"
                                     class="btn btn-outline-secondary">
 
                                     Cancel

@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $sql = "
@@ -107,7 +107,7 @@ body{
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+<?php include 'admin/static/admin_sidebar.php'; ?>
 
 <div class="main-content">
 
@@ -208,7 +208,7 @@ body{
                     <div class="col-md-6 text-end">
 
                         <a
-                            href="add.php"
+                            href="add-chapter"
                             class="btn btn-primary">
 
                             <i class="bi bi-plus-circle"></i>
@@ -382,7 +382,7 @@ body{
                                     </a> -->
 
                                     <a
-                                        href="delete.php?id=<?php echo $row['id']; ?>"
+                                        href="delete-chapter?id=<?php echo $row['id']; ?>"
                                         class="btn btn-danger btn-sm"
                                         onclick="return confirm('Are you sure you want to delete this chapter?');">
 

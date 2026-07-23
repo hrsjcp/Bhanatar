@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $lesson_id = (int)($_GET['id'] ?? 0);
@@ -11,7 +11,7 @@ if($lesson_id <= 0)
     $_SESSION['error'] =
         "Invalid Lesson ID.";
 
-    header("Location:list.php");
+    header("Location: show-lesson");
     exit;
 }
 
@@ -56,7 +56,7 @@ if(!$lesson)
     $_SESSION['error'] =
         "Lesson not found.";
 
-    header("Location:list.php");
+    header("Location: show-lesson");
     exit;
 }
 
@@ -71,7 +71,7 @@ if(
 )
 {
     $notes_path =
-        '../../uploads/notes/' .
+        'uploads/notes/' .
         $lesson['notes_file'];
 
     if(file_exists($notes_path))
@@ -85,7 +85,7 @@ if(
 )
 {
     $pdf_path =
-        '../../uploads/pdfs/' .
+        'uploads/pdfs/' .
         $lesson['pdf_file'];
 
     if(file_exists($pdf_path))
@@ -130,5 +130,5 @@ else
         "Unable to delete lesson.";
 }
 
-header("Location:list.php");
+header("Location: show-lesson");
 exit;

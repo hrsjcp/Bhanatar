@@ -21,7 +21,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['admin_id']     = 'ADM000001';
         $_SESSION['admin_name']   = 'Administrator';
 
-        header("Location: " . SITE_URL . "admin/dashboard.php");
+        header("Location: " . SITE_URL . "admin/dashboard");
         exit;
     }
 
@@ -62,7 +62,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['error'] =
             "Invalid Student ID or Password.";
 
-        header('Location: login.php');
+        header('Location: login');
         exit;
     }
 
@@ -84,7 +84,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['error'] =
             "Invalid Student ID or Password.";
 
-        header('Location: login.php');
+        header('Location: login');
         exit;
     }
 
@@ -101,7 +101,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['error'] =
             "* Your account has been suspended. Please contact administrator.<br>* Email us with your Student ID (Ex. SID000000) on " . SITE_EMAIL;
 
-        header('Location: login.php');
+        header('Location: login');
         exit;
     }
 
@@ -112,7 +112,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['error'] =
             "Your account is not active.";
 
-        header('Location: login.php');
+        header('Location: login');
         exit;
     }
 
@@ -128,7 +128,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
     $_SESSION['student_id'] = $student['student_id'];
     $_SESSION['student_name'] = $student['name'];
 
-    header('Location: index.php');
+    header('Location: home');
     exit;
 }
 ?>
@@ -395,7 +395,7 @@ body{
                                     Don't have an account?
                                 </span>
 
-                                <a href="register.php">
+                                <a href="register">
                                     Register Now
                                 </a>
 
@@ -405,7 +405,7 @@ body{
 
                             <div class="text-center mt-3">
 
-                                <a href="index.php"
+                                <a href="home"
                                    class="btn btn-outline-secondary">
 
                                     <i class="bi bi-arrow-left"></i>

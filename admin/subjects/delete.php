@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $subject_id = (int)($_GET['id'] ?? 0);
@@ -14,7 +14,7 @@ if($subject_id <= 0)
     header(
         "Location: " .
         ADMIN_URL .
-        "subjects/list.php"
+        "subjects/show-subject"
     );
     exit;
 }
@@ -56,7 +56,7 @@ if(!$subject)
     header(
         "Location: " .
         ADMIN_URL .
-        "subjects/list.php"
+        "subjects/show-subject"
     );
     exit;
 }
@@ -138,6 +138,6 @@ catch(Exception $e)
 header(
     "Location: " .
     ADMIN_URL .
-    "subjects/list.php"
+    "subjects/show-subject"
 );
 exit;

@@ -1,174 +1,72 @@
 <?php
-    require_once 'config/constants.php';
-    require_once 'common_files/auth_admin.php';
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | <?php echo SITE_NAME; ?></title>
+session_start();
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+$request = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+// If your project is inside a folder, e.g.
+// http://localhost/learning-portal/
+// then uncomment the next two lines and change the folder name.
 
-    <style>
-        body{
-            background:#f8f9fa;
-        }
+$base = '/dashboard/LearnMe';
+if (strpos($request, $base) === 0) {
+    $request = substr($request, strlen($base));
+}
 
-        .hero-section{
-            background: linear-gradient(135deg,#1e2023,#0a58ca);
-            color:#fff;
-            padding:80px 0;
-        }
+$request = trim($request, '/');
 
-        .feature-card{
-            border:none;
-            border-radius:15px;
-            transition:0.3s;
-            box-shadow:0 4px 15px rgba(0,0,0,0.08);
-        }
+$routes = [
 
-        .feature-card:hover{
-            transform:translateY(-8px);
-        }
+    // Home
+    '' => 'home.php',
+    'home' => 'home.php',
 
-        .feature-icon{
-            font-size:60px;
-            color:#0d6efd;
-        }
+    // User Pages
+    'learnings'        => 'learning.php',
+    'subjects'        => 'subjects.php',
+    'chapters'        => 'chapters.php',
+    'lessons'          => 'lesson.php',
+    'study-notes'     => 'study-notes.php',
+    'video-lessons'   => 'video-lessons.php',
+    'tests'           => 'tests.php',
+    'login'           => 'login.php',
+    'logout'          => 'logout.php',
+    'register'        => 'register.php',
 
-        .section-title{
-            font-weight:700;
-        }
-    </style>
+    // Admin URLs
 
-    <!-- Footer CSS -->
-    <link rel="stylesheet" href="assets/css/footer.css">
-</head>
-<body>
+    // Dashboard
+    'admin/dashboard' =>    'admin/dashboard.php',
 
-<?php include 'common_files/navbar.php'; ?>
+    //Settings
+    'admin/settings'  =>    'admin/settings.php',
 
-<!-- Hero Section -->
-<section class="hero-section text-center">
-    <div class="container">
-        <h1 class="display-4 fw-bold">
-            Welcome to Learning Portal
-        </h1>
+    // Classes
+    'admin/classes/show-class'           => 'admin/classes/list.php',
+    'admin/classes/add-class'            => 'admin/classes/add.php',
+    'admin/classes/delete-class'         => 'admin/classes/delete.php',
+    'admin/classes/change-status'  => 'admin/classes/change-status.php',
 
-        <p class="lead mt-3">
-            Learn Subjects, Practice Tests and Improve Your Knowledge.
-        </p>
+    // Subjects
+    'admin/subjects/show-subject'           => 'admin/subjects/list.php',
+    'admin/subjects/add-subject'            => 'admin/subjects/add.php',
+    'admin/subjects/delete-subject'         => 'admin/subjects/delete.php',
 
-        <a href="learning.php" class="btn btn-light btn-lg mt-3">
-            Start Learning
-        </a>
-    </div>
-</section>
+    // Chapters
+    'admin/chapters/show-chapter'           => 'admin/chapters/list.php',
+    'admin/chapters/add-chapter'            => 'admin/chapters/add.php',
+    'admin/chapters/delete-chapter'         => 'admin/chapters/delete.php',
 
-<!-- Main Features -->
-<section class="py-5">
-    <div class="container">
+    // Lessons
+    'admin/lessons/show-lesson'           => 'admin/lessons/list.php',
+    'admin/lessons/add-lesson'            => 'admin/lessons/add.php',
+    'admin/lessons/delete-lesson'         => 'admin/lessons/delete.php',
+];
 
-        <div class="text-center mb-5">
-            <h2 class="section-title">Explore Portal</h2>
-            <p class="text-muted">
-                Choose what you want to do today
-            </p>
-        </div>
+if (array_key_exists($request, $routes)) {
+    require $routes[$request];
+    exit;
+}
 
-        <div class="row g-4">
-
-            <!-- Learning -->
-            <div class="col-md-6">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center p-5">
-
-                        <i class="bi bi-book-half feature-icon"></i>
-
-                        <h3 class="mt-4">
-                            Learning
-                        </h3>
-
-                        <p class="text-muted">
-                            Browse Classes → Subjects → Chapters and learn
-                            with structured content.
-                        </p>
-
-                        <a href="learning.php" class="btn btn-primary">
-                            View Learning
-                        </a>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tests -->
-            <div class="col-md-6">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center p-5">
-
-                        <i class="bi bi-pencil-square feature-icon"></i>
-
-                        <h3 class="mt-4">
-                            Tests
-                        </h3>
-
-                        <p class="text-muted">
-                            Take online tests subject-wise and evaluate
-                            your performance.
-                        </p>
-
-                        <a href="tests.php" class="btn btn-success">
-                            View Tests
-                        </a>
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- About -->
-<section class="bg-white py-5">
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-md-6">
-                <h2 class="fw-bold">
-                    How It Works?
-                </h2>
-
-                <ul class="mt-4">
-                    <li>Select Your Class</li>
-                    <li>Choose Subject</li>
-                    <li>Study Learning Material</li>
-                    <li>Attempt Subject Tests</li>
-                    <li>Track Your Progress</li>
-                </ul>
-            </div>
-
-            <div class="col-md-6 text-center">
-                <i class="bi bi-journal-check"
-                   style="font-size:140px;color:#0d6efd;">
-                </i>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<?php include 'common_files/footer.php'; ?>
-
-</body>
-</html>
+// 404
+http_response_code(404);
+require 'page-not-found.php';

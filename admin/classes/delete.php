@@ -1,8 +1,8 @@
 <?php
 
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $id = (int)($_GET['id'] ?? 0);
@@ -14,7 +14,7 @@ if($id <= 0)
     header(
         "Location: " .
         ADMIN_URL .
-        "classes/list.php"
+        "classes/show-class"
     );
 
     exit;
@@ -57,7 +57,7 @@ if(!$class)
     header(
         "Location: " .
         ADMIN_URL .
-        "classes/list.php"
+        "classes/show-class"
     );
 
     exit;
@@ -101,7 +101,7 @@ else
 header(
     "Location: " .
     ADMIN_URL .
-    "classes/list.php"
+    "classes/show-class"
 );
 
 exit;

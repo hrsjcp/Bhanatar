@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $error_message = '';
@@ -80,7 +80,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
         move_uploaded_file(
             $_FILES['notes_file']['tmp_name'],
-            '../../uploads/notes/' .
+            'uploads/notes/' .
             $notes_file
         );
     }
@@ -105,7 +105,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
         move_uploaded_file(
             $_FILES['pdf_file']['tmp_name'],
-            '../../uploads/pdfs/' .
+            'uploads/pdfs/' .
             $pdf_file
         );
     }
@@ -155,7 +155,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         $_SESSION['success'] =
             "Lesson added successfully.";
 
-        header("Location:list.php");
+        header("Location: show-lesson");
         exit;
     }
     else
@@ -205,7 +205,7 @@ body{
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+<?php include 'admin/static/admin_sidebar.php'; ?>
 
 <div class="main-content">
 
