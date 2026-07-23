@@ -63,7 +63,7 @@
         </li>
 
         <li style="background-color: #5a1010;">
-            <a href="<?php echo SITE_URL; ?>logout.php" style="color:grey;">
+            <a href="<?php echo SITE_URL; ?>logout" style="color:grey;">
                 <i class="bi-box-arrow-right"></i>&nbsp;&nbsp;Logout
             </a>
         </li>

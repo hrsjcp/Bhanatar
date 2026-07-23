@@ -27,7 +27,7 @@
         if(!isAdmin())
         {
             header(
-                "Location: " . SITE_URL . "index.php"
+                "Location: " . SITE_URL . "home"
             );
             exit;
         }

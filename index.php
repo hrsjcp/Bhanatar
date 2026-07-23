@@ -60,6 +60,23 @@ $routes = [
     'admin/lessons/show-lesson'           => 'admin/lessons/list.php',
     'admin/lessons/add-lesson'            => 'admin/lessons/add.php',
     'admin/lessons/delete-lesson'         => 'admin/lessons/delete.php',
+
+    // Tests
+    'admin/tests/show-test'           => 'admin/tests/list.php',
+    'admin/tests/add-test'            => 'admin/tests/add.php',
+    'admin/tests/delete-test'         => 'admin/tests/delete.php',
+    'admin/tests/change-status'       => 'admin/tests/change-status.php',
+
+    // Questions
+    'admin/questions/show-question'           => 'admin/questions/list.php',
+    'admin/questions/add-question'            => 'admin/questions/add.php',
+    'admin/questions/delete-question'         => 'admin/questions/delete.php',
+    'admin/questions/change-status'       => 'admin/questions/change-status.php',
+
+    // Students
+    'admin/students/show-student'           => 'admin/students/list.php',
+    'admin/students/delete-student'         => 'admin/students/delete.php',
+    'admin/students/change-status'       => 'admin/students/change-status.php'
 ];
 
 if (array_key_exists($request, $routes)) {

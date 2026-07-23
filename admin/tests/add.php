@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $success_message = '';
@@ -194,7 +194,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-    <?php include '../static/admin_sidebar.php'; ?>
+    <?php include 'admin/static/admin_sidebar.php'; ?>
 
     <div class="main-content">
 
@@ -227,7 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 </h5>
 
                                 <a
-                                    href="list.php"
+                                    href="show-test"
                                     class="btn btn-secondary btn-sm">
 
                                     <i class="bi bi-arrow-left"></i>
@@ -617,7 +617,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     </button>
 
                                     <a
-                                        href="list.php"
+                                        href="show-test"
                                         class="btn btn-outline-secondary">
 
                                         Cancel

@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $student_id = (int)($_GET['id'] ?? 0);
@@ -11,7 +11,7 @@ if($student_id <= 0)
     $_SESSION['error'] =
         "Invalid Student ID.";
 
-    header("Location:list.php");
+    header("Location:show-student");
     exit;
 }
 
@@ -55,7 +55,7 @@ if(!$student)
     $_SESSION['error'] =
         "Student not found.";
 
-    header("Location:list.php");
+    header("Location:show-student");
     exit;
 }
 
@@ -97,5 +97,5 @@ else
         "Unable to delete student.";
 }
 
-header("Location:list.php");
+header("Location:show-student");
 exit;

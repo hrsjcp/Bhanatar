@@ -65,7 +65,7 @@
             Learn Subjects, Practice Tests and Improve Your Knowledge.
         </p>
 
-        <a href="learning.php" class="btn btn-light btn-lg mt-3">
+        <a href="learnings" class="btn btn-light btn-lg mt-3">
             Start Learning
         </a>
     </div>
@@ -100,7 +100,7 @@
                             with structured content.
                         </p>
 
-                        <a href="learning.php" class="btn btn-primary">
+                        <a href="learnings" class="btn btn-primary">
                             View Learning
                         </a>
 
@@ -124,7 +124,7 @@
                             your performance.
                         </p>
 
-                        <a href="tests.php" class="btn btn-success">
+                        <a href="tests" class="btn btn-success">
                             View Tests
                         </a>
 

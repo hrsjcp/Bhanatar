@@ -16,7 +16,7 @@
     {
         if(!isLoggedIn())
         {
-            header('Location: index.php');
+            header('Location: home');
             exit;
         }
     }

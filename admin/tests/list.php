@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 /*
@@ -127,7 +127,7 @@ $active_test_count =
 
 <body>
 
-    <?php include '../static/admin_sidebar.php'; ?>
+    <?php include 'admin/static/admin_sidebar.php'; ?>
 
     <div class="main-content">
 
@@ -241,7 +241,7 @@ $active_test_count =
                         <div class="col-md-6 text-end">
 
                             <a
-                                href="add.php"
+                                href="add-test"
                                 class="btn btn-primary">
 
                                 <i class="bi bi-plus-circle"></i>
@@ -401,7 +401,7 @@ $active_test_count =
                                                 <!-- Delete -->
 
                                                 <a
-                                                    href="delete.php?id=<?php echo $row['id']; ?>"
+                                                    href="delete-test?id=<?php echo $row['id']; ?>"
                                                     class="btn btn-danger btn-sm"
                                                     onclick="return confirm('Delete this test?');">
 
@@ -414,7 +414,7 @@ $active_test_count =
                                                 <?php if ($row['status'] == 'Active') { ?>
 
                                                     <a
-                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Inactive"
+                                                        href="change-status?id=<?php echo $row['id']; ?>&status=Inactive"
                                                         class="btn btn-danger btn-sm"
                                                         onclick="return confirm('Deactivate this test?');">
 
@@ -425,7 +425,7 @@ $active_test_count =
                                                 <?php } else { ?>
 
                                                     <a
-                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                                        href="change-status?id=<?php echo $row['id']; ?>&status=Active"
                                                         class="btn btn-success btn-sm"
                                                         onclick="return confirm('Activate this test?');">
 
