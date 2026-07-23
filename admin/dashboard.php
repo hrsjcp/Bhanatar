@@ -1,7 +1,7 @@
 <?php
-require_once '../config/constants.php';
-require_once '../config/db.php';
-require_once '../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 /*
@@ -228,28 +228,28 @@ body{
         <div class="row g-4 mb-5">
 
             <div class="col-md-3">
-                <a href="classes/add.php"
+                <a href="classes/add-class"
                    class="btn btn-primary w-100 p-4 quick-action">
                     + Add Class
                 </a>
             </div>
 
             <div class="col-md-3">
-                <a href="subjects/add.php"
+                <a href="subjects/add-subject"
                    class="btn btn-success w-100 p-4 quick-action">
                     + Add Subject
                 </a>
             </div>
 
             <div class="col-md-3">
-                <a href="chapters/add.php"
+                <a href="chapters/add-chapter"
                    class="btn btn-warning w-100 p-4 quick-action">
                     + Add Chapter
                 </a>
             </div>
 
             <div class="col-md-3">
-                <a href="tests/add.php"
+                <a href="tests/add-test"
                    class="btn btn-danger w-100 p-4 quick-action">
                     + Add Test
                 </a>

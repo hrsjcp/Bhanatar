@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $class_id = (int)($_GET['id'] ?? 0);
@@ -22,7 +22,7 @@ if(
         "Invalid request.";
 
     header(
-        "Location:list.php"
+        "Location: show-class"
     );
 
     exit;
@@ -68,7 +68,7 @@ if(!$class)
         "Class not found.";
 
     header(
-        "Location:list.php"
+        "Location: show-class"
     );
 
     exit;
@@ -206,7 +206,7 @@ catch(Exception $e)
 }
 
 header(
-    "Location:list.php"
+    "Location: show-class"
 );
 
 exit;

@@ -1,8 +1,8 @@
 <?php
 
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 
 requireAdmin();
 
@@ -16,7 +16,7 @@ $id = (int)($_GET['id'] ?? 0);
 
 if ($id <= 0) {
     $_SESSION['error'] = "Invalid Question ID.";
-    header("Location: list.php");
+    header("Location: show-question");
     exit;
 }
 
@@ -38,7 +38,7 @@ $result = mysqli_stmt_get_result($stmt);
 
 if (mysqli_num_rows($result) == 0) {
     $_SESSION['error'] = "Question not found.";
-    header("Location: list.php");
+    header("Location: show-question");
     exit;
 }
 
@@ -61,5 +61,5 @@ if (mysqli_stmt_execute($stmt)) {
     $_SESSION['error'] = "Unable to delete question.";
 }
 
-header("Location: list.php");
+header("Location: show-question");
 exit;

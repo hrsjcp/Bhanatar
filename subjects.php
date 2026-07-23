@@ -7,7 +7,7 @@
 
     if($class_id <= 0)
     {
-        header("Location: learning.php");
+        header("Location: learnings");
         exit;
     }
 
@@ -139,11 +139,11 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="index.php">Home</a>
+                <a href="home">Home</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="learning.php">Learning</a>
+                <a href="learnings">Learning</a>
             </li>
 
             <li class="breadcrumb-item active">
@@ -199,7 +199,7 @@
                                 <?php echo $subject['description']; ?>
                             </p>
 
-                            <a href="chapters.php?class_id=<?php echo $class['id']; ?>&subject_id=<?php echo $subject['id']; ?>"
+                            <a href="chapters?class_id=<?php echo $class['id']; ?>&subject_id=<?php echo $subject['id']; ?>"
                                class="btn btn-outline-<?php echo $subject['color']; ?>">
 
                                 View Chapters

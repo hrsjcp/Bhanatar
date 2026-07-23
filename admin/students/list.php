@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $sql = "
@@ -98,7 +98,7 @@ body{
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+<?php include 'admin/static/admin_sidebar.php'; ?>
 
 <div class="main-content">
 
@@ -363,7 +363,7 @@ body{
                                     </a> -->
 
                                     <a
-                                        href="delete.php?id=<?php echo $row['id']; ?>"
+                                        href="delete-student?id=<?php echo $row['id']; ?>"
                                         class="btn btn-danger btn-sm"
                                         onclick="return confirm('Delete this student?');">
 
@@ -374,7 +374,7 @@ body{
                                     <?php if($row['status'] == 'Active') { ?>
 
                                         <a
-                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Suspended"
+                                            href="change-status?id=<?php echo $row['id']; ?>&status=Suspended"
                                             class="btn btn-danger btn-sm"
                                             title="Suspend Student"
                                             onclick="return confirm('Are you sure you want to suspend this student?');">
@@ -386,7 +386,7 @@ body{
                                     <?php } else { ?>
 
                                         <a
-                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                            href="change-status?id=<?php echo $row['id']; ?>&status=Active"
                                             class="btn btn-success btn-sm"
                                             title="Activate Student"
                                             onclick="return confirm('Are you sure you want to activate this student?');">

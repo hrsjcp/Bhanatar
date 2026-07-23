@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $selected_class = "";
@@ -97,7 +97,7 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
 </head>
 
 <body>
-    <?php include '../static/admin_sidebar.php'; ?>
+    <?php include 'admin/static/admin_sidebar.php'; ?>
     <div class="main-content">
         <div class="topbar d-flex justify-content-between">
             <h4>Add Question</h4>
@@ -176,7 +176,7 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
                         </div>
 
                         <button class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Question</button>
-                        <a href="list.php" class="btn btn-secondary">Back</a>
+                        <a href="show-question" class="btn btn-secondary">Back</a>
 
                     </form>
                 </div>

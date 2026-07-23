@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $chapter_id = (int)($_GET['id'] ?? 0);
@@ -11,7 +11,7 @@ if($chapter_id <= 0)
     $_SESSION['error'] =
         "Invalid Chapter ID.";
 
-    header("Location:list.php");
+    header("Location: show-chapter");
     exit;
 }
 
@@ -57,7 +57,7 @@ if(!$chapter)
     $_SESSION['error'] =
         "Chapter not found.";
 
-    header("Location:list.php");
+    header("Location: show-chapter");
     exit;
 }
 
@@ -99,5 +99,5 @@ else
         "Unable to delete chapter.";
 }
 
-header("Location:list.php");
+header("Location: show-chapter");
 exit;

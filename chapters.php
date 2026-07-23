@@ -8,7 +8,7 @@
 
     if($subject_id <= 0)
     {
-        header("Location: learning.php");
+        header("Location: learnings");
         exit;
     }
 
@@ -164,15 +164,15 @@ body{
         <ol class="breadcrumb">
 
             <li class="breadcrumb-item">
-                <a href="index.php">Home</a>
+                <a href="home">Home</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="learning.php">Learning</a>
+                <a href="learnings">Learning</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="subjects.php?class=<?php echo $subject['class_name']; ?>">
+                <a href="subjects?class=<?php echo $subject['class_name']; ?>">
                     <?php echo $subject['class_name']; ?>
                 </a>
             </li>
@@ -228,7 +228,7 @@ body{
                             </p>
 
                             <a
-                                href="lesson.php?class_id=<?php echo urlencode($subject['class_id']); ?>&subject_id=<?php echo urlencode($subject['id']); ?>&chapter_id=<?php echo $chapter['id']; ?>"
+                                href="lessons?class_id=<?php echo urlencode($subject['class_id']); ?>&subject_id=<?php echo urlencode($subject['id']); ?>&chapter_id=<?php echo $chapter['id']; ?>"
                                 class="btn btn-primary">
 
                                 <i class="bi bi-book me-1"></i>

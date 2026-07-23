@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $error_message = '';
@@ -90,7 +90,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
             $_SESSION['success'] =
                 "Chapter added successfully.";
 
-            header("Location:list.php");
+            header("Location: show-chapter");
             exit;
         }
         else
@@ -151,7 +151,7 @@ body{
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+<?php include 'admin/static/admin_sidebar.php'; ?>
 
 <div class="main-content">
 
@@ -341,7 +341,7 @@ body{
                     </button>
 
                     <a
-                        href="list.php"
+                        href="show-chapter"
                         class="btn btn-secondary">
 
                         Cancel

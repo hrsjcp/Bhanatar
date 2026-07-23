@@ -69,7 +69,7 @@ body{
             </p>
 
             <a
-                href="<?php echo SITE_URL . 'index.php'; ?>"
+                href="<?php echo SITE_URL . 'home'; ?>"
                 class="btn btn-primary">
 
                 Go To Home

@@ -5,7 +5,7 @@
 
         <div class="row text-center">
             <div class="col-md-4 mb-4">
-                <a href="study-notes.php"
+                <a href="study-notes"
                     class="text-decoration-none text-dark">
 
                     <i class="bi bi-journal-bookmark fs-1 text-primary"></i>
@@ -22,7 +22,7 @@
             </div>
 
             <div class="col-md-4 mb-4">
-                <a href="video-lessons.php"
+                <a href="video-lessons"
                     class="text-decoration-none text-dark">
 
                     <i class="bi bi-camera-video fs-1 text-danger"></i>
@@ -38,7 +38,7 @@
             </div>
 
             <div class="col-md-4 mb-4">
-                <a href="practice-questions.php"
+                <a href="practice-questions"
                     class="text-decoration-none text-dark">
 
                     <i class="bi bi-patch-question fs-1 text-success"></i>

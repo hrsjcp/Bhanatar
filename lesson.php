@@ -10,7 +10,7 @@
 
     if($subject_id <= 0 || $chapter_id <= 0)
     {
-        header("Location: learning.php");
+        header("Location: learnings");
         exit;
     }
 
@@ -484,7 +484,7 @@ body{
 
                         <div class="chapter-item">
 
-                            <a href="lesson.php?class_id=<?php echo $class_id; ?>&subject_id=<?php echo $subject_id; ?>&chapter_id=<?php echo $chapter['id']; ?>">
+                            <a href="lessons?class_id=<?php echo $class_id; ?>&subject_id=<?php echo $subject_id; ?>&chapter_id=<?php echo $chapter['id']; ?>">
 
                                 <?php echo htmlspecialchars($chapter['chapter_name']); ?>
 

@@ -162,7 +162,7 @@ body{
 <p><strong>Password:</strong> <?php echo htmlspecialchars($password); ?></p>
 </div>
 
-<a href="login.php" class="btn btn-success btn-lg">
+<a href="login" class="btn btn-success btn-lg">
 <i class="bi bi-box-arrow-in-right"></i> Proceed To Login
 </a>
 
@@ -284,11 +284,11 @@ Student ID will be generated automatically after registration.
 
 <div class="text-center mt-4">
 Already have an account?
-<a href="login.php">Login Here</a>
+<a href="login">Login Here</a>
 </div>
 
 <div class="text-center mt-3">
-<a href="index.php" class="btn btn-outline-secondary">
+<a href="home" class="btn btn-outline-secondary">
 <i class="bi bi-arrow-left"></i> Back To Home
 </a>
 </div>

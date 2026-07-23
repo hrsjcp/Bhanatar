@@ -1,7 +1,7 @@
 <?php
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 requireAdmin();
 
 $records_per_page = 200;
@@ -76,7 +76,7 @@ $result = mysqli_query($conn, $sql);
 
 <body>
 
-    <?php include '../static/admin_sidebar.php'; ?>
+    <?php include 'admin/static/admin_sidebar.php'; ?>
 
     <div class="main-content">
 
@@ -124,7 +124,7 @@ $result = mysqli_query($conn, $sql);
             <div class="card page-card">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Question List</h5>
-                    <a href="add.php" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Question</a>
+                    <a href="add-question" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Question</a>
                 </div>
 
                 <div class="card-body">
@@ -179,7 +179,7 @@ $result = mysqli_query($conn, $sql);
                                         </td>
                                         <td>
                                             <a
-                                                href="delete.php?id=<?php echo $row['id']; ?>"
+                                                href="delete-question?id=<?php echo $row['id']; ?>"
                                                 class="btn btn-danger btn-sm"
                                                 title="Delete Question"
                                                 onclick="return confirm('Are you sure you want to delete this question?');">
@@ -187,9 +187,9 @@ $result = mysqli_query($conn, $sql);
                                             </a>
 
                                             <?php if ($row['status'] == 'Active') { ?>
-                                                <a href="change-status.php?id=<?= $row['id'] ?>&status=Inactive" class="btn btn-danger btn-sm"><i class="bi bi-x-lg"></i></a>
+                                                <a href="change-status?id=<?= $row['id'] ?>&status=Inactive" class="btn btn-danger btn-sm"><i class="bi bi-x-lg"></i></a>
                                             <?php } else { ?>
-                                                <a href="change-status.php?id=<?= $row['id'] ?>&status=Active" class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i></a>
+                                                <a href="change-status?id=<?= $row['id'] ?>&status=Active" class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i></a>
                                             <?php } ?>
                                         </td>
                                     </tr>

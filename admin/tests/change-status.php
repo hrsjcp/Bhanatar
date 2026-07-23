@@ -1,8 +1,8 @@
 <?php
 
-require_once '../../config/constants.php';
-require_once '../../config/db.php';
-require_once '../../common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 
 requireAdmin();
 
@@ -21,7 +21,7 @@ if (
         "Invalid Test ID.";
 
     header(
-        "Location: list.php"
+        "Location: show-test"
     );
 
     exit;
@@ -36,7 +36,7 @@ if (
         "Invalid Status.";
 
     header(
-        "Location: list.php"
+        "Location: show-test"
     );
 
     exit;
@@ -57,7 +57,7 @@ if (
         "Invalid Status Value.";
 
     header(
-        "Location: list.php"
+        "Location: show-test"
     );
 
     exit;
@@ -106,7 +106,7 @@ if (
         "Test not found.";
 
     header(
-        "Location: list.php"
+        "Location: show-test"
     );
 
     exit;
@@ -150,7 +150,7 @@ if (
 }
 
 header(
-    "Location: list.php"
+    "Location: show-test"
 );
 
 exit;

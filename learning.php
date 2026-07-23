@@ -96,7 +96,7 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="index.php">Home</a>
+                <a href="home">Home</a>
             </li>
             <li class="breadcrumb-item active">
                 Learning
@@ -145,7 +145,7 @@
                             </p>
 
                             <a
-                                href="subjects.php?class_id=<?php echo $row['id']; ?>"
+                                href="subjects?class_id=<?php echo $row['id']; ?>"
                                 class="btn btn-primary mt-2">
 
                                 Explore
