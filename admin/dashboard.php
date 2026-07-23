@@ -35,9 +35,9 @@ $chapter_count = mysqli_fetch_assoc($result)['total'];
 
 $result = mysqli_query(
     $conn,
-    "SELECT COUNT(*) total FROM students WHERE status='Active'"
+    "SELECT COUNT(*) total FROM tests WHERE status='Active'"
 );
-$student_count = mysqli_fetch_assoc($result)['total'];
+$test_count = mysqli_fetch_assoc($result)['total'];
 
 /*
 |--------------------------------------------------------------------------
@@ -130,17 +130,13 @@ body{
 <div class="main-content">
 
     <!-- Top Bar -->
-
     <div class="topbar d-flex justify-content-between">
-
         <h4 class="mb-0">
             Dashboard
         </h4>
-
         <div>
             Welcome Admin
         </div>
-
     </div>
 
     <div class="container-fluid p-4">
@@ -209,10 +205,10 @@ body{
 
                     <div class="card-body">
 
-                        <h6>Active Students</h6>
+                        <h6>Active Tests</h6>
 
                         <h2 class="text-danger">
-                            <?php echo $student_count; ?>
+                            <?php echo $test_count; ?>
                         </h2>
 
                     </div>

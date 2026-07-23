@@ -99,7 +99,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
     )
     {
         $_SESSION['error'] =
-            "Your account has been suspended. Please contact administrator.";
+            "* Your account has been suspended. Please contact administrator.<br>* Email us with your Student ID (Ex. SID000000) on " . SITE_EMAIL;
 
         header('Location: login.php');
         exit;

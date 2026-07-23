@@ -28,4 +28,8 @@
 
     define('DB_PORT', 3309);
 
+
+
+    define('SITE_EMAIL', 'admin@learnme.com');
+
 ?>
