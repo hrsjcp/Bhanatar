@@ -4,6 +4,8 @@
         session_start();
     }
 
+    require_once 'auth.php';
+
     function isAdmin()
     {
         return

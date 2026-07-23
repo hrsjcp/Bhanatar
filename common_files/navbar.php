@@ -34,9 +34,15 @@
                     <a class="nav-link" href="tests.php">Tests</a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="login.php">Login</a>
-                </li>
+                <?php if(isLoggedIn()) { ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="logout.php" style="color: red; font-weight:bold;">Logout</a>
+                    </li>
+                <?php } else { ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.php">Login</a>
+                    </li>
+                <?php } ?>
             </ul>
         </div>
     </div>
