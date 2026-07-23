@@ -162,7 +162,7 @@ body{
     );
 
     text-align:center;
-    padding:10px;
+    padding:0px;
 }
 
 .video-icon{
@@ -213,7 +213,11 @@ body{
     box-shadow:0 4px 20px rgba(0,0,0,.08);
 }
 
+
 </style>
+
+<!-- Footer CSS -->
+    <link rel="stylesheet" href="assets/css/footer.css">
 
 </head>
 
@@ -258,7 +262,7 @@ body{
             <div class="card video-card h-100">
                 <div class="video-header">
                     <div class="card lesson-card">
-                        <div class="card-body" style="padding: 10px;">
+                        <div class="card-body" style="padding: 0px;">
                             <div class="ratio ratio-16x9 video-frame">
                                 <iframe
                                     src="<?php echo htmlspecialchars($row['video_url']); ?>"

@@ -1,151 +1,203 @@
 <?php
-header("Location: index.php");
 require_once 'config/constants.php';
-session_start();
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Tests | <?php echo SITE_NAME; ?></title>
+    <title>
+        Tests | <?php echo SITE_NAME; ?>
+    </title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
 
-<style>
+    <style>
+        body {
+            background: #f8f9fa;
+        }
 
-body{
-    background:#f8f9fa;
-}
+        .page-header {
+            background: linear-gradient(135deg, #1e2023, #0a58ca);
+            color: #fff;
+            padding: 60px 0;
+        }
 
-.page-header{
-    background:linear-gradient(135deg,#1e2023,#0a58ca);
-    color:#fff;
-    padding:60px 0;
-}
+        .filter-card,
+        .test-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.filter-card,
-.test-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
+        .test-card {
+            transition: .3s;
+        }
 
-.test-card{
-    transition:.3s;
-}
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
 
-.test-card:hover{
-    transform:translateY(-5px);
-}
-
-.test-icon{
-    font-size:50px;
-    color:#0d6efd;
-}
-
-.hidden{
-    display:none;
-}
-
-</style>
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
+
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+    <?php include 'common_files/navbar.php'; ?>
 
-<!-- Header -->
+    <!-- Header -->
 
-<section class="page-header">
+    <section class="page-header">
 
-    <div class="container text-center">
+        <div class="container text-center">
 
-        <h1 class="fw-bold">
-            Practice Tests
-        </h1>
+            <h1 class="fw-bold">
+                Practice Tests
+            </h1>
 
-        <p class="lead mb-0">
-            Select Class & Subject to find available tests
-        </p>
+            <p class="lead mb-0">
+                Select Class, Subject and Chapter
+            </p>
 
-    </div>
+        </div>
 
-</section>
+    </section>
 
-<div class="container py-5">
+    <div class="container py-5">
 
-    <!-- Filter Card -->
+        <!-- Filter Card -->
 
-    <div class="card filter-card mb-5">
+        <div class="card filter-card mb-5">
 
-        <div class="card-body">
+            <div class="card-body">
 
-            <div class="row g-3">
+                <div class="row g-3">
 
-                <!-- Class -->
+                    <!-- Class -->
 
-                <div class="col-md-4">
+                    <div class="col-md-3">
 
-                    <label class="form-label">
-                        Select Class
-                    </label>
+                        <label class="form-label">
+                            Select Class
+                        </label>
 
-                    <select id="classSelect"
+                        <select
+                            id="classSelect"
                             class="form-select">
 
-                        <option value="">
-                            Select Class
-                        </option>
-
-                        <?php for($i=1;$i<=12;$i++) { ?>
-                            <option value="<?php echo $i; ?>">
-                                Std <?php echo $i; ?>
+                            <option value="">
+                                Select Class
                             </option>
-                        <?php } ?>
 
-                    </select>
+                            <?php
 
-                </div>
+                            $sql = "
+                            SELECT
+                                id,
+                                class_name
+                            FROM classes
+                            WHERE status = 'Active'
+                            ORDER BY class_name
+                            ";
 
-                <!-- Subject -->
+                            $result = mysqli_query(
+                                $conn,
+                                $sql
+                            );
 
-                <div class="col-md-4">
+                            while (
+                                $row =
+                                mysqli_fetch_assoc($result)
+                            ) {
+                            ?>
 
-                    <label class="form-label">
-                        Select Subject
-                    </label>
+                                <option
+                                    value="<?php echo $row['id']; ?>">
 
-                    <select id="subjectSelect"
+                                    <?php echo $row['class_name']; ?>
+
+                                </option>
+
+                            <?php
+                            }
+                            ?>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Subject -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Select Subject
+                        </label>
+
+                        <select
+                            id="subjectSelect"
                             class="form-select"
                             disabled>
 
-                        <option value="">
-                            Select Subject
-                        </option>
+                            <option value="">
+                                Select Subject
+                            </option>
 
-                    </select>
+                        </select>
 
-                </div>
+                    </div>
 
-                <!-- Button -->
+                    <!-- Chapter -->
 
-                <div class="col-md-4">
+                    <div class="col-md-3">
 
-                    <label class="form-label d-block">
-                        &nbsp;
-                    </label>
+                        <label class="form-label">
+                            Select Chapter
+                        </label>
 
-                    <button id="getTestsBtn"
+                        <select
+                            id="chapterSelect"
+                            class="form-select"
+                            disabled>
+
+                            <option value="">
+                                Select Chapter
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Search Button -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label d-block">
+                            &nbsp;
+                        </label>
+
+                        <button
+                            type="button"
+                            id="getTestsBtn"
                             class="btn btn-primary w-100">
 
-                        <i class="bi bi-search"></i>
-                        Get Tests
+                            <i class="bi bi-search"></i>
 
-                    </button>
+                            Search Tests
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -153,210 +205,236 @@ body{
 
         </div>
 
-    </div>
+        <!-- Results -->
 
-    <!-- Tests Section -->
-
-    <div id="testsContainer"
-         class="row g-4 hidden">
-
-    </div>
-
-</div>
-
-<?php include 'common_files/footer.php'; ?>
-
-<script>
-
-const subjects = {
-
-    1: ["English","Gujarati","Mathematics"],
-
-    2: ["English","Gujarati","Mathematics"],
-
-    3: ["English","Gujarati","Mathematics"],
-
-    4: ["English","Gujarati","Mathematics","Science"],
-
-    5: ["English","Gujarati","Mathematics","Science"],
-
-    6: ["English","Gujarati","Mathematics","Science","Social Science"],
-
-    7: ["English","Gujarati","Mathematics","Science","Social Science"],
-
-    8: ["English","Gujarati","Mathematics","Science","Social Science"],
-
-    9: ["English","Gujarati","Mathematics","Science","Social Science"],
-
-    10: ["English","Gujarati","Mathematics","Science","Social Science"],
-
-    11: ["Physics","Chemistry","Biology","Mathematics","English"],
-
-    12: ["Physics","Chemistry","Biology","Mathematics","English"]
-
-};
-
-const classSelect = document.getElementById("classSelect");
-const subjectSelect = document.getElementById("subjectSelect");
-
-classSelect.addEventListener("change", function(){
-
-    let selectedClass = this.value;
-
-    subjectSelect.innerHTML =
-        '<option value="">Select Subject</option>';
-
-    if(selectedClass === "")
-    {
-        subjectSelect.disabled = true;
-        return;
-    }
-
-    subjectSelect.disabled = false;
-
-    subjects[selectedClass].forEach(subject => {
-
-        subjectSelect.innerHTML +=
-            `<option value="${subject}">
-                ${subject}
-            </option>`;
-
-    });
-
-});
-
-document.getElementById("getTestsBtn")
-.addEventListener("click", function(){
-
-    let selectedClass = classSelect.value;
-    let selectedSubject = subjectSelect.value;
-
-    if(selectedClass === "")
-    {
-        alert("Please select class");
-        return;
-    }
-
-    if(selectedSubject === "")
-    {
-        alert("Please select subject");
-        return;
-    }
-
-    const html = `
-
-    <div class="col-md-4">
-
-        <div class="card test-card h-100">
-
-            <div class="card-body text-center">
-
-                <i class="bi bi-pencil-square test-icon"></i>
-
-                <h5 class="mt-3">
-                    Chapter 1 Test
-                </h5>
-
-                <p>
-                    Class : ${selectedClass}
-                    <br>
-                    Subject : ${selectedSubject}
-                    <br>
-                    Chapter : 1
-                </p>
-
-                <a href="test.php?class=${selectedClass}&subject=${selectedSubject}&chapter=1"
-                   class="btn btn-primary">
-
-                    Start Test
-
-                </a>
-
-            </div>
+        <div
+            id="testsContainer"
+            class="row g-4">
 
         </div>
 
     </div>
 
-    <div class="col-md-4">
+    <?php include 'common_files/footer.php'; ?>
 
-        <div class="card test-card h-100">
+    <script>
+        const classSelect =
+            document.getElementById(
+                "classSelect"
+            );
 
-            <div class="card-body text-center">
+        const subjectSelect =
+            document.getElementById(
+                "subjectSelect"
+            );
 
-                <i class="bi bi-pencil-square test-icon"></i>
+        const chapterSelect =
+            document.getElementById(
+                "chapterSelect"
+            );
 
-                <h5 class="mt-3">
-                    Chapter 2 Test
-                </h5>
+        /*
+        |--------------------------------------------------------------------------
+        | Class Change
+        |--------------------------------------------------------------------------
+        */
 
-                <p>
-                    Class : ${selectedClass}
-                    <br>
-                    Subject : ${selectedSubject}
-                    <br>
-                    Chapter : 2
-                </p>
+        classSelect.addEventListener(
+            "change",
+            async function() {
+                let classId =
+                    this.value;
 
-                <a href="test.php?class=${selectedClass}&subject=${selectedSubject}&chapter=2"
-                   class="btn btn-success">
+                subjectSelect.innerHTML =
+                    '<option value="">Select Subject</option>';
 
-                    Start Test
+                chapterSelect.innerHTML =
+                    '<option value="">Select Chapter</option>';
 
-                </a>
+                chapterSelect.disabled =
+                    true;
 
-            </div>
+                if (classId === "") {
+                    subjectSelect.disabled =
+                        true;
 
-        </div>
+                    return;
+                }
 
-    </div>
+                try {
+                    const response =
+                        await fetch(
+                            'ajax/get-subjects.php?class_id=' +
+                            classId
+                        );
 
-    <div class="col-md-4">
+                    const subjects =
+                        await response.json();
 
-        <div class="card test-card h-100">
+                    subjectSelect.disabled =
+                        false;
 
-            <div class="card-body text-center">
+                    subjects.forEach(
+                        subject => {
+                            subjectSelect.innerHTML +=
+                                `
+                            <option value="${subject.id}">
+                                ${subject.subject_name}
+                            </option>
+                            `;
+                        }
+                    );
+                } catch (error) {
+                    console.log(error);
+                }
+            }
+        );
 
-                <i class="bi bi-award test-icon"></i>
+        /*
+        |--------------------------------------------------------------------------
+        | Subject Change
+        |--------------------------------------------------------------------------
+        */
 
-                <h5 class="mt-3">
-                    Full Subject Test
-                </h5>
+        subjectSelect.addEventListener(
+            "change",
+            async function() {
+                let subjectId =
+                    this.value;
 
-                <p>
-                    Class : ${selectedClass}
-                    <br>
-                    Subject : ${selectedSubject}
-                    <br>
-                    All Chapters
-                </p>
+                chapterSelect.innerHTML =
+                    '<option value="">Select Chapter</option>';
 
-                <a href="test.php?class=${selectedClass}&subject=${selectedSubject}&chapter=all"
-                   class="btn btn-warning">
+                if (subjectId === "") {
+                    chapterSelect.disabled =
+                        true;
 
-                    Start Test
+                    return;
+                }
 
-                </a>
+                try {
+                    const response =
+                        await fetch(
+                            'ajax/get-chapters.php?subject_id=' +
+                            subjectId
+                        );
 
-            </div>
+                    const chapters =
+                        await response.json();
 
-        </div>
+                    chapterSelect.disabled =
+                        false;
 
-    </div>
+                    chapters.forEach(
+                        chapter => {
+                            chapterSelect.innerHTML +=
+                                `
+                            <option value="${chapter.id}">
+                                ${chapter.chapter_name}
+                            </option>
+                            `;
+                        }
+                    );
+                } catch (error) {
+                    console.log(error);
+                }
+            }
+        );
 
-    `;
+        /*
+        |--------------------------------------------------------------------------
+        | Search Tests
+        |--------------------------------------------------------------------------
+        */
 
-    document.getElementById("testsContainer")
-        .innerHTML = html;
+        document
+            .getElementById(
+                "getTestsBtn"
+            )
+            .addEventListener(
+                "click",
+                async function() {
+                    let classId =
+                        classSelect.value;
 
-    document.getElementById("testsContainer")
-        .classList.remove("hidden");
+                    let subjectId =
+                        subjectSelect.value;
 
-});
+                    let chapterId =
+                        chapterSelect.value;
 
-</script>
+                    if (classId === "") {
+                        alert(
+                            "Please select class."
+                        );
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+                        return;
+                    }
+
+                    if (subjectId === "") {
+                        alert(
+                            "Please select subject."
+                        );
+
+                        return;
+                    }
+
+                    try {
+                        loadTests(
+                            1,
+                            classId,
+                            subjectId,
+                            chapterId
+                        );
+
+                        const html =
+                            await response.text();
+
+                        document
+                            .getElementById(
+                                "testsContainer"
+                            )
+                            .innerHTML =
+                            html;
+                    } catch (error) {
+                        console.log(error);
+                    }
+                }
+            );
+
+        async function loadTests(
+            page,
+            classId,
+            subjectId,
+            chapterId
+        ) {
+            const response =
+                await fetch(
+                    'ajax/search-tests.php' +
+                    '?page=' +
+                    page +
+                    '&class_id=' +
+                    classId +
+                    '&subject_id=' +
+                    subjectId +
+                    '&chapter_id=' +
+                    chapterId
+                );
+
+            const html =
+                await response.text();
+
+            document
+                .getElementById(
+                    "testsContainer"
+                )
+                .innerHTML =
+                html;
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

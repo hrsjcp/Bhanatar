@@ -103,15 +103,12 @@ body{
 <div class="main-content">
 
     <div class="topbar d-flex justify-content-between">
-
         <h4 class="mb-0">
             Manage Students
         </h4>
-
         <div>
             Welcome Admin
         </div>
-
     </div>
 
     <div class="container-fluid p-4">
@@ -165,6 +162,17 @@ body{
                         <h6>Active Students</h6>
                         <h2 class="text-success">
                             <?php echo $active_student_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Suspended Students</h6>
+                        <h2 class="text-warning">
+                            <?php echo $student_count - $active_student_count; ?>
                         </h2>
                     </div>
                 </div>
@@ -327,7 +335,7 @@ body{
                                     <?php if($row['status'] == 'Active') { ?>
                                         <span class="badge bg-success">Active</span>
                                     <?php } else { ?>
-                                        <span class="badge bg-danger">Inactive</span>
+                                        <span class="badge bg-danger">Suspended</span>
                                     <?php } ?>
                                 </td>
 
@@ -346,13 +354,13 @@ body{
 
                                 <td>
 
-                                    <a
+                                    <!-- <a
                                         href="view.php?id=<?php echo $row['id']; ?>"
                                         class="btn btn-info btn-sm">
 
                                         <i class="bi bi-eye"></i>
 
-                                    </a>
+                                    </a> -->
 
                                     <a
                                         href="delete.php?id=<?php echo $row['id']; ?>"
@@ -362,6 +370,32 @@ body{
                                         <i class="bi bi-trash"></i>
 
                                     </a>
+
+                                    <?php if($row['status'] == 'Active') { ?>
+
+                                        <a
+                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Suspended"
+                                            class="btn btn-danger btn-sm"
+                                            title="Suspend Student"
+                                            onclick="return confirm('Are you sure you want to suspend this student?');">
+
+                                            <i class="bi bi-x-lg"></i>
+
+                                        </a>
+
+                                    <?php } else { ?>
+
+                                        <a
+                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                            class="btn btn-success btn-sm"
+                                            title="Activate Student"
+                                            onclick="return confirm('Are you sure you want to activate this student?');">
+
+                                            <i class="bi bi-check-lg"></i>
+
+                                        </a>
+
+                                    <?php } ?>
 
                                 </td>
 

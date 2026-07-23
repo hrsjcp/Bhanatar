@@ -18,11 +18,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['is_logged_in'] = true;
         $_SESSION['is_admin_loggedIn'] = true;
         $_SESSION['user_type']    = 'admin';
-
         $_SESSION['admin_id']     = 'ADM000001';
         $_SESSION['admin_name']   = 'Administrator';
 
-        header('Location: index.php');
+        header("Location: " . SITE_URL . "admin/dashboard.php");
         exit;
     }
 
@@ -100,7 +99,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
     )
     {
         $_SESSION['error'] =
-            "Your account has been suspended. Please contact administrator.";
+            "* Your account has been suspended. Please contact administrator.<br>* Email us with your Student ID (Ex. SID000000) on " . SITE_EMAIL;
 
         header('Location: login.php');
         exit;
@@ -125,11 +124,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
 
     $_SESSION['is_logged_in'] = true;
     $_SESSION['user_type']    = 'student';
-
     $_SESSION['student_db_id'] = $student['id'];
-
     $_SESSION['student_id'] = $student['student_id'];
-
     $_SESSION['student_name'] = $student['name'];
 
     header('Location: index.php');

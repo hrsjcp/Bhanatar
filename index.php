@@ -124,7 +124,7 @@
                             your performance.
                         </p>
 
-                        <a href="tests.php" class="btn btn-success disabled">
+                        <a href="tests.php" class="btn btn-success">
                             View Tests
                         </a>
 
