@@ -81,7 +81,7 @@ $review = $result['review'];
             $class = "correct";
             $status = '<span class="badge bg-success badge-box">Correct</span>';
 
-            if ($r['selected'] == 0) {
+            if ($r['selected'] === '') {
                 $class = "unanswered";
                 $status = '<span class="badge bg-warning text-dark badge-box">Not Answered</span>';
             } elseif (!$r['is_correct']) {

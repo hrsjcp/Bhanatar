@@ -93,6 +93,8 @@ $remaining = max(
     $exam['duration'] - (time() - $exam['started'])
 );
 
+$_SESSION['test_started_at'] = date('Y-m-d H:i:s');
+
 ?>
 <!doctype html>
 

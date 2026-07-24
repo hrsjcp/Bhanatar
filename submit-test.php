@@ -28,6 +28,7 @@ $userAnswers = $_POST['answers'] ?? [];
 $correct = 0;
 $wrong = 0;
 $notAnswered = 0;
+$totalQuestions = count($questions);
 $totalMarks = count($questions);
 $obtained = 0;
 $review = [];
@@ -84,7 +85,74 @@ $_SESSION['result_' . $test_id] = [
     'review' => $review
 ];
 
+$student_id = $_SESSION['student_id'] ?? 'USR000000';
+
+$started_at = $_SESSION['test_started_at'];
+$submitted_at = date('Y-m-d H:i:s');
+$time_taken = time() - strtotime($started_at);
+$ip_address = $_SERVER['REMOTE_ADDR'] ?? '';
+$browser = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$userAgent = $_SERVER['HTTP_USER_AGENT'];
+
+if (preg_match('/mobile/i', $userAgent)) {
+    $device_type = 'Mobile';
+} elseif (preg_match('/tablet|ipad/i', $userAgent)) {
+    $device_type = 'Tablet';
+} else {
+    $device_type = 'Desktop';
+}
+
+$stmt = $conn->prepare("
+INSERT INTO test_attempts
+(
+    student_id,
+    test_id,
+    started_at,
+    submitted_at,
+    total_questions,
+    max_score,
+    score,
+    percentage,
+    correct_answers,
+    wrong_answers,
+    unanswered,
+    time_taken,
+    ip_address,
+    browser,
+    device_type,
+    status
+)
+VALUES
+(
+    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted'
+)
+");
+
+$stmt->bind_param(
+    "sissiiidiiissss",
+    $student_id,
+    $test_id,
+    $started_at,
+    $submitted_at,
+    $totalQuestions,
+    $totalMarks,
+    $obtained,
+    $percentage,
+    $correct,
+    $wrong,
+    $notAnswered,
+    $time_taken,
+    $ip_address,
+    $browser,
+    $device_type
+);
+
+$stmt->execute();
+$attempt_id = $stmt->insert_id;
+$stmt->close();
+
 unset($_SESSION[$key]);
+unset($_SESSION['test_started_at']);
 
 header("Location: result.php?id=" . $test_id);
 exit;
