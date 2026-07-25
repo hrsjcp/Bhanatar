@@ -6,7 +6,7 @@
     |--------------------------------------------------------------------------
     */
 
-    define('SITE_NAME', 'LearnMe');
+    define('SITE_NAME', 'Bhanatar');
 
     define('SITE_URL', 'http://localhost:8080/dashboard/LearnMe/');
 
