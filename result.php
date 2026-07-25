@@ -3,10 +3,11 @@ require_once 'config/constants.php';
 require_once 'config/db.php';
 session_start();
 
-$test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+$test_id = isset($_GET['test_id']) ? (int)$_GET['test_id'] : 0;
+$attempt_id = isset($_GET['attempt_id']) ? (int)$_GET['attempt_id'] : 0;
 $key = 'result_' . $test_id;
 
-if ($test_id <= 0 || !isset($_SESSION[$key])) {
+if ($test_id <= 0 || !isset($_SESSION[$key]) || $attempt_id <= 0) {
     require 'page-not-found.php';
     exit;
 }
@@ -59,12 +60,16 @@ $pass = $result['obtained_marks'] >= ($test['passing_marks'] ?? 0);
             font-size: 60px;
             font-weight: bold
         }
+
+        .pdf-hide{
+            display:none !important;
+        }
     </style>
 </head>
 
 <body>
 
-    <div class="container py-5">
+    <div id="resultPDF" class="container py-5">
 
         <div class="hero mb-4 text-center">
             <h2><?= htmlspecialchars($test['test_name']) ?></h2>
@@ -157,15 +162,104 @@ $pass = $result['obtained_marks'] >= ($test['passing_marks'] ?? 0);
                     <i class="bi bi-eye"></i> Review Answers
                 </a>
 
-                <a href="tests.php" class="btn btn-success">
+                <a href="tests.php" class="btn btn-success back-btn">
                     <i class="bi bi-house"></i> Back to Tests
                 </a>
+
+                <button
+                    class="btn btn-danger no-print"
+                    onclick="downloadResult()">
+
+                    <i class="bi bi-file-earmark-pdf"></i>
+
+                    Download Result
+
+                </button>
 
             </div>
 
         </div>
 
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        function downloadResult()
+        {
+
+            const downloadButton=document.querySelector(".no-print");
+
+            const backButton=document.querySelector(".back-btn");
+
+            if(downloadButton)
+                downloadButton.classList.add("pdf-hide");
+
+            if(backButton)
+                backButton.classList.add("pdf-hide");
+
+
+
+            const element=document.getElementById("resultPDF");
+
+
+
+            const opt={
+
+                margin:0.3,
+
+                filename:"Result.pdf",
+
+                image:{
+                    type:"jpeg",
+                    quality:1
+                },
+
+                html2canvas:{
+
+                    scale:2,
+
+                    useCORS:true,
+
+                    scrollY:0
+
+                },
+
+                jsPDF:{
+
+                    unit:"in",
+
+                    format:"a4",
+
+                    orientation:"portrait"
+
+                }
+
+            };
+
+
+
+            html2pdf()
+
+                .set(opt)
+
+                .from(element)
+
+                .save()
+
+                .then(function(){
+
+                    if(downloadButton)
+                        downloadButton.classList.remove("pdf-hide");
+
+                    if(backButton)
+                        backButton.classList.remove("pdf-hide");
+
+                });
+
+        }
+        
+    </script>
 
 </body>
 

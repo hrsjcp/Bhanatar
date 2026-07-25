@@ -419,7 +419,8 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
 
                                 <button
                                     type="submit"
-                                    class="btn btn-success w-100">
+                                    class="btn btn-success w-100"
+                                    onclick="return confirm('Are you sure you want to Submit the Test?');">
 
                                     Submit Test
 
