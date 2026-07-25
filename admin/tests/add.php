@@ -45,6 +45,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $duration_minutes =
         (int)$_POST['duration_minutes'];
 
+    $is_premium =
+        (int)$_POST['access_type'];
+
     $status =
         trim($_POST['status']);
 
@@ -78,10 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             total_marks,
             passing_marks,
             duration_minutes,
-            status
+            status,
+            is_premium
         )
         VALUES
         (
+            ?,
             ?,
             ?,
             ?,
@@ -105,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         mysqli_stmt_bind_param(
             $stmt,
-            "iiissssiiiis",
+            "iiissssiiiisi",
             $class_id,
             $subject_id,
             $chapter_id,
@@ -117,7 +122,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $total_marks,
             $passing_marks,
             $duration_minutes,
-            $status
+            $status,
+            $is_premium
         );
 
         if (
@@ -572,34 +578,46 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                                 </div>
 
-                                <!-- Status -->
+                                <div class="row">
 
-                                <div class="mb-4">
+                                <!-- Access Type -->
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label">
+                                            Access Type
+                                        </label>
+                                        <select
+                                            name="access_type"
+                                            class="form-select">
+                                            <option
+                                                value=0
+                                                selected>
+                                                Free
+                                            </option>
 
-                                    <label class="form-label">
+                                            <option value=1>
+                                                Premium
+                                            </option>
+                                        </select>
+                                    </div>
 
-                                        Status
-
-                                    </label>
-
-                                    <select
-                                        name="status"
-                                        class="form-select">
-
-                                        <option value="Active">
-                                            Active
-                                        </option>
-
-                                        <option
-                                            value="Inactive"
-                                            selected>
-
-                                            Inactive
-
-                                        </option>
-
-                                    </select>
-
+                                    <!-- Status -->
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label">
+                                            Status
+                                        </label>
+                                        <select
+                                            name="status"
+                                            class="form-select">
+                                            <option
+                                                value="Inactive"
+                                                selected>
+                                                Inactive
+                                            </option>
+                                            <option value="Active">
+                                                Active
+                                            </option>
+                                        </select>
+                                    </div>
                                 </div>
 
                                 <!-- Buttons -->

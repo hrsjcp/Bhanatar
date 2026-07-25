@@ -13,6 +13,7 @@ SELECT
     email,
     standard,
     reason_for_join,
+    is_premium,
     status,
     added_date
 FROM students
@@ -32,6 +33,15 @@ WHERE status = 'Active'
 $row = mysqli_fetch_assoc(mysqli_query($conn, $sql));
 
 $active_student_count = $row['total'];
+
+$sql = "
+SELECT COUNT(*) AS total
+FROM students
+WHERE is_premium = 1";
+
+$row = mysqli_fetch_assoc(mysqli_query($conn, $sql));
+
+$premium_student_count = $row['total'];
 
 ?>
 
@@ -145,7 +155,7 @@ body{
 
         <div class="row mb-4">
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card count-card">
                     <div class="card-body">
                         <h6>Total Students</h6>
@@ -156,7 +166,7 @@ body{
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card count-card">
                     <div class="card-body">
                         <h6>Active Students</h6>
@@ -167,12 +177,23 @@ body{
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card count-card">
                     <div class="card-body">
                         <h6>Suspended Students</h6>
                         <h2 class="text-warning">
                             <?php echo $student_count - $active_student_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card count-card">
+                    <div class="card-body">
+                        <h6>Premium Students</h6>
+                        <h2 class="text-danger">
+                            <?php echo $premium_student_count; ?>
                         </h2>
                     </div>
                 </div>
@@ -235,6 +256,8 @@ body{
                                 <th>Standard</th>
 
                                 <th>Reason</th>
+
+                                <th>Membership</th>
 
                                 <th>Status</th>
 
@@ -329,6 +352,14 @@ body{
                                     );
                                     ?>
 
+                                </td>
+
+                                <td>
+                                    <?php if($row['is_premium'] == 1) { ?>
+                                        <span class="badge bg-success"><i class="bi bi-star-fill"></i> Premium</span>
+                                    <?php } else { ?>
+                                        <span class="badge bg-primary"><i class="bi bi-person-fill"></i> Normal</span>
+                                    <?php } ?>
                                 </td>
 
                                 <td>
