@@ -172,9 +172,9 @@ $result = mysqli_query($conn, $sql);
                                         </td>
                                         <td>
                                             <?php if ($row['status'] == 'Active') { ?>
-                                                <span class="badge bg-success">Active</span>
+                                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>
                                             <?php } else { ?>
-                                                <span class="badge bg-danger">Inactive</span>
+                                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Inactive</span>
                                             <?php } ?>
                                         </td>
                                         <td>
