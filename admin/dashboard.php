@@ -35,9 +35,33 @@ $chapter_count = mysqli_fetch_assoc($result)['total'];
 
 $result = mysqli_query(
     $conn,
+    "SELECT COUNT(*) total FROM lessons WHERE status='Active'"
+);
+$lesson_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
     "SELECT COUNT(*) total FROM tests WHERE status='Active'"
 );
 $test_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM questions WHERE status='Active'"
+);
+$question_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM students WHERE status='Active'"
+);
+$student_count = mysqli_fetch_assoc($result)['total'];
+
+$result = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) total FROM queries WHERE status='New' OR status='Work In Progress'"
+);
+$query_count = mysqli_fetch_assoc($result)['total'];
 
 /*
 |--------------------------------------------------------------------------
@@ -146,75 +170,91 @@ body{
         <div class="row g-4 mb-4">
 
             <div class="col-md-3">
-
                 <div class="card dashboard-card">
-
                     <div class="card-body">
-
                         <h6>Active Classes</h6>
-
                         <h2 class="text-primary">
                             <?php echo $class_count; ?>
                         </h2>
-
                     </div>
-
                 </div>
-
             </div>
 
             <div class="col-md-3">
-
                 <div class="card dashboard-card">
-
                     <div class="card-body">
-
                         <h6>Active Subjects</h6>
-
                         <h2 class="text-success">
                             <?php echo $subject_count; ?>
                         </h2>
-
                     </div>
-
                 </div>
-
             </div>
 
             <div class="col-md-3">
-
                 <div class="card dashboard-card">
-
                     <div class="card-body">
-
                         <h6>Active Chapters</h6>
-
                         <h2 class="text-warning">
                             <?php echo $chapter_count; ?>
                         </h2>
-
                     </div>
-
                 </div>
-
             </div>
 
             <div class="col-md-3">
-
                 <div class="card dashboard-card">
-
                     <div class="card-body">
+                        <h6>Active Lessons</h6>
+                        <h2 class="text-secondary">
+                            <?php echo $lesson_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
 
+            <div class="col-md-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
                         <h6>Active Tests</h6>
-
                         <h2 class="text-danger">
                             <?php echo $test_count; ?>
                         </h2>
-
                     </div>
-
                 </div>
+            </div>
 
+            <div class="col-md-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h6>Active Questions</h6>
+                        <h2 class="text-info">
+                            <?php echo $question_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h6>Active Students</h6>
+                        <h2 class="text-dark">
+                            <?php echo $student_count; ?>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h6>Active Queries</h6>
+                        <h2 class="text-success">
+                            <?php echo $query_count; ?>
+                        </h2>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -227,31 +267,45 @@ body{
 
         <div class="row g-4 mb-5">
 
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <a href="classes/add.php"
                    class="btn btn-primary w-100 p-4 quick-action">
                     + Add Class
                 </a>
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <a href="subjects/add.php"
                    class="btn btn-success w-100 p-4 quick-action">
                     + Add Subject
                 </a>
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <a href="chapters/add.php"
                    class="btn btn-warning w-100 p-4 quick-action">
                     + Add Chapter
                 </a>
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-2">
+                <a href="lessons/add.php"
+                   class="btn btn-secondary w-100 p-4 quick-action">
+                    + Add Lesson
+                </a>
+            </div>
+
+            <div class="col-md-2">
                 <a href="tests/add.php"
                    class="btn btn-danger w-100 p-4 quick-action">
                     + Add Test
+                </a>
+            </div>
+
+            <div class="col-md-2">
+                <a href="questions/add.php"
+                   class="btn btn-info w-100 p-4 quick-action">
+                    + Add Question
                 </a>
             </div>
 

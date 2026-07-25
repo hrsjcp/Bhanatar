@@ -157,9 +157,9 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
                                             <td><?= htmlspecialchars($row['category']) ?></td>
                                             <td>
                                                 <?php
-                                                if ($row['status'] == "New") echo '<span class="badge bg-warning text-dark">New</span>';
-                                                elseif ($row['status'] == "Work In Progress") echo '<span class="badge bg-primary">Work In Progress</span>';
-                                                else echo '<span class="badge bg-success">Completed</span>';
+                                                if ($row['status'] == "New") echo '<span class="badge bg-warning text-dark"><i class="bi bi-hourglass"></i> New</span>';
+                                                elseif ($row['status'] == "Work In Progress") echo '<span class="badge bg-primary"><i class="bi bi-tools"></i> Work In Progress</span>';
+                                                else echo '<span class="badge bg-success"><i class="bi bi-check-circle"></i> Completed</span>';
                                                 ?>
                                             </td>
                                             <td><?= date("d M Y", strtotime($row['added_at'])) ?></td>
