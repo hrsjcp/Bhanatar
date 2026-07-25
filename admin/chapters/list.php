@@ -349,7 +349,7 @@ body{
 
                                         <span class="badge bg-success">
 
-                                            Active
+                                            <i class="bi bi-check-circle"></i> Active
 
                                         </span>
 
@@ -361,7 +361,7 @@ body{
 
                                         <span class="badge bg-danger">
 
-                                            Inactive
+                                            <i class="bi bi-x-circle"></i> Inactive
 
                                         </span>
 

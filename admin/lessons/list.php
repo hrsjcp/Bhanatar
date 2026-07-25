@@ -327,13 +327,13 @@ body{
                                     <?php if($row['status'] == 'Active') { ?>
 
                                         <span class="badge bg-success">
-                                            Active
+                                            <i class="bi bi-check-circle"></i> Active
                                         </span>
 
                                     <?php } else { ?>
 
                                         <span class="badge bg-danger">
-                                            Inactive
+                                            <i class="bi bi-x-circle"></i> Inactive
                                         </span>
 
                                     <?php } ?>
