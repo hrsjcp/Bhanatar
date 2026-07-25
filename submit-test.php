@@ -32,11 +32,14 @@ $totalQuestions = count($questions);
 $totalMarks = count($questions);
 $obtained = 0;
 $review = [];
+$answerSheet = [];
 
 foreach ($questions as $q) {
 
     $qid = $q['id'];
     $selected = $userAnswers[$qid] ?? '';
+
+    $answerSheet[$qid] = $selected;
 
     // Try common answer column names
     $correctAnswer = '';
@@ -102,6 +105,8 @@ if (preg_match('/mobile/i', $userAgent)) {
     $device_type = 'Desktop';
 }
 
+$answerJson = json_encode($answerSheet);
+
 $stmt = $conn->prepare("
 INSERT INTO test_attempts
 (
@@ -120,16 +125,17 @@ INSERT INTO test_attempts
     ip_address,
     browser,
     device_type,
+    answer_sheet,
     status
 )
 VALUES
 (
-    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted'
+    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted'
 )
 ");
 
 $stmt->bind_param(
-    "sissiiidiiissss",
+    "sissiiidiiisssss",
     $student_id,
     $test_id,
     $started_at,
@@ -144,7 +150,8 @@ $stmt->bind_param(
     $time_taken,
     $ip_address,
     $browser,
-    $device_type
+    $device_type,
+    $answerJson
 );
 
 $stmt->execute();
@@ -154,5 +161,5 @@ $stmt->close();
 unset($_SESSION[$key]);
 unset($_SESSION['test_started_at']);
 
-header("Location: result.php?id=" . $test_id);
+header("Location: result.php?test_id=" . $test_id . "&attempt_id=" . $attempt_id);
 exit;

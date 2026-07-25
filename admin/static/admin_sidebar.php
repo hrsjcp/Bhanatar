@@ -57,6 +57,12 @@
         </li>
 
         <li>
+            <a href="<?php echo ADMIN_URL; ?>queries/list.php">
+                <i class="bi bi-phone"></i>&nbsp;&nbsp;Queries
+            </a>
+        </li>
+
+        <li>
             <a href="<?php echo ADMIN_URL; ?>settings.php">
                 <i class="bi bi-gear"></i>&nbsp;&nbsp;Settings
             </a>

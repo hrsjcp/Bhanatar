@@ -15,5 +15,6 @@ CREATE TABLE test_attempts (
     ip_address VARCHAR(50) NULL,
     browser TEXT NULL,
     device_type ENUM('Desktop','Mobile','Tablet') DEFAULT 'Mobile'
-    status ENUM('Started','Submitted') DEFAULT 'Started'
+    status ENUM('Started','Submitted') DEFAULT 'Started',
+    answer_sheet LONGTEXT NULL
 );
