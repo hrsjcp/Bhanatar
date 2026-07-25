@@ -75,7 +75,15 @@ require_once 'common_files/auth_admin.php';
 
     <div class="container py-5">
 
-        <!-- Filter Card -->
+        <!-- <div class="text-center mb-5">
+            <h2 class="section-title">
+                Select values 
+            </h2>
+
+            <p class="text-muted">
+                Select a class, subject to view available tests.
+            </p>
+        </div> -->
 
         <div class="card filter-card mb-5">
 
