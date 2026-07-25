@@ -16,6 +16,8 @@ CREATE TABLE students
 
     reason_for_join TEXT,
 
+    is_premium TINYINT(1) NOT NULL DEFAULT 0,
+
     status ENUM('Active','Suspended')
     DEFAULT 'Active',
 

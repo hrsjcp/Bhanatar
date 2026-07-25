@@ -61,8 +61,16 @@ $row =
         )
     );
 
-$active_test_count =
-    $row['total'];
+$active_test_count = $row['total'];
+
+$sql = "
+SELECT COUNT(*) AS total
+FROM tests
+WHERE is_premium = 1";
+
+$row = mysqli_fetch_assoc(mysqli_query($conn, $sql));
+
+$premium_tests_count = $row['total'];
 ?>
 
 <!DOCTYPE html>
@@ -147,7 +155,7 @@ $active_test_count =
 
             <div class="row mb-4">
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card count-card">
                         <div class="card-body">
                             <h6>
@@ -162,7 +170,7 @@ $active_test_count =
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card count-card">
                         <div class="card-body">
                             <h6>
@@ -177,7 +185,7 @@ $active_test_count =
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card count-card">
                         <div class="card-body">
                             <h6>
@@ -186,6 +194,21 @@ $active_test_count =
                             <h2 class="text-warning">
                                 <?php
                                 echo $test_count - $active_test_count;
+                                ?>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>
+                                Premium Tests
+                            </h6>
+                            <h2 class="text-danger">
+                                <?php
+                                echo $premium_tests_count;
                                 ?>
                             </h2>
                         </div>
@@ -302,6 +325,8 @@ $active_test_count =
 
                                     <th>Duration</th>
 
+                                    <th>Access Type</th>
+
                                     <th>Status</th>
 
                                     <th width="180">
@@ -366,6 +391,14 @@ $active_test_count =
                                             <td>
                                                 <?php echo $row['duration_minutes']; ?>
                                                 Min
+                                            </td>
+
+                                            <td>
+                                                <?php if($row['is_premium'] == 1) { ?>
+                                                    <span class="badge bg-success"><i class="bi bi-star-fill"></i> Premium</span>
+                                                <?php } else { ?>
+                                                    <span class="badge bg-primary"><i class="bi bi-unlock-fill"></i> Free</span>
+                                                <?php } ?>
                                             </td>
 
                                             <td>

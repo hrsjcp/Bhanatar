@@ -35,6 +35,8 @@ CREATE TABLE tests
         'Inactive'
     ) DEFAULT 'Active',
 
+    is_premium TINYINT(1) NOT NULL DEFAULT 0,
+
     added_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
