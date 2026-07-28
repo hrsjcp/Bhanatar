@@ -57,6 +57,12 @@
         </li>
 
         <li>
+            <a href="<?php echo ADMIN_URL; ?>bulk-insert.php">
+                <i class="bi bi-database-up"></i>&nbsp;&nbsp;Bulk Insert
+            </a>
+        </li>
+
+        <li>
             <a href="<?php echo ADMIN_URL; ?>queries/list.php">
                 <i class="bi bi-phone"></i>&nbsp;&nbsp;Queries
             </a>

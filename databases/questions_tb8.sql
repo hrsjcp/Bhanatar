@@ -10,7 +10,7 @@ CREATE TABLE questions (
     option3 VARCHAR(500) DEFAULT NULL,
     option4 VARCHAR(500) DEFAULT NULL,
     answer TINYINT NOT NULL COMMENT '1=Option1, 2=Option2, 3=Option3, 4=Option4',
-    status ENUM('Active','Inactive') DEFAULT 'Active',
+    status ENUM('Active','Inactive') DEFAULT 'Inactive',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
