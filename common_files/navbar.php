@@ -38,6 +38,24 @@
                     <a class="nav-link" href="contact.php">Contact</a>
                 </li>
 
+                <?php
+                    function isStudentConfig() {
+                        return
+                            isset($_SESSION['is_logged_in'])
+                            &&
+                            $_SESSION['is_logged_in'] === true
+                            &&
+                            isset($_SESSION['user_type'])
+                            &&
+                            $_SESSION['user_type'] === 'student';
+                    }
+                    if(isAdmin() || isStudentConfig()) {
+                ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.php">Profile</a>
+                    </li>
+                <?php } ?>
+
                 <?php if(isLoggedIn()) { ?>
                     <li class="nav-item">
                         <a class="nav-link" href="logout.php" style="color: red; font-weight:bold;">Logout</a>
