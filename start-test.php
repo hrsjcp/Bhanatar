@@ -249,6 +249,85 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
             }
 
         }
+
+        .exam-modal .modal-content {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+        }
+
+        .exam-modal .modal-header {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: #fff;
+            border: none;
+            padding: 18px 22px;
+        }
+
+        .exam-modal .modal-title {
+            font-weight: 700;
+        }
+
+        .exam-modal .btn-close {
+            filter: invert(1);
+        }
+
+        .exam-modal .modal-body {
+            padding: 30px;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 17px;
+        }
+
+        .summary-item:not(:last-child) {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .warning-box {
+            background: #fff4e5;
+            border-left: 5px solid #ff9800;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .warning-box i {
+            color: #ff9800;
+            margin-right: 8px;
+        }
+
+        .exam-modal .modal-footer {
+            border: none;
+            padding: 20px;
+        }
+
+        .btn-continue {
+            border-radius: 10px;
+            padding: 10px 30px;
+        }
+
+        .btn-submit {
+            border-radius: 10px;
+            padding: 10px 30px;
+            background: #198754;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            background: #157347;
+        }
     </style>
 
 </head>
@@ -288,6 +367,133 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
         method="post"
         action="submit-test.php"
         id="examForm">
+
+        <!-- Submit Confirmation Modal -->
+
+        <div class="modal fade exam-modal"
+            id="submitModal"
+            tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+
+                            <i class="bi bi-patch-check-fill me-2"></i>
+
+                            Submit Test
+
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body text-center">
+
+                        <i class="bi bi-clipboard-check"
+                            style="font-size:70px;color:#198754;"></i>
+
+                        <h3 class="mt-3">
+
+                            Ready to Submit?
+
+                        </h3>
+
+                        <p class="text-muted">
+
+                            Please review your answers before submitting.
+
+                        </p>
+
+                        <div class="summary-box">
+
+                            <div class="summary-item">
+
+                                <span>Total Questions</span>
+
+                                <strong><?= $totalQuestions ?></strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Answered</span>
+
+                                <strong class="text-success"
+                                    id="modalAnswered">
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Not Answered</span>
+
+                                <strong class="text-danger"
+                                    id="modalNotAnswered">
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-item">
+
+                                <span>Time Left</span>
+
+                                <strong class="text-primary"
+                                    id="modalTime">
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="warning-box">
+
+                            <i class="bi bi-exclamation-circle-fill"></i>
+
+                            Once submitted, you cannot modify your answers.
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary btn-continue"
+                            data-bs-dismiss="modal">
+
+                            Continue Test
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-submit"
+                            id="confirmSubmit">
+
+                            <i class="bi bi-check-circle-fill me-2"></i>
+
+                            Submit Test
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
         <input
             type="hidden"
@@ -418,9 +624,10 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
                             <div class="card-body">
 
                                 <button
-                                    type="submit"
+                                    type="button"
                                     class="btn btn-success w-100"
-                                    onclick="return confirm('Are you sure you want to Submit the Test?');">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#submitModal">
 
                                     Submit Test
 
@@ -456,6 +663,8 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
                 String(hrs).padStart(2, '0') + ":" +
                 String(mins).padStart(2, '0') + ":" +
                 String(secs).padStart(2, '0');
+            document.getElementById("modalTime").textContent =
+                document.getElementById("timer").textContent;
 
             if (remainingSeconds <= 0) {
                 form.submit();
@@ -568,7 +777,31 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
             window.onbeforeunload = null;
 
         });
+
+        const submitModal = document.getElementById("submitModal");
+
+        submitModal.addEventListener("show.bs.modal", function() {
+
+            // Calculate answered questions
+            let answered =
+                document.querySelectorAll(".answer-option:checked").length;
+
+            let notAnswered =
+                <?= $totalQuestions ?> - answered;
+
+            document.getElementById("modalAnswered").textContent = answered;
+
+            document.getElementById("modalNotAnswered").textContent = notAnswered;
+
+            document.getElementById("modalTime").textContent =
+                document.getElementById("timer").textContent;
+
+        });
     </script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 
