@@ -57,7 +57,7 @@ require_once 'common_files/auth_admin.php';
 
     <!-- Header -->
 
-    <section class="page-header">
+    <section class="page-header mt-5">
 
         <div class="container text-center">
 

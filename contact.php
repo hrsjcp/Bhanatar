@@ -187,7 +187,7 @@ $queryResult = $stmt->get_result();
 
     <?php include 'common_files/navbar.php'; ?>
 
-    <section class="hero-section text-center">
+    <section class="hero-section text-center mt-5">
 
         <div class="container">
 

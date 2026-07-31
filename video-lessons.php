@@ -225,7 +225,7 @@ body{
 
 <?php include 'common_files/navbar.php'; ?>
 
-<div class="container py-5">
+<div class="container py-5 mt-5">
 
     <div class="text-center mb-5">
 

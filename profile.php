@@ -205,7 +205,7 @@ $pageTitle = "My Profile";
 
     <?php include "common_files/navbar.php"; ?>
 
-    <div class="container py-4">
+    <div class="container py-4 mt-5">
 
         <div class="card profile-card mb-4">
 

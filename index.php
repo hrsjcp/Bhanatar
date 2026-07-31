@@ -55,7 +55,7 @@
 <?php include 'common_files/navbar.php'; ?>
 
 <!-- Hero Section -->
-<section class="hero-section text-center">
+<section class="hero-section text-center mt-5">
     <div class="container">
         <h1 class="display-4 fw-bold">
             Welcome to Learning Portal
