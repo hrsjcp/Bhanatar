@@ -220,7 +220,7 @@ body{
 
 <!-- HEADER -->
 
-<section class="lesson-header">
+<section class="lesson-header mt-5">
 
     <div class="container">
 
