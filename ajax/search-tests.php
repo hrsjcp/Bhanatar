@@ -1,5 +1,6 @@
 <?php
 require_once '../config/db.php';
+session_start();
 
 /*
 |--------------------------------------------------------------------------
@@ -253,87 +254,110 @@ while (
 
             <div class="card-body">
 
-                <div class="text-center mb-2">
+                <div class="row">
+                    <div class="col-4 text-center mb-2">
 
-                    <i
-                        class="bi bi-pencil-square"
-                        style="
-                    font-size:50px;
-                    color:#0d6efd;
-                ">
-                    </i>
+                        <i
+                            class="bi bi-pencil-square"
+                            style="
+                        font-size:50px;
+                        color:<?php echo $test['is_premium']===1 ? '#e9e914' : '#0d6efd'; ?>;
+                    ">
+                        </i>
 
+                    </div>
+
+                    <div class="col-8" style="display:flex; justify-content:center; flex-direction: column;">
+                        <h6>
+
+                            <?php
+                            echo htmlspecialchars(
+                                $test['test_name']
+                            );
+                            ?>
+
+                        </h6>
+
+                        <p
+                            class="
+                    text-muted
+                    small
+                    ">
+
+                            <?php
+                            echo htmlspecialchars(
+                                $test['short_description']
+                            );
+                            ?>
+
+                        </p>
+                    </div>
                 </div>
 
-                <h5 class="text-center">
-
-                    <?php
-                    echo htmlspecialchars(
-                        $test['test_name']
-                    );
-                    ?>
-
-                </h5>
-
-                <p
-                    class="
-                text-muted
-                small
-                text-center
-                ">
-
-                    <?php
-                    echo htmlspecialchars(
-                        $test['short_description']
-                    );
-                    ?>
-
-                </p>
-
-                <hr>
+                <hr style="margin-top: 0px;">
 
                 <div class="small">
 
-                    <p>
-                        <strong>Type:</strong>
-                        <?php echo $test['test_type']; ?>
-                    </p>
+                    <div class="row">
+                        <p class="col-6">
+                            <strong>Type:</strong>
+                            <?php echo $test['test_type']; ?>
+                        </p>
 
-                    <p>
-                        <strong>Questions:</strong>
-                        <?php echo $test['total_questions']; ?>
-                    </p>
+                        <p class="col-6 text-center">
+                            <strong>
+                                <?php if($test['is_premium'] === 1) { ?>
+                                    <span class="badge bg-warning">Premium</span>
+                                <?php } else { ?>
+                                    <span class="badge bg-primary">Free</span>
+                                <?php } ?>
+                            </strong>
+                        </p>
+                    </div>
 
-                    <p>
-                        <strong>Marks:</strong>
-                        <?php echo $test['total_marks']; ?>
-                    </p>
+                    <div class="row">
+                        <p class="col-6">
+                            <strong>Que:</strong>
+                            <?php echo $test['total_questions']; ?>
+                        </p>
 
-                    <p>
-                        <strong>Passing:</strong>
-                        <?php echo $test['passing_marks']; ?>
+                        <p class="col-6">
+                            <strong>Time:</strong>
+                            <?php echo $test['duration_minutes']; ?>
+                        Min
                     </p>
+                    </div>
 
-                    <p>
-                        <strong>Duration:</strong>
-                        <?php echo $test['duration_minutes']; ?>
-                        Minutes
-                    </p>
+                    <div class="row">
+                        <p class="col-6">
+                            <strong>Marks:</strong>
+                            <?php echo $test['total_marks']; ?>
+                        </p>
+
+                        <p class="col-6">
+                            <strong>Passing:</strong>
+                            <?php echo $test['passing_marks']; ?>
+                        </p>
+                    </div>
 
                 </div>
 
                 <hr>
 
                 <div class="d-grid">
-
-                    <a
-                        href="test.php?id=<?php echo $test['id']; ?>"
-                        class="btn btn-primary">
-
-                        Give Test
-
-                    </a>
-
+                     <?php if($test['is_premium']===1) { ?>
+                        <a
+                            href="premium-subscription.php"
+                            class="btn btn-warning">
+                            Premium Subscription
+                        </a>
+                     <?php } else { ?>
+                        <a
+                            href="test.php?id=<?php echo $test['id']; ?>"
+                            class="btn btn-primary">
+                            Give Test
+                        </a>
+                    <?php } ?>
                 </div>
 
             </div>

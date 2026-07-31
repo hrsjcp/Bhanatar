@@ -33,6 +33,10 @@ if ($result->num_rows == 0) {
 
 $test = $result->fetch_assoc();
 
+if ($test['is_premium']===1) {
+    header("Location: premium-subscription.php");
+}
+
 $instructions = trim($test['instructions']);
 if ($instructions == "") {
     $instructionList = [
@@ -158,12 +162,17 @@ if ($instructions == "") {
             <h4><i class="bi bi-card-text text-success"></i> Before You Start</h4>
             <p>Please read all the instructions carefully before beginning your examination.</p>
             <ul>
-                <?php foreach ($instructionList as $ins) {
+                <!-- <?php foreach ($instructionList as $ins) {
                     if (trim($ins) != "") { ?>
                         <li><?= htmlspecialchars(trim($ins)) ?></li>
                 <?php }
-                } ?>
-            </ul>
+                } ?> -->
+                <li>Please read all questions carefully before answering.</li>
+                <li>Ensure you have a stable internet connection and complete the test within the allotted time.</li>
+                <li>You can navigate between questions and change your answers anytime before submitting the test.</li>
+                <li>Once submitted or when the time expires, your test will be automatically finalized and cannot be modified.</li>
+            </ul><hr>
+            <p style="font-weight: bold; color: green; text-align: center;">We wish you all the best for your examination!</p>
         </div>
 
         <div class="cardx">
