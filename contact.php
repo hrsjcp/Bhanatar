@@ -5,7 +5,7 @@ require_once 'common_files/auth_admin.php';
 
 $student_id = $_SESSION['student_db_id'] ?? $_SESSION['student_id_db'] ?? 0;
 
-if (!$student_id) {
+if (!$student_id && !isAdmin()) {
     header("Location: login.php");
     exit;
 }
@@ -237,7 +237,7 @@ $queryResult = $stmt->get_result();
 
                                     <h6>Email</h6>
 
-                                    support@learningportal.com
+                                    support@bhanatar.com
 
                                 </div>
 
@@ -256,7 +256,7 @@ $queryResult = $stmt->get_result();
 
                                     <h6>Phone</h6>
 
-                                    +91 98765 43210
+                                    +91 98257 55123
 
                                 </div>
 
@@ -275,7 +275,7 @@ $queryResult = $stmt->get_result();
 
                                     <h6>Office</h6>
 
-                                    Jaipur, Rajasthan
+                                    Ahmedabad, GJ
 
                                 </div>
 
