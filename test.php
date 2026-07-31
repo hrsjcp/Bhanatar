@@ -1,7 +1,13 @@
 <?php
 require_once 'config/constants.php';
 require_once 'config/db.php';
-session_start();
+require_once 'common_files/auth_admin.php';
+require_once 'common_files/auth_student.php';
+
+if(!(isStudent() || isAdmin())) {
+    header("Location: login.php");
+    exit;
+}
 
 $test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -33,7 +39,7 @@ if ($result->num_rows == 0) {
 
 $test = $result->fetch_assoc();
 
-if ($test['is_premium']===1) {
+if (($test['is_premium']===1) && !($_SESSION['subscription_type'] === 'premium-user')) {
     header("Location: premium-subscription.php");
 }
 
@@ -122,6 +128,11 @@ if ($instructions == "") {
             <div class="row align-items-center">
                 <div class="col-md-9">
                     <span class="badge bg-warning text-dark mb-3"><?= htmlspecialchars($test['test_type']) ?></span>
+                    <?php if($test['is_premium']===1) { ?>
+                        <span class="badge bg-danger mb-3">Premium</span>
+                    <?php } else { ?>
+                        <span class="badge bg-warning text-dark mb-3">Free</span>
+                    <?php } ?>
                     <h2><?= htmlspecialchars($test['test_name']) ?></h2>
                     <p class="mb-0"><?= nl2br(htmlspecialchars($test['short_description'])) ?></p>
                 </div>

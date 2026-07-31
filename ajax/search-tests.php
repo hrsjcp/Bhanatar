@@ -1,6 +1,7 @@
 <?php
 require_once '../config/db.php';
-session_start();
+require_once '../common_files/auth_admin.php';
+require_once '../common_files/auth_student.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -345,17 +346,24 @@ while (
                 <hr>
 
                 <div class="d-grid">
-                     <?php if($test['is_premium']===1) { ?>
+                    <?php if(isAdmin() || isStudent()) { ?>
+                        <?php if(($test['is_premium']===1) && !($_SESSION['subscription_type'] === 'premium-user')) { ?>
+                            <a
+                                href="premium-subscription.php"
+                                class="btn btn-warning">
+                                Premium Subscription
+                            </a>
+                        <?php } else { ?>
+                            <a
+                                href="test.php?id=<?php echo $test['id']; ?>"
+                                class="btn btn-primary">
+                                Give Test
+                            </a>
+                        <?php } } else { ?>
                         <a
-                            href="premium-subscription.php"
-                            class="btn btn-warning">
-                            Premium Subscription
-                        </a>
-                     <?php } else { ?>
-                        <a
-                            href="test.php?id=<?php echo $test['id']; ?>"
-                            class="btn btn-primary">
-                            Give Test
+                            href="login.php"
+                            class="btn btn-outline-primary">
+                            Login to give test
                         </a>
                     <?php } ?>
                 </div>

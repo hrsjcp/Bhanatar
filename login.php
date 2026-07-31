@@ -20,6 +20,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         $_SESSION['user_type']    = 'admin';
         $_SESSION['admin_id']     = 'ADM000001';
         $_SESSION['admin_name']   = 'Administrator';
+        $_SESSION['subscription_type'] = 'premium-user';
 
         header("Location: " . SITE_URL . "admin/dashboard.php");
         exit;
@@ -39,7 +40,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
         email,
         standard,
         password,
-        status
+        status,
+        is_premium
     FROM students
     WHERE student_id = ?
     LIMIT 1
@@ -127,6 +129,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
     $_SESSION['student_db_id'] = $student['id'];
     $_SESSION['student_id'] = $student['student_id'];
     $_SESSION['student_name'] = $student['name'];
+    if ($student['is_premium'] === 1) {
+        $_SESSION['subscription_type'] = 'premium-user';
+    } else {
+        $_SESSION['subscription_type'] = 'normal-user';
+    }
 
     header('Location: index.php');
     exit;
