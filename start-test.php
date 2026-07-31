@@ -1,7 +1,13 @@
 <?php
 require_once 'config/constants.php';
 require_once 'config/db.php';
-session_start();
+require_once 'common_files/auth_admin.php';
+require_once 'common_files/auth_student.php';
+
+if(!(isStudent() || isAdmin())) {
+    header("Location: login.php");
+    exit;
+}
 
 $test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
