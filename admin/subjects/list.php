@@ -321,9 +321,7 @@ $active_subject_count = $row['total'];
 
                                                     <span class="badge bg-success">
 
-                                                        Active
-
-                                            <i class="bi bi-check-circle"></i> Active
+                                                        <i class="bi bi-check-circle"></i> Active
 
                                                 <?php
                                                 } else {
@@ -331,9 +329,7 @@ $active_subject_count = $row['total'];
 
                                                     <span class="badge bg-danger">
 
-                                                        Inactive
-
-                                            <i class="bi bi-x-circle"></i> Inactive
+                                                        <i class="bi bi-x-circle"></i> Inactive
 
                                                 <?php
                                                 }

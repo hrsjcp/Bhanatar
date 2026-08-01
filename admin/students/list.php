@@ -149,50 +149,53 @@ $premium_student_count = $row['total'];
 
             <div class="row mb-4">
 
-            <div class="col-md-3">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Total Students</h6>
-                        <h2 class="text-primary">
-                            <?php echo $student_count; ?>
-                        </h2>
+                <div class="col-md-3">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Total Students</h6>
+                            <h2 class="text-primary">
+                                <?php echo $student_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
 
-            <div class="col-md-3">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Active Students</h6>
-                        <h2 class="text-success">
-                            <?php echo $active_student_count; ?>
-                        </h2>
+                <div class="col-md-3">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Active Students</h6>
+                            <h2 class="text-success">
+                                <?php echo $active_student_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
 
-            <div class="col-md-3">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Suspended Students</h6>
-                        <h2 class="text-warning">
-                            <?php echo $student_count - $active_student_count; ?>
-                        </h2>
+                <div class="col-md-3">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Suspended Students</h6>
+                            <h2 class="text-warning">
+                                <?php echo $student_count - $active_student_count; ?>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Premium Students</h6>
+                            <h2 class="text-danger">
+                                <?php echo $premium_student_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
 
             </div>
 
-            <div class="col-md-3">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Premium Students</h6>
-                        <h2 class="text-danger">
-                            <?php echo $premium_student_count; ?>
-                        </h2>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+            <!-- Student List -->
 
             <div class="card page-card">
 
@@ -248,9 +251,9 @@ $premium_student_count = $row['total'];
 
                                     <th>Reason</th>
 
-                                <th>Membership</th>
+                                    <th>Membership</th>
 
-                                <th>Status</th>
+                                    <th>Status</th>
 
                                     <th>Added Date</th>
 
@@ -344,21 +347,21 @@ $premium_student_count = $row['total'];
 
                                             </td>
 
-                                <td>
-                                    <?php if($row['is_premium'] == 1) { ?>
-                                        <span class="badge bg-success"><i class="bi bi-star-fill"></i> Premium</span>
-                                    <?php } else { ?>
-                                        <span class="badge bg-primary"><i class="bi bi-person-fill"></i> Normal</span>
-                                    <?php } ?>
-                                </td>
+                                            <td>
+                                                <?php if($row['is_premium'] == 1) { ?>
+                                                    <span class="badge bg-success"><i class="bi bi-star-fill"></i> Premium</span>
+                                                <?php } else { ?>
+                                                    <span class="badge bg-primary"><i class="bi bi-person-fill"></i> Normal</span>
+                                                <?php } ?>
+                                            </td>
 
-                                <td>
-                                    <?php if($row['status'] == 'Active') { ?>
-                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>
-                                    <?php } else { ?>
-                                        <span class="badge bg-danger"><i class="bi bi-slash-circle"></i> Suspended</span>
-                                    <?php } ?>
-                                </td>
+                                            <td>
+                                                <?php if ($row['status'] == 'Active') { ?>
+                                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>
+                                                <?php } else { ?>
+                                                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Suspended</span>
+                                                <?php } ?>
+                                            </td>
 
                                             <td>
 
