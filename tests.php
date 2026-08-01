@@ -220,8 +220,6 @@ require_once 'common_files/auth_admin.php';
 
     </div>
 
-    <?php include 'common_files/footer.php'; ?>
-
     <script>
         const classSelect =
             document.getElementById(
@@ -438,7 +436,7 @@ require_once 'common_files/auth_admin.php';
         }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
 

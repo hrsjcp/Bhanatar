@@ -1,9 +1,9 @@
 <?php
-    require_once 'config/constants.php';
-    require_once 'config/db.php';
-    require_once 'common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 
-    $sql = "
+$sql = "
         SELECT
             id,
             class_name,
@@ -13,10 +13,11 @@
         ORDER BY id ASC
         ";
 
-    $result = mysqli_query($conn, $sql);
+$result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,144 +26,139 @@
     <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
-
-        body{
-            background:#f8f9fa;
+        body {
+            background: #f8f9fa;
             font-family: "Noto Sans Gujarati", sans-serif;
         }
 
-        .page-header{
-            background: linear-gradient(135deg,#1e2023,#0a58ca);
-            color:#fff;
-            padding:60px 0;
+        .page-header {
+            background: linear-gradient(135deg, #1e2023, #0a58ca);
+            color: #fff;
+            padding: 60px 0;
         }
 
-        .class-card{
-            border:none;
-            border-radius:15px;
-            overflow:hidden;
-            transition:all .3s ease;
-            box-shadow:0 4px 15px rgba(0,0,0,.08);
-            height:100%;
+        .class-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all .3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+            height: 100%;
         }
 
-        .class-card:hover{
-            transform:translateY(-8px);
+        .class-card:hover {
+            transform: translateY(-8px);
         }
 
-        .class-icon{
-            font-size:50px;
-            color:#0d6efd;
+        .class-icon {
+            font-size: 50px;
+            color: #0d6efd;
         }
 
-        .card-footer-custom{
-            background:#fff;
-            border-top:1px solid #eee;
+        .card-footer-custom {
+            background: #fff;
+            border-top: 1px solid #eee;
         }
 
-        .breadcrumb-item a{
-            text-decoration:none;
+        .breadcrumb-item a {
+            text-decoration: none;
         }
 
-        .section-title{
-            font-weight:700;
+        .section-title {
+            font-weight: 700;
         }
-
     </style>
 </head>
+
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+    <?php include 'common_files/navbar.php'; ?>
 
-<!-- Header -->
-<section class="page-header mt-5">
-    <div class="container text-center">
+    <!-- Header -->
+    <section class="page-header mt-5">
+        <div class="container text-center">
 
-        <h1 class="fw-bold">
-            Learning Classes
-        </h1>
+            <h1 class="fw-bold">
+                Learning Classes
+            </h1>
 
-        <p class="lead mb-0">
-            Select your class and start learning
-        </p>
-
-    </div>
-</section>
-
-<!-- Breadcrumb -->
-<div class="container mt-4">
-    <nav>
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="index.php">Home</a>
-            </li>
-            <li class="breadcrumb-item active">
-                Learning
-            </li>
-        </ol>
-    </nav>
-</div>
-
-<!-- Classes Section -->
-<section class="py-4">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-            <h2 class="section-title">
-                Choose Your Class
-            </h2>
-
-            <p class="text-muted">
-                Select a class to view available subjects and chapters.
+            <p class="lead mb-0">
+                Select your class and start learning
             </p>
+
         </div>
+    </section>
 
-        <div class="row g-4">
+    <!-- Breadcrumb -->
+    <div class="container mt-4">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="index.php">Home</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    Learning
+                </li>
+            </ol>
+        </nav>
+    </div>
 
-            <?php
-                if(mysqli_num_rows($result) > 0)
-                {
-                    while($row = mysqli_fetch_assoc($result))
-                    {
-            ?>
-                <div class="col-lg-3 col-md-4 col-sm-6">
+    <!-- Classes Section -->
+    <section class="py-4">
 
-                    <div class="card class-card">
+        <div class="container">
 
-                        <div class="card-body text-center p-4">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    Choose Your Class
+                </h2>
 
-                            <i class="bi bi-mortarboard-fill class-icon"></i>
+                <p class="text-muted">
+                    Select a class to view available subjects and chapters.
+                </p>
+            </div>
 
-                            <h4 class="mt-3">
-                                <?php echo htmlspecialchars($row['class_name']); ?>
-                            </h4>
+            <div class="row g-4">
 
-                            <p class="text-muted mb-2">
-                                <?php echo htmlspecialchars($row['description']); ?>
-                            </p>
+                <?php
+                if (mysqli_num_rows($result) > 0) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                ?>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
 
-                            <a
-                                href="subjects.php?class_id=<?php echo $row['id']; ?>"
-                                class="btn btn-primary mt-2">
+                            <div class="card class-card">
 
-                                Explore
+                                <div class="card-body text-center p-4">
 
-                                <i class="bi bi-arrow-right ms-1"></i>
+                                    <i class="bi bi-mortarboard-fill class-icon"></i>
 
-                            </a>
+                                    <h4 class="mt-3">
+                                        <?php echo htmlspecialchars($row['class_name']); ?>
+                                    </h4>
+
+                                    <p class="text-muted mb-2">
+                                        <?php echo htmlspecialchars($row['description']); ?>
+                                    </p>
+
+                                    <a
+                                        href="subjects.php?class_id=<?php echo $row['id']; ?>"
+                                        class="btn btn-primary mt-2">
+
+                                        Explore
+
+                                        <i class="bi bi-arrow-right ms-1"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
 
                         </div>
-
-                    </div>
-
-                </div>
-                <?php
-                        }   
+                    <?php
                     }
-                    else
-                    {
-                ?>
+                } else {
+                    ?>
 
                     <div class="col-12">
 
@@ -180,17 +176,17 @@
                 }
                 ?>
 
+            </div>
+
         </div>
 
-    </div>
+    </section>
 
-</section>
+    <?php include 'common_files/direct_access.php'; ?>
 
-<?php include 'common_files/direct_access.php'; ?>
+    <?php include 'common_files/footer.php'; ?>
 
-<?php include 'common_files/footer.php'; ?>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

@@ -801,23 +801,7 @@ $pageTitle = "My Profile";
 
     </div>
 
-    <footer class="mt-5">
-
-        <div class="container">
-
-            <div class="text-center text-muted py-4">
-
-                © <?= date("Y") ?>
-
-                Learning Portal
-
-            </div>
-
-        </div>
-
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
 

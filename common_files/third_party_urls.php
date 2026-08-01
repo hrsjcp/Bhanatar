@@ -7,4 +7,25 @@
     body {
         font-family: "Noto Sans Gujarati", sans-serif;
     }
+
+    .profile-avatar{
+        width:30px;
+        height:30px;
+        border-radius:50%;
+        background:#ffffff;
+        color:#0d6efd;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:700;
+        font-size:18px;
+        cursor:pointer;
+        transition:.25s;
+        border:2px solid rgba(255,255,255,.35);
+    }
+
+    .profile-avatar:hover{
+        transform:scale(1.08);
+        background:#f8f9fa;
+    }
 </style>
