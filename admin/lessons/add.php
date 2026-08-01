@@ -167,8 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <title>Add Lesson</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
 
     <style>
@@ -203,8 +202,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- Top Bar -->
         <?php
-            $pageTitle = "Add Lesson";
-            include '../static/topbar.php';
+        $pageTitle = "Add Lesson";
+        include '../static/topbar.php';
         ?>
 
         <div class="container-fluid p-4">

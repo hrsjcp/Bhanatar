@@ -80,14 +80,7 @@ $active_test_count =
         Manage Tests
     </title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-        rel="stylesheet">
-
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link
         href="../css/sidebar_design.css"
         rel="stylesheet">
@@ -118,6 +111,10 @@ $active_test_count =
             background: #f8f9fa;
         }
 
+        .table td {
+            vertical-align: middle;
+        }
+
         .action-btn {
             padding: 5px 10px;
         }
@@ -133,8 +130,8 @@ $active_test_count =
 
         <!-- Top Bar -->
         <?php
-            $pageTitle = "Manage Tests";
-            include '../static/topbar.php';
+        $pageTitle = "Manage Tests";
+        include '../static/topbar.php';
         ?>
 
         <div class="container-fluid p-4">

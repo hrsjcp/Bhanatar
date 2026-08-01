@@ -14,10 +14,7 @@ require_once 'common_files/auth_admin.php';
         Tests | <?php echo SITE_NAME; ?>
     </title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="assets/css/footer.css">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body {
@@ -222,8 +219,6 @@ require_once 'common_files/auth_admin.php';
         </div>
 
     </div>
-
-    <?php include 'common_files/footer.php'; ?>
 
     <script>
         const classSelect =
@@ -441,7 +436,9 @@ require_once 'common_files/auth_admin.php';
         }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'common_files/direct_access.php'; ?>
+
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
 

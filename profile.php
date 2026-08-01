@@ -109,13 +109,7 @@ $pageTitle = "My Profile";
 
     <title>My Profile</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-        rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body {
@@ -807,23 +801,7 @@ $pageTitle = "My Profile";
 
     </div>
 
-    <footer class="mt-5">
-
-        <div class="container">
-
-            <div class="text-center text-muted py-4">
-
-                © <?= date("Y") ?>
-
-                Learning Portal
-
-            </div>
-
-        </div>
-
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
 

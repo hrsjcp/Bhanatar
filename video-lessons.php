@@ -13,8 +13,7 @@ $records_per_page = 32;
 
 $page = (int)($_GET['page'] ?? 1);
 
-if($page <= 0)
-{
+if ($page <= 0) {
     $page = 1;
 }
 
@@ -62,7 +61,7 @@ $total_records =
 $total_pages =
     ceil(
         $total_records /
-        $records_per_page
+            $records_per_page
     );
 
 /*
@@ -117,262 +116,246 @@ $result =
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Video Lectures</title>
+    <title>Video Lectures</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f5f7fb;
+        }
 
-<style>
+        .page-title {
+            font-weight: 700;
+            color: #2d3748;
+        }
 
-body{
-    background:#f5f7fb;
-}
+        .video-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+        }
 
-.page-title{
-    font-weight:700;
-    color:#2d3748;
-}
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .12);
+        }
 
-.video-card{
-    border:none;
-    border-radius:18px;
-    overflow:hidden;
-    transition:.3s;
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
-}
+        .video-header {
+            background: linear-gradient(135deg,
+                    #fef2f2,
+                    #fee2e2);
 
-.video-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px rgba(0,0,0,.12);
-}
+            text-align: center;
+            padding: 0px;
+        }
 
-.video-header{
-    background:linear-gradient(
-        135deg,
-        #fef2f2,
-        #fee2e2
-    );
+        .video-icon {
+            font-size: 55px;
+            color: #dc2626;
+        }
 
-    text-align:center;
-    padding:0px;
-}
+        .lesson-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+            min-height: 48px;
+        }
 
-.video-icon{
-    font-size:55px;
-    color:#dc2626;
-}
+        .video-info {
+            font-size: 14px;
+            color: #4b5563;
+        }
 
-.lesson-title{
-    font-size:17px;
-    font-weight:600;
-    color:#1f2937;
-    margin-bottom:15px;
-    min-height:48px;
-}
+        .video-info strong {
+            color: #111827;
+        }
 
-.video-info{
-    font-size:14px;
-    color:#4b5563;
-}
+        .watch-btn {
+            background: #dc2626;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
 
-.video-info strong{
-    color:#111827;
-}
+        .watch-btn:hover {
+            background: #b91c1c;
+        }
 
-.watch-btn{
-    background:#dc2626;
-    border:none;
-    border-radius:10px;
-    font-weight:600;
-}
+        .pagination .page-link {
+            color: #dc2626;
+        }
 
-.watch-btn:hover{
-    background:#b91c1c;
-}
+        .pagination .active .page-link {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
 
-.pagination .page-link{
-    color:#dc2626;
-}
-
-.pagination .active .page-link{
-    background:#dc2626;
-    border-color:#dc2626;
-}
-
-.lesson-card{
-    border:none;
-    border-radius:18px;
-    box-shadow:0 4px 20px rgba(0,0,0,.08);
-}
-
-
-</style>
-
-<!-- Footer CSS -->
-    <link rel="stylesheet" href="assets/css/footer.css">
+        .lesson-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+    <?php include 'common_files/navbar.php'; ?>
 
-<div class="container py-5 mt-5">
+    <div class="container py-5 mt-5">
 
-    <div class="text-center mb-5">
+        <div class="text-center mb-5">
 
-        <h1 class="page-title">
+            <h1 class="page-title">
 
-            Video Lectures
+                Video Lectures
 
-        </h1>
+            </h1>
 
-        <p class="text-muted">
+            <p class="text-muted">
 
-            Watch chapter-wise video lectures and learn better.
+                Watch chapter-wise video lectures and learn better.
 
-        </p>
+            </p>
 
-    </div>
+        </div>
 
-    <div class="row g-4">
+        <div class="row g-4">
 
-        <?php
+            <?php
 
-        if(mysqli_num_rows($result) > 0)
-        {
-            while(
-                $row =
-                mysqli_fetch_assoc(
-                    $result
-                )
-            )
-            {
-        ?>
+            if (mysqli_num_rows($result) > 0) {
+                while (
+                    $row =
+                    mysqli_fetch_assoc(
+                        $result
+                    )
+                ) {
+            ?>
 
-        <div class="col-lg-3 col-md-6">
-            <div class="card video-card h-100">
-                <div class="video-header">
-                    <div class="card lesson-card">
-                        <div class="card-body" style="padding: 0px;">
-                            <div class="ratio ratio-16x9 video-frame">
-                                <iframe
-                                    src="<?php echo htmlspecialchars($row['video_url']); ?>"
-                                    allowfullscreen>
-                                </iframe>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card video-card h-100">
+                            <div class="video-header">
+                                <div class="card lesson-card">
+                                    <div class="card-body" style="padding: 0px;">
+                                        <div class="ratio ratio-16x9 video-frame">
+                                            <iframe
+                                                src="<?php echo htmlspecialchars($row['video_url']); ?>"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body" style="padding: 8px 0px 8px 15px;">
+                                <div class="video-info mb-1">
+                                    <strong>Lesson:</strong>
+                                    <?php echo htmlspecialchars($row['lesson_title']); ?>
+                                </div>
+
+                                <div class="video-info mb-1">
+                                    <strong>Class:</strong>
+                                    <?php echo htmlspecialchars($row['class_name']); ?>
+                                </div>
+
+                                <div class="video-info mb-1">
+                                    <strong>Subject:</strong>
+                                    <?php echo htmlspecialchars($row['subject_name']); ?>
+                                </div>
+
+                                <div class="video-info mb-1">
+                                    <strong>Lesson:</strong>
+                                    <?php echo htmlspecialchars($row['chapter_name']); ?>
+                                </div>
+
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="card-body" style="padding: 8px 0px 8px 15px;">
-                    <div class="video-info mb-1">
-                        <strong>Lesson:</strong>
-                        <?php echo htmlspecialchars($row['lesson_title']); ?>
                     </div>
 
-                    <div class="video-info mb-1">
-                        <strong>Class:</strong>
-                        <?php echo htmlspecialchars($row['class_name']); ?>
-                    </div>
+                <?php
+                }
+            } else {
+                ?>
 
-                    <div class="video-info mb-1">
-                        <strong>Subject:</strong>
-                        <?php echo htmlspecialchars($row['subject_name']); ?>
-                    </div>
+                <div class="col-12">
 
-                    <div class="video-info mb-1">
-                        <strong>Lesson:</strong>
-                        <?php echo htmlspecialchars($row['chapter_name']); ?>
+                    <div class="alert alert-warning text-center">
+
+                        No video lectures available.
+
                     </div>
 
                 </div>
-            </div>
 
-        </div>
-
-        <?php
+            <?php
             }
-        }
-        else
-        {
-        ?>
-
-        <div class="col-12">
-
-            <div class="alert alert-warning text-center">
-
-                No video lectures available.
-
-            </div>
+            ?>
 
         </div>
 
-        <?php
-        }
-        ?>
+        <!-- Pagination -->
+
+        <?php if ($total_pages > 1) { ?>
+
+            <nav class="mt-5">
+
+                <ul class="pagination justify-content-center">
+
+                    <?php
+
+                    for (
+                        $i = 1;
+                        $i <= $total_pages;
+                        $i++
+                    ) {
+                    ?>
+
+                        <li
+                            class="page-item
+                <?php
+                        echo ($i == $page)
+                            ? 'active'
+                            : '';
+                ?>">
+
+                            <a
+                                class="page-link"
+                                href="?page=<?php echo $i; ?>">
+
+                                <?php echo $i; ?>
+
+                            </a>
+
+                        </li>
+
+                    <?php
+                    }
+                    ?>
+
+                </ul>
+
+            </nav>
+
+        <?php } ?>
 
     </div>
 
-    <!-- Pagination -->
+    <?php include 'common_files/direct_access.php' ?>
 
-    <?php if($total_pages > 1) { ?>
-
-    <nav class="mt-5">
-
-        <ul class="pagination justify-content-center">
-
-            <?php
-
-            for(
-                $i = 1;
-                $i <= $total_pages;
-                $i++
-            )
-            {
-            ?>
-
-            <li
-                class="page-item
-                <?php
-                echo ($i == $page)
-                    ? 'active'
-                    : '';
-                ?>">
-
-                <a
-                    class="page-link"
-                    href="?page=<?php echo $i; ?>">
-
-                    <?php echo $i; ?>
-
-                </a>
-
-            </li>
-
-            <?php
-            }
-            ?>
-
-        </ul>
-
-    </nav>
-
-    <?php } ?>
-
-</div>
-
-<?php include 'common_files/direct_access.php' ?>
-
-<?php include 'common_files/footer.php'; ?>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
+
 </html>

@@ -1,6 +1,7 @@
 <?php
-session_start();
-include "config/db.php"; // Change according to your project
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php'; // Change according to your project
 
 $message = "";
 $messageType = "";
@@ -112,7 +113,7 @@ if (isset($_POST['reset_password'])) {
 
     <title>Forgot Password</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body {
@@ -130,7 +131,9 @@ if (isset($_POST['reset_password'])) {
 
 <body>
 
-    <div class="container">
+    <?php include 'common_files/navbar.php'; ?>
+
+    <div class="container mt-5">
 
         <div class="row justify-content-center mt-5">
 
@@ -140,9 +143,9 @@ if (isset($_POST['reset_password'])) {
 
                     <div class="card-body p-4">
 
-                        <h3 class="text-center mb-4">
-                            Change / Forgot Password
-                        </h3>
+                        <h4 class="text-center mb-4">
+                            <u>Change / Forgot Password</u>
+                        </h4>
 
                         <?php if ($message != "") { ?>
 

@@ -1,20 +1,19 @@
 <?php
-    require_once 'config/constants.php';
-    require_once 'config/db.php';
-    require_once 'common_files/auth_admin.php';
+require_once 'config/constants.php';
+require_once 'config/db.php';
+require_once 'common_files/auth_admin.php';
 
-    $class_id = (int)($_GET['class_id'] ?? 0);
-    $subject_id = (int)($_GET['subject_id'] ?? 0);
-    $chapter_id = (int)($_GET['chapter_id'] ?? 0);
-    $next_chapter = [];
+$class_id = (int)($_GET['class_id'] ?? 0);
+$subject_id = (int)($_GET['subject_id'] ?? 0);
+$chapter_id = (int)($_GET['chapter_id'] ?? 0);
+$next_chapter = [];
 
-    if($subject_id <= 0 || $chapter_id <= 0)
-    {
-        header("Location: learning.php");
-        exit;
-    }
+if ($subject_id <= 0 || $chapter_id <= 0) {
+    header("Location: learning.php");
+    exit;
+}
 
-    $sql = "
+$sql = "
     SELECT
         s.id,
         s.subject_name,
@@ -29,26 +28,25 @@
     LIMIT 1
     ";
 
-    $stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "i",
-        $subject_id
-    );
+mysqli_stmt_bind_param(
+    $stmt,
+    "i",
+    $subject_id
+);
 
-    mysqli_stmt_execute($stmt);
+mysqli_stmt_execute($stmt);
 
-    $result = mysqli_stmt_get_result($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
-    $subject = mysqli_fetch_assoc($result);
+$subject = mysqli_fetch_assoc($result);
 
-    if(!$subject)
-    {
-        die("Invalid Subject");
-    }
+if (!$subject) {
+    die("Invalid Subject");
+}
 
-    $sql = "
+$sql = "
     SELECT
         id,
         chapter_name,
@@ -59,19 +57,19 @@
     ORDER BY id ASC
     ";
 
-    $stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "i",
-        $subject_id
-    );
+mysqli_stmt_bind_param(
+    $stmt,
+    "i",
+    $subject_id
+);
 
-    mysqli_stmt_execute($stmt);
+mysqli_stmt_execute($stmt);
 
-    $chapters_result = mysqli_stmt_get_result($stmt);
+$chapters_result = mysqli_stmt_get_result($stmt);
 
-    $sql = "
+$sql = "
     SELECT
         id,
         chapter_name,
@@ -82,19 +80,19 @@
     LIMIT 1
     ";
 
-    $stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "i",
-        $chapter_id
-    );
+mysqli_stmt_bind_param(
+    $stmt,
+    "i",
+    $chapter_id
+);
 
-    mysqli_stmt_execute($stmt);
+mysqli_stmt_execute($stmt);
 
-    $chapter = mysqli_stmt_get_result($stmt)->fetch_assoc();
+$chapter = mysqli_stmt_get_result($stmt)->fetch_assoc();
 
-    $sql = "
+$sql = "
     SELECT
         id,
         lesson_no,
@@ -111,141 +109,139 @@
     ORDER BY lesson_no ASC
     ";
 
-    $stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "i",
-        $chapter_id
-    );
+mysqli_stmt_bind_param(
+    $stmt,
+    "i",
+    $chapter_id
+);
 
-    mysqli_stmt_execute($stmt);
+mysqli_stmt_execute($stmt);
 
-    $lessons_result = mysqli_stmt_get_result($stmt); // Placeholder video URL, replace with actual video URL from database if available
+$lessons_result = mysqli_stmt_get_result($stmt); // Placeholder video URL, replace with actual video URL from database if available
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
-    <?php echo $chapter['chapter_name']; ?> |
-    <?php echo SITE_NAME; ?>
-</title>
+    <title>
+        <?php echo $chapter['chapter_name']; ?> |
+        <?php echo SITE_NAME; ?>
+    </title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
-<link rel="stylesheet" href="assets/css/footer.css">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<style>
+        .lesson-header {
+            background: linear-gradient(135deg, #1e2023, #0a58ca);
+            color: white;
+            padding: 50px 0;
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .lesson-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+        }
 
-.lesson-header{
-    background:linear-gradient(135deg,#1e2023,#0a58ca);
-    color:white;
-    padding:50px 0;
-}
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
 
-.lesson-card{
-    border:none;
-    border-radius:18px;
-    box-shadow:0 4px 20px rgba(0,0,0,.08);
-}
+        .video-frame {
+            border-radius: 15px;
+            overflow: hidden;
+        }
 
-.section-title{
-    font-weight:700;
-    margin-bottom:20px;
-}
+        .chapter-content {
+            line-height: 1.9;
+            font-size: 16px;
+        }
 
-.video-frame{
-    border-radius:15px;
-    overflow:hidden;
-}
+        .quick-note {
+            border-left: 5px solid #0d6efd;
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 10px;
+        }
 
-.chapter-content{
-    line-height:1.9;
-    font-size:16px;
-}
+        .progress {
+            height: 12px;
+            border-radius: 20px;
+        }
 
-.quick-note{
-    border-left:5px solid #0d6efd;
-    background:#eef5ff;
-    padding:15px;
-    border-radius:10px;
-}
+        .lesson-sidebar-card {
+            border: none;
+            border-radius: 15px;
+        }
 
-.progress{
-    height:12px;
-    border-radius:20px;
-}
+        .lesson-sidebar-card a {
+            text-decoration: none;
+        }
 
-.lesson-sidebar-card{
-    border:none;
-    border-radius:15px;
-}
+        .chapter-item {
+            padding: 12px;
+            border-radius: 10px;
+            transition: .3s;
+        }
 
-.lesson-sidebar-card a{
-    text-decoration:none;
-}
+        .chapter-item:hover {
+            background: #f8f9fa;
+        }
 
-.chapter-item{
-    padding:12px;
-    border-radius:10px;
-    transition:.3s;
-}
-
-.chapter-item:hover{
-    background:#f8f9fa;
-}
-
-.action-btn{
-    border-radius:50px;
-}
-
-</style>
+        .action-btn {
+            border-radius: 50px;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+    <?php include 'common_files/navbar.php'; ?>
 
-<!-- HEADER -->
+    <!-- HEADER -->
 
-<section class="lesson-header mt-5">
+    <section class="lesson-header mt-5">
 
-    <div class="container">
+        <div class="container">
 
-        <div class="row align-items-center">
+            <div class="row align-items-center">
 
-            <div class="col-md-8">
+                <div class="col-md-8">
 
-                <h1 class="fw-bold">
-                    <?php echo htmlspecialchars($chapter['chapter_name']); ?>
-                </h1>
+                    <h1 class="fw-bold">
+                        <?php echo htmlspecialchars($chapter['chapter_name']); ?>
+                    </h1>
 
-                <p class="mb-0">
-                    <?php echo htmlspecialchars($subject['class_name']); ?> →
-                    <?php echo htmlspecialchars($subject['subject_name']); ?>
-                </p>
+                    <p class="mb-0">
+                        <?php echo htmlspecialchars($subject['class_name']); ?> →
+                        <?php echo htmlspecialchars($subject['subject_name']); ?>
+                    </p>
 
-            </div>
+                </div>
 
-            <div class="col-md-4">
+                <div class="col-md-4">
 
-                <div class="text-md-end">
+                    <div class="text-md-end">
 
-                    <span class="badge bg-success p-2">
-                        Learning
-                    </span>
+                        <span class="badge bg-success p-2">
+                            Learning
+                        </span>
+
+                    </div>
 
                 </div>
 
@@ -253,23 +249,21 @@ body{
 
         </div>
 
-    </div>
+    </section>
 
-</section>
+    <!-- CONTENT -->
 
-<!-- CONTENT -->
+    <div class="container my-5">
 
-<div class="container my-5">
+        <div class="row">
 
-    <div class="row">
+            <!-- LEFT CONTENT -->
 
-        <!-- LEFT CONTENT -->
+            <div class="col-lg-8">
 
-        <div class="col-lg-8">
+                <!-- Progress -->
 
-            <!-- Progress -->
-
-            <!-- <div class="card lesson-card mb-4">
+                <!-- <div class="card lesson-card mb-4">
 
                 <div class="card-body">
 
@@ -292,215 +286,215 @@ body{
                 </div>
 
             </div> -->
-            <?php
-                if(mysqli_num_rows($lessons_result) > 0)
-                    {
-                        while($lesson = mysqli_fetch_assoc($lessons_result))
-                        {
-            ?>
-
-                <!-- Video -->
-
                 <?php
-                    if(!empty(trim($lesson['video_url']))) {
+                if (mysqli_num_rows($lessons_result) > 0) {
+                    while ($lesson = mysqli_fetch_assoc($lessons_result)) {
                 ?>
-                    <div class="card lesson-card mb-4">
 
-                        <div class="card-body">
+                        <!-- Video -->
 
-                            <h4 class="section-title">
+                        <?php
+                        if (!empty(trim($lesson['video_url']))) {
+                        ?>
+                            <div class="card lesson-card mb-4">
 
-                                <i class="bi bi-play-circle-fill text-danger"></i>
+                                <div class="card-body">
 
-                                Video Lecture
+                                    <h4 class="section-title">
 
-                            </h4>
+                                        <i class="bi bi-play-circle-fill text-danger"></i>
 
-                            <div class="ratio ratio-16x9 video-frame">
+                                        Video Lecture
 
-                                <iframe
-                                    src="<?php echo htmlspecialchars($lesson['video_url']); ?>"
-                                    allowfullscreen>
-                                </iframe>
+                                    </h4>
+
+                                    <div class="ratio ratio-16x9 video-frame">
+
+                                        <iframe
+                                            src="<?php echo htmlspecialchars($lesson['video_url']); ?>"
+                                            allowfullscreen>
+                                        </iframe>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        <?php
+                        }
+                        ?>
+
+                        <!-- Quick Notes -->
+
+                        <div class="card lesson-card mb-4">
+
+                            <div class="card-body">
+
+                                <h4 class="section-title">
+
+                                    <i class="bi bi-lightbulb-fill text-warning"></i>
+
+                                    Quick Notes
+
+                                </h4>
+
+                                <div class="quick-note">
+                                    <?php echo $lesson['quick_notes']; ?>
+                                </div>
 
                             </div>
 
                         </div>
 
-                    </div>
+                        <!-- Learning Content -->
 
-                <?php
+                        <div class="card lesson-card mb-4">
+
+                            <div class="card-body">
+
+                                <h4 class="section-title">
+
+                                    <i class="bi bi-book-fill text-primary"></i>
+
+                                    Chapter Explanation
+
+                                </h4>
+
+                                <div class="chapter-content">
+
+                                    <?php echo $lesson['short_description']; ?>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <?php
+                        if (!empty(trim($lesson['notes_file'])) || !empty(trim($lesson['pdf_file']))) {
+                        ?>
+
+                            <!-- Resources -->
+
+                            <div class="card lesson-card mb-4">
+
+                                <div class="card-body">
+
+                                    <h4 class="section-title">
+
+                                        <i class="bi bi-download"></i>
+
+                                        Study Resources
+
+                                    </h4>
+
+                                    <div class="d-flex flex-wrap gap-3">
+
+                                        <?php if (!empty(trim($lesson['notes_file']))) { ?>
+                                            <a href="#"
+                                                class="btn btn-outline-primary action-btn">
+                                                <i class="bi bi-file-earmark-pdf"></i>
+                                                Download Notes
+                                            </a>
+                                        <?php }
+                                        if (!empty(trim($lesson['pdf_file']))) {
+                                        ?>
+                                            <a href="#"
+                                                class="btn btn-outline-success action-btn">
+                                                <i class="bi bi-cloud-download"></i>
+                                                Lesson PDF
+                                            </a>
+                                        <?php } ?>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                    <?php }
                     }
-                ?>
+                } else { ?>
 
-                <!-- Quick Notes -->
+                    <div class="alert alert-warning">
+                        No lessons available for this chapter.
+                    </div>
+                <?php } ?>
 
-                <div class="card lesson-card mb-4">
+                <!-- Practice -->
 
-                    <div class="card-body">
+                <div class="card lesson-card">
 
-                        <h4 class="section-title">
+                    <div class="card-body text-center">
 
-                            <i class="bi bi-lightbulb-fill text-warning"></i>
+                        <h4 class="mb-3">
 
-                            Quick Notes
+                            <i class="bi bi-patch-question-fill text-success"></i>
+
+                            Ready To Practice?
 
                         </h4>
 
-                        <div class="quick-note">
-                            <?php echo $lesson['quick_notes']; ?>
-                        </div>
+                        <p class="text-muted">
+
+                            Test your understanding with chapter wise MCQs.
+
+                        </p>
+
+                        <a href="chapter-test.php"
+                            class="btn btn-success btn-lg action-btn">
+
+                            Start Practice Test
+
+                        </a>
 
                     </div>
-
-                </div>
-
-                <!-- Learning Content -->
-
-                <div class="card lesson-card mb-4">
-
-                    <div class="card-body">
-
-                        <h4 class="section-title">
-
-                            <i class="bi bi-book-fill text-primary"></i>
-
-                            Chapter Explanation
-
-                        </h4>
-
-                        <div class="chapter-content">
-
-                            <?php echo $lesson['short_description']; ?>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <?php 
-                    if(!empty(trim($lesson['notes_file'])) || !empty(trim($lesson['pdf_file']))) {
-                ?>
-
-                <!-- Resources -->
-
-                <div class="card lesson-card mb-4">
-
-                    <div class="card-body">
-
-                        <h4 class="section-title">
-
-                            <i class="bi bi-download"></i>
-
-                            Study Resources
-
-                        </h4>
-
-                        <div class="d-flex flex-wrap gap-3">
-
-                            <?php if(!empty(trim($lesson['notes_file']))) { ?>
-                                <a href="#"
-                                    class="btn btn-outline-primary action-btn">
-                                    <i class="bi bi-file-earmark-pdf"></i>
-                                    Download Notes
-                                </a>
-                            <?php }
-                                if(!empty(trim($lesson['pdf_file']))) {
-                            ?>
-                                <a href="#"
-                                    class="btn btn-outline-success action-btn">
-                                    <i class="bi bi-cloud-download"></i>
-                                    Lesson PDF
-                                </a>
-                            <?php } ?>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            <?php } } } else { ?>
-
-                <div class="alert alert-warning">
-                    No lessons available for this chapter.
-                </div>
-            <?php } ?>
-
-            <!-- Practice -->
-
-            <div class="card lesson-card">
-
-                <div class="card-body text-center">
-
-                    <h4 class="mb-3">
-
-                        <i class="bi bi-patch-question-fill text-success"></i>
-
-                        Ready To Practice?
-
-                    </h4>
-
-                    <p class="text-muted">
-
-                        Test your understanding with chapter wise MCQs.
-
-                    </p>
-
-                    <a href="chapter-test.php"
-                       class="btn btn-success btn-lg action-btn">
-
-                        Start Practice Test
-
-                    </a>
 
                 </div>
 
             </div>
 
-        </div>
+            <!-- SIDEBAR -->
 
-        <!-- SIDEBAR -->
+            <div class="col-lg-4">
 
-        <div class="col-lg-4">
+                <!-- Chapter List -->
 
-            <!-- Chapter List -->
+                <div class="card lesson-sidebar-card mb-4">
 
-            <div class="card lesson-sidebar-card mb-4">
+                    <div class="card-body">
 
-                <div class="card-body">
+                        <h5 class="mb-3">
 
-                    <h5 class="mb-3">
+                            <i class="bi bi-list-task"></i>
 
-                        <i class="bi bi-list-task"></i>
+                            Chapters
 
-                        Chapters
+                        </h5>
 
-                    </h5>
-
-                    <?php 
+                        <?php
                         foreach ($chapters_result as $chapter) {
-                    ?>
+                        ?>
 
-                        <div class="chapter-item">
+                            <div class="chapter-item">
 
-                            <a href="lesson.php?class_id=<?php echo $class_id; ?>&subject_id=<?php echo $subject_id; ?>&chapter_id=<?php echo $chapter['id']; ?>">
+                                <a href="lesson.php?class_id=<?php echo $class_id; ?>&subject_id=<?php echo $subject_id; ?>&chapter_id=<?php echo $chapter['id']; ?>">
 
-                                <?php echo htmlspecialchars($chapter['chapter_name']); ?>
+                                    <?php echo htmlspecialchars($chapter['chapter_name']); ?>
 
-                            </a>
+                                </a>
 
-                        </div>
+                            </div>
 
-                    <?php } ?>
+                        <?php } ?>
+
+                    </div>
 
                 </div>
 
-            </div>
+                <!-- Subject Progress -->
 
-            <!-- Subject Progress -->
-
-            <!-- <div class="card lesson-sidebar-card mb-4">
+                <!-- <div class="card lesson-sidebar-card mb-4">
 
                 <div class="card-body text-center">
 
@@ -522,26 +516,28 @@ body{
 
             </div> -->
 
-            <!-- Next Chapter -->
+                <!-- Next Chapter -->
 
-            <div class="card lesson-sidebar-card">
+                <div class="card lesson-sidebar-card">
 
-                <div class="card-body text-center">
+                    <div class="card-body text-center">
 
-                    <h5>
-                        Next Chapter
-                    </h5>
+                        <h5>
+                            Next Chapter
+                        </h5>
 
-                    <p class="text-muted">
-                        Polynomials
-                    </p>
+                        <p class="text-muted">
+                            Polynomials
+                        </p>
 
-                    <a href="#"
-                       class="btn btn-primary">
+                        <a href="#"
+                            class="btn btn-primary">
 
-                        Continue
+                            Continue
 
-                    </a>
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -551,11 +547,8 @@ body{
 
     </div>
 
-</div>
-
-<?php include 'common_files/footer.php'; ?>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
+
 </html>
