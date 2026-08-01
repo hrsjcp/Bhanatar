@@ -189,7 +189,7 @@ if ($paymentDetails) {
                             <h5 class="mb-0">Scan & Pay</h5>
                         </div>
                         <div class="card-body text-center">
-                            <img src="assets/images/payment-qr.png" class="img-fluid qr mb-3">
+                            <img src="assets/images/payment_qr.png" class="img-fluid qr mb-3">
                             <h4 class="text-success">₹<?= $amount ?></h4>
                             <p><strong>UPI:</strong> yourupi@bank</p>
                             <p><strong>Account:</strong> Bhanatar Learning</p>
