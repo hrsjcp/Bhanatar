@@ -40,318 +40,314 @@ $active_student_count = $row['total'];
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Manage Students</title>
+    <title>Manage Students</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
+    <link href="../css/sidebar_design.css"
+        rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="../css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .page-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.main-content{
-    margin-left:250px;
-}
+        .count-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
+        .count-card h2 {
+            font-weight: 700;
+        }
 
-.page-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
+        .table th {
+            background: #f8f9fa;
+        }
 
-.count-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-.count-card h2{
-    font-weight:700;
-}
-
-.table th{
-    background:#f8f9fa;
-}
-
-</style>
+        .table td {
+            vertical-align: middle;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <!-- Top Bar -->
-    <?php
+        <!-- Top Bar -->
+        <?php
         $pageTitle = "Manage Students";
         include '../static/topbar.php';
-    ?>
+        ?>
 
-    <div class="container-fluid p-4">
+        <div class="container-fluid p-4">
 
-        <!-- Messages -->
+            <!-- Messages -->
 
-        <?php if(isset($_SESSION['success'])) { ?>
+            <?php if (isset($_SESSION['success'])) { ?>
 
-            <div class="alert alert-success">
+                <div class="alert alert-success">
 
-                <?php
-                echo $_SESSION['success'];
-                unset($_SESSION['success']);
-                ?>
+                    <?php
+                    echo $_SESSION['success'];
+                    unset($_SESSION['success']);
+                    ?>
 
-            </div>
+                </div>
 
-        <?php } ?>
+            <?php } ?>
 
-        <?php if(isset($_SESSION['error'])) { ?>
+            <?php if (isset($_SESSION['error'])) { ?>
 
-            <div class="alert alert-danger">
+                <div class="alert alert-danger">
 
-                <?php
-                echo $_SESSION['error'];
-                unset($_SESSION['error']);
-                ?>
+                    <?php
+                    echo $_SESSION['error'];
+                    unset($_SESSION['error']);
+                    ?>
 
-            </div>
+                </div>
 
-        <?php } ?>
+            <?php } ?>
 
-        <!-- Student Count -->
+            <!-- Student Count -->
 
-        <div class="row mb-4">
+            <div class="row mb-4">
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Total Students</h6>
-                        <h2 class="text-primary">
-                            <?php echo $student_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Total Students</h6>
+                            <h2 class="text-primary">
+                                <?php echo $student_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Active Students</h6>
-                        <h2 class="text-success">
-                            <?php echo $active_student_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Active Students</h6>
+                            <h2 class="text-success">
+                                <?php echo $active_student_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Suspended Students</h6>
-                        <h2 class="text-warning">
-                            <?php echo $student_count - $active_student_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Suspended Students</h6>
+                            <h2 class="text-warning">
+                                <?php echo $student_count - $active_student_count; ?>
+                            </h2>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Student List -->
-
-        <div class="card page-card">
-
-            <div class="card-header bg-white">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-6">
-
-                        <h5 class="mb-0">
-                            Student List
-                        </h5>
-
-                    </div>
-
-                    <div class="col-md-6">
-
-                        <input
-                            type="text"
-                            id="searchInput"
-                            class="form-control"
-                            placeholder="Search Student...">
-
-                    </div>
-
                 </div>
 
             </div>
 
-            <div class="card-body">
+            <!-- Student List -->
 
-                <div class="table-responsive">
+            <div class="card page-card">
 
-                    <table
-                        class="table table-bordered table-hover"
-                        id="studentTable">
+                <div class="card-header bg-white">
 
-                        <thead>
+                    <div class="row align-items-center">
 
-                            <tr>
+                        <div class="col-md-6">
 
-                                <th>ID</th>
+                            <h5 class="mb-0">
+                                Student List
+                            </h5>
 
-                                <th>Student ID</th>
+                        </div>
 
-                                <th>Name</th>
+                        <div class="col-md-6">
 
-                                <th>Mobile</th>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="form-control"
+                                placeholder="Search Student...">
 
-                                <th>Email</th>
+                        </div>
 
-                                <th>Standard</th>
+                    </div>
 
-                                <th>Reason</th>
+                </div>
 
-                                <th>Status</th>
+                <div class="card-body">
 
-                                <th>Added Date</th>
+                    <div class="table-responsive">
 
-                                <th width="140">
-                                    Actions
-                                </th>
+                        <table
+                            class="table table-bordered table-hover"
+                            id="studentTable">
 
-                            </tr>
+                            <thead>
 
-                        </thead>
+                                <tr>
 
-                        <tbody>
+                                    <th>ID</th>
 
-                        <?php
+                                    <th>Student ID</th>
 
-                        if(mysqli_num_rows($result) > 0)
-                        {
-                            while($row =
-                                mysqli_fetch_assoc($result))
-                            {
-                        ?>
+                                    <th>Name</th>
 
-                            <tr>
+                                    <th>Mobile</th>
 
-                                <td>
+                                    <th>Email</th>
 
-                                    <?php echo $row['id']; ?>
+                                    <th>Standard</th>
 
-                                </td>
+                                    <th>Reason</th>
 
-                                <td>
+                                    <th>Status</th>
 
-                                    <span class="badge bg-primary">
+                                    <th>Added Date</th>
 
-                                        <?php
-                                        echo htmlspecialchars(
-                                            $row['student_id']
-                                        );
-                                        ?>
+                                    <th width="140">
+                                        Actions
+                                    </th>
 
-                                    </span>
+                                </tr>
 
-                                </td>
+                            </thead>
 
-                                <td>
+                            <tbody>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['name']
-                                    );
-                                    ?>
+                                <?php
 
-                                </td>
+                                if (mysqli_num_rows($result) > 0) {
+                                    while ($row =
+                                        mysqli_fetch_assoc($result)
+                                    ) {
+                                ?>
 
-                                <td>
+                                        <tr>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['mobile_number']
-                                    );
-                                    ?>
+                                            <td>
 
-                                </td>
+                                                <?php echo $row['id']; ?>
 
-                                <td>
+                                            </td>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['email']
-                                    );
-                                    ?>
+                                            <td>
 
-                                </td>
+                                                <span class="badge bg-primary">
 
-                                <td>
+                                                    <?php
+                                                    echo htmlspecialchars(
+                                                        $row['student_id']
+                                                    );
+                                                    ?>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['standard']
-                                    );
-                                    ?>
+                                                </span>
 
-                                </td>
+                                            </td>
 
-                                <td>
+                                            <td>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['reason_for_join']
-                                    );
-                                    ?>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['name']
+                                                );
+                                                ?>
 
-                                </td>
+                                            </td>
 
-                                <td>
-                                    <?php if($row['status'] == 'Active') { ?>
-                                        <span class="badge bg-success">Active</span>
-                                    <?php } else { ?>
-                                        <span class="badge bg-danger">Suspended</span>
-                                    <?php } ?>
-                                </td>
+                                            <td>
 
-                                <td>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['mobile_number']
+                                                );
+                                                ?>
 
-                                    <?php
-                                    echo date(
-                                        "d M Y",
-                                        strtotime(
-                                            $row['added_date']
-                                        )
-                                    );
-                                    ?>
+                                            </td>
 
-                                </td>
+                                            <td>
 
-                                <td>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['email']
+                                                );
+                                                ?>
 
-                                    <!-- <a
+                                            </td>
+
+                                            <td>
+
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['standard']
+                                                );
+                                                ?>
+
+                                            </td>
+
+                                            <td>
+
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['reason_for_join']
+                                                );
+                                                ?>
+
+                                            </td>
+
+                                            <td>
+                                                <?php if ($row['status'] == 'Active') { ?>
+                                                    <span class="badge bg-success">Active</span>
+                                                <?php } else { ?>
+                                                    <span class="badge bg-danger">Suspended</span>
+                                                <?php } ?>
+                                            </td>
+
+                                            <td>
+
+                                                <?php
+                                                echo date(
+                                                    "d M Y",
+                                                    strtotime(
+                                                        $row['added_date']
+                                                    )
+                                                );
+                                                ?>
+
+                                            </td>
+
+                                            <td>
+
+                                                <!-- <a
                                         href="view.php?id=<?php echo $row['id']; ?>"
                                         class="btn btn-info btn-sm">
 
@@ -359,71 +355,71 @@ body{
 
                                     </a> -->
 
-                                    <a
-                                        href="delete.php?id=<?php echo $row['id']; ?>"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Delete this student?');">
+                                                <a
+                                                    href="delete.php?id=<?php echo $row['id']; ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Delete this student?');">
 
-                                        <i class="bi bi-trash"></i>
+                                                    <i class="bi bi-trash"></i>
 
-                                    </a>
+                                                </a>
 
-                                    <?php if($row['status'] == 'Active') { ?>
+                                                <?php if ($row['status'] == 'Active') { ?>
 
-                                        <a
-                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Suspended"
-                                            class="btn btn-danger btn-sm"
-                                            title="Suspend Student"
-                                            onclick="return confirm('Are you sure you want to suspend this student?');">
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Suspended"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Suspend Student"
+                                                        onclick="return confirm('Are you sure you want to suspend this student?');">
 
-                                            <i class="bi bi-x-lg"></i>
+                                                        <i class="bi bi-x-lg"></i>
 
-                                        </a>
+                                                    </a>
 
-                                    <?php } else { ?>
+                                                <?php } else { ?>
 
-                                        <a
-                                            href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
-                                            class="btn btn-success btn-sm"
-                                            title="Activate Student"
-                                            onclick="return confirm('Are you sure you want to activate this student?');">
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                                        class="btn btn-success btn-sm"
+                                                        title="Activate Student"
+                                                        onclick="return confirm('Are you sure you want to activate this student?');">
 
-                                            <i class="bi bi-check-lg"></i>
+                                                        <i class="bi bi-check-lg"></i>
 
-                                        </a>
+                                                    </a>
 
-                                    <?php } ?>
+                                                <?php } ?>
 
-                                </td>
+                                            </td>
 
-                            </tr>
+                                        </tr>
 
-                        <?php
-                            }
-                        }
-                        else
-                        {
-                        ?>
+                                    <?php
+                                    }
+                                } else {
+                                    ?>
 
-                            <tr>
+                                    <tr>
 
-                                <td
-                                    colspan="9"
-                                    class="text-center">
+                                        <td
+                                            colspan="9"
+                                            class="text-center">
 
-                                    No Students Found
+                                            No Students Found
 
-                                </td>
+                                        </td>
 
-                            </tr>
+                                    </tr>
 
-                        <?php
-                        }
-                        ?>
+                                <?php
+                                }
+                                ?>
 
-                        </tbody>
+                            </tbody>
 
-                    </table>
+                        </table>
+
+                    </div>
 
                 </div>
 
@@ -433,37 +429,34 @@ body{
 
     </div>
 
-</div>
+    <script>
+        document
+            .getElementById('searchInput')
+            .addEventListener('keyup', function() {
 
-<script>
+                let filter =
+                    this.value.toLowerCase();
 
-document
-.getElementById('searchInput')
-.addEventListener('keyup', function(){
+                let rows =
+                    document.querySelectorAll(
+                        '#studentTable tbody tr'
+                    );
 
-    let filter =
-        this.value.toLowerCase();
+                rows.forEach(function(row) {
 
-    let rows =
-        document.querySelectorAll(
-            '#studentTable tbody tr'
-        );
+                    let text =
+                        row.innerText.toLowerCase();
 
-    rows.forEach(function(row){
+                    row.style.display =
+                        text.includes(filter) ?
+                        '' :
+                        'none';
 
-        let text =
-            row.innerText.toLowerCase();
+                });
 
-        row.style.display =
-            text.includes(filter)
-            ? ''
-            : 'none';
-
-    });
-
-});
-
-</script>
+            });
+    </script>
 
 </body>
+
 </html>

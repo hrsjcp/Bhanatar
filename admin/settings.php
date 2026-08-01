@@ -7,8 +7,7 @@ requireAdmin();
 $success_message = '';
 $error_message = '';
 
-if($_SERVER['REQUEST_METHOD'] == 'POST')
-{
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $portal_name = trim($_POST['portal_name']);
     $portal_tagline = trim($_POST['portal_tagline']);
     $contact_email = trim($_POST['contact_email']);
@@ -41,13 +40,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         $maintenance_mode
     );
 
-    if(mysqli_stmt_execute($stmt))
-    {
+    if (mysqli_stmt_execute($stmt)) {
         $success_message =
             "Settings updated successfully.";
-    }
-    else
-    {
+    } else {
         $error_message =
             "Unable to save settings.";
     }
@@ -77,234 +73,229 @@ $settings = mysqli_fetch_assoc($result);
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Settings</title>
+    <title>Settings</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php require_once '../common_files/third_party_urls.php'; ?>
+    <link href="css/sidebar_design.css"
+        rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
-
-.main-content{
-    margin-left:250px;
-}
-
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-
-.form-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-</style>
+        .form-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include 'static/admin_sidebar.php'; ?>
+    <?php include 'static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <!-- Top Bar -->
-    <?php
+        <!-- Top Bar -->
+        <?php
         $pageTitle = "Manage Settings";
         include 'static/topbar.php';
-    ?>
+        ?>
 
-    <div class="container-fluid p-4">
+        <div class="container-fluid p-4">
 
-        <div class="card form-card">
+            <div class="card form-card">
 
-            <div class="card-header bg-white">
+                <div class="card-header bg-white">
 
-                <h5 class="mb-0">
-                    Portal Settings
-                </h5>
+                    <h5 class="mb-0">
+                        Portal Settings
+                    </h5>
 
-            </div>
+                </div>
 
-            <div class="card-body">
+                <div class="card-body">
 
-                <?php if(!empty($success_message)) { ?>
+                    <?php if (!empty($success_message)) { ?>
 
-                    <div class="alert alert-success">
+                        <div class="alert alert-success">
 
-                        <?php echo $success_message; ?>
+                            <?php echo $success_message; ?>
 
-                    </div>
+                        </div>
 
-                <?php } ?>
+                    <?php } ?>
 
-                <?php if(!empty($error_message)) { ?>
+                    <?php if (!empty($error_message)) { ?>
 
-                    <div class="alert alert-danger">
+                        <div class="alert alert-danger">
 
-                        <?php echo $error_message; ?>
+                            <?php echo $error_message; ?>
 
-                    </div>
+                        </div>
 
-                <?php } ?>
+                    <?php } ?>
 
-                <form method="POST">
+                    <form method="POST">
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Portal Name
+                                Portal Name
 
-                        </label>
+                            </label>
 
-                        <input
-                            type="text"
-                            name="portal_name"
-                            class="form-control"
-                            value="<?php echo htmlspecialchars($settings['portal_name']); ?>">
+                            <input
+                                type="text"
+                                name="portal_name"
+                                class="form-control"
+                                value="<?php echo htmlspecialchars($settings['portal_name']); ?>">
 
-                    </div>
+                        </div>
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Portal Tagline
+                                Portal Tagline
 
-                        </label>
+                            </label>
 
-                        <input
-                            type="text"
-                            name="portal_tagline"
-                            class="form-control"
-                            value="<?php echo htmlspecialchars($settings['portal_tagline']); ?>">
+                            <input
+                                type="text"
+                                name="portal_tagline"
+                                class="form-control"
+                                value="<?php echo htmlspecialchars($settings['portal_tagline']); ?>">
 
-                    </div>
+                        </div>
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Contact Email
+                                Contact Email
 
-                        </label>
+                            </label>
 
-                        <input
-                            type="email"
-                            name="contact_email"
-                            class="form-control"
-                            value="<?php echo htmlspecialchars($settings['contact_email']); ?>">
+                            <input
+                                type="email"
+                                name="contact_email"
+                                class="form-control"
+                                value="<?php echo htmlspecialchars($settings['contact_email']); ?>">
 
-                    </div>
+                        </div>
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Contact Mobile
+                                Contact Mobile
 
-                        </label>
+                            </label>
 
-                        <input
-                            type="text"
-                            name="contact_mobile"
-                            class="form-control"
-                            value="<?php echo htmlspecialchars($settings['contact_mobile']); ?>">
+                            <input
+                                type="text"
+                                name="contact_mobile"
+                                class="form-control"
+                                value="<?php echo htmlspecialchars($settings['contact_mobile']); ?>">
 
-                    </div>
+                        </div>
 
-                    <div class="mb-3">
+                        <div class="mb-3">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Allow Registration
+                                Allow Registration
 
-                        </label>
+                            </label>
 
-                        <select
-                            name="allow_registration"
-                            class="form-select">
+                            <select
+                                name="allow_registration"
+                                class="form-select">
 
-                            <option
-                                value="Yes"
-                                <?php echo ($settings['allow_registration']=='Yes') ? 'selected' : ''; ?>>
+                                <option
+                                    value="Yes"
+                                    <?php echo ($settings['allow_registration'] == 'Yes') ? 'selected' : ''; ?>>
 
-                                Yes
+                                    Yes
 
-                            </option>
+                                </option>
 
-                            <option
-                                value="No"
-                                <?php echo ($settings['allow_registration']=='No') ? 'selected' : ''; ?>>
+                                <option
+                                    value="No"
+                                    <?php echo ($settings['allow_registration'] == 'No') ? 'selected' : ''; ?>>
 
-                                No
+                                    No
 
-                            </option>
+                                </option>
 
-                        </select>
+                            </select>
 
-                    </div>
+                        </div>
 
-                    <div class="mb-4">
+                        <div class="mb-4">
 
-                        <label class="form-label">
+                            <label class="form-label">
 
-                            Maintenance Mode
+                                Maintenance Mode
 
-                        </label>
+                            </label>
 
-                        <select
-                            name="maintenance_mode"
-                            class="form-select">
+                            <select
+                                name="maintenance_mode"
+                                class="form-select">
 
-                            <option
-                                value="No"
-                                <?php echo ($settings['maintenance_mode']=='No') ? 'selected' : ''; ?>>
+                                <option
+                                    value="No"
+                                    <?php echo ($settings['maintenance_mode'] == 'No') ? 'selected' : ''; ?>>
 
-                                Disabled
+                                    Disabled
 
-                            </option>
+                                </option>
 
-                            <option
-                                value="Yes"
-                                <?php echo ($settings['maintenance_mode']=='Yes') ? 'selected' : ''; ?>>
+                                <option
+                                    value="Yes"
+                                    <?php echo ($settings['maintenance_mode'] == 'Yes') ? 'selected' : ''; ?>>
 
-                                Enabled
+                                    Enabled
 
-                            </option>
+                                </option>
 
-                        </select>
+                            </select>
 
-                    </div>
+                        </div>
 
-                    <button
-                        type="submit"
-                        class="btn btn-primary">
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
 
-                        <i class="bi bi-save"></i>
+                            <i class="bi bi-save"></i>
 
-                        Save Settings
+                            Save Settings
 
-                    </button>
+                        </button>
 
-                </form>
+                    </form>
+
+                </div>
 
             </div>
 
@@ -312,7 +303,6 @@ body{
 
     </div>
 
-</div>
-
 </body>
+
 </html>
