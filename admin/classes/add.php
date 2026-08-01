@@ -143,19 +143,11 @@ body{
 
 <div class="main-content">
 
-    <!-- Topbar -->
-
-    <div class="topbar d-flex justify-content-between">
-
-        <h4 class="mb-0">
-            Add New Class
-        </h4>
-
-        <div>
-            Welcome Admin
-        </div>
-
-    </div>
+    <!-- Top Bar -->
+    <?php
+        $pageTitle = "Add New Class";
+        include '../static/topbar.php';
+    ?>
 
     <div class="container-fluid p-4">
 

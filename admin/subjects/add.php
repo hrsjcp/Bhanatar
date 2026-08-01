@@ -168,17 +168,11 @@ body{
 
 <div class="main-content">
 
-    <div class="topbar d-flex justify-content-between">
-
-        <h4 class="mb-0">
-            Add Subject
-        </h4>
-
-        <div>
-            Welcome Admin
-        </div>
-
-    </div>
+    <!-- Top Bar -->
+    <?php
+        $pageTitle = "Add Subject";
+        include '../static/topbar.php';
+    ?>
 
     <div class="container-fluid p-4">
 

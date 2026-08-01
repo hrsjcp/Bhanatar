@@ -141,7 +141,7 @@ if (isset($_POST['reset_password'])) {
                     <div class="card-body p-4">
 
                         <h3 class="text-center mb-4">
-                            Forgot Password
+                            Change / Forgot Password
                         </h3>
 
                         <?php if ($message != "") { ?>

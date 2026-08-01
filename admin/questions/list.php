@@ -80,10 +80,11 @@ $result = mysqli_query($conn, $sql);
 
     <div class="main-content">
 
-        <div class="topbar d-flex justify-content-between">
-            <h4 class="mb-0">Manage Questions</h4>
-            <div>Welcome Admin</div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Manage Questions";
+            include '../static/topbar.php';
+        ?>
 
         <div class="container-fluid p-4">
 

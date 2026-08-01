@@ -131,15 +131,11 @@ $active_test_count =
 
     <div class="main-content">
 
-        <!-- Topbar -->
-        <div class="topbar d-flex justify-content-between">
-            <h4 class="mb-0">
-                Manage Tests
-            </h4>
-            <div>
-                Welcome Admin
-            </div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Manage Tests";
+            include '../static/topbar.php';
+        ?>
 
         <div class="container-fluid p-4">
 
