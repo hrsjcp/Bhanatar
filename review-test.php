@@ -3,16 +3,43 @@ require_once 'config/constants.php';
 require_once 'config/db.php';
 session_start();
 
-$test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-$key = 'result_' . $test_id;
+$attempt_id = isset($_GET['attempt_id']) ? (int)$_GET['attempt_id'] : 0;
 
-if ($test_id <= 0 || !isset($_SESSION[$key])) {
+if ($attempt_id <= 0 || !isset($_SESSION['student_id'])) {
     require 'page-not-found.php';
     exit;
 }
 
-$result = $_SESSION[$key];
-$review = $result['review'];
+$stmt = $conn->prepare("
+SELECT ta.*, t.test_name
+FROM test_attempts ta
+INNER JOIN tests t ON ta.test_id = t.id
+WHERE ta.id = ?
+AND ta.student_id = ?
+");
+
+$stmt->bind_param(
+    "is",
+    $attempt_id,
+    $_SESSION['student_id']
+);
+
+$stmt->execute();
+
+$attempt = $stmt->get_result()->fetch_assoc();
+
+if (!$attempt) {
+    require 'page-not-found.php';
+    exit;
+}
+
+$review = json_decode($attempt['answer_sheet'], true);
+
+$result = [
+    'correct' => $attempt['correct_answers'],
+    'wrong' => $attempt['wrong_answers'],
+    'not_answered' => $attempt['unanswered']
+];
 ?>
 <!doctype html>
 <html lang="en">
@@ -59,7 +86,7 @@ $review = $result['review'];
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>Answer Review</h2>
-            <a href="result.php?id=<?= $test_id ?>" class="btn btn-primary">Back to Result</a>
+            <a href="result.php?test_id=<?= $attempt['test_id'] ?>&attempt_id=<?= $attempt_id ?>" class="btn btn-primary">Back to Result</a>
         </div>
 
         <div class="alert alert-info">
@@ -72,31 +99,31 @@ $review = $result['review'];
         $count = 1;
 
         foreach ($review as $r) {
+            $questionId = $r['qid'];
+            $selected = $r['selected'];
+            $correct = $r['correct'];
 
             $stmt = $conn->prepare("SELECT * FROM questions WHERE id=?");
-            $stmt->bind_param("i", $r['question_id']);
+            $stmt->bind_param("i", $questionId);
             $stmt->execute();
             $q = $stmt->get_result()->fetch_assoc();
 
             $class = "correct";
             $status = '<span class="badge bg-success badge-box">Correct</span>';
 
-            if ($r['selected'] === '') {
+            if ($selected == '') {
                 $class = "unanswered";
                 $status = '<span class="badge bg-warning text-dark badge-box">Not Answered</span>';
-            } elseif (!$r['is_correct']) {
+            } elseif ($selected != $correct) {
                 $class = "wrong";
                 $status = '<span class="badge bg-danger badge-box">Wrong</span>';
             }
         ?>
-
             <div class="review-card <?= $class ?>">
-
                 <div class="d-flex justify-content-between">
                     <h5>Question <?= $count ?></h5>
                     <?= $status ?>
                 </div>
-
                 <hr>
 
                 <p><strong><?= $q['question'] ?></strong></p>
