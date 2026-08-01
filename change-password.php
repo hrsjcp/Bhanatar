@@ -112,7 +112,7 @@ if (isset($_POST['reset_password'])) {
 
     <title>Forgot Password</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body {

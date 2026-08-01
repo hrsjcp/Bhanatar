@@ -48,7 +48,9 @@ $result = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Review Answers</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <?php include 'common_files/third_party_urls.php'; ?>
+
     <style>
         body {
             background: #f4f7fb
