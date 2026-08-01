@@ -99,10 +99,11 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
 <body>
     <?php include '../static/admin_sidebar.php'; ?>
     <div class="main-content">
-        <div class="topbar d-flex justify-content-between">
-            <h4>Add Question</h4>
-            <div>Welcome Admin</div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Add Question";
+            include '../static/topbar.php';
+        ?>
 
         <div class="container-fluid p-4">
             <?php if (isset($_SESSION['success'])) { ?><div class="alert alert-success"><?= $_SESSION['success'];

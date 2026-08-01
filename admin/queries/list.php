@@ -56,10 +56,12 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
 <body>
     <?php include '../static/admin_sidebar.php'; ?>
     <div class="main-content">
-        <div class="topbar d-flex justify-content-between">
-            <h4>Manage Queries</h4>
-            <div>Welcome Admin</div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Manage Queries";
+            include '../static/topbar.php';
+        ?>
+
         <div class="container-fluid p-4">
             <div class="row mb-4">
                 <div class="col-md-3">

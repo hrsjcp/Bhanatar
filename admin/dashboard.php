@@ -154,14 +154,9 @@ body{
 <div class="main-content">
 
     <!-- Top Bar -->
-    <div class="topbar d-flex justify-content-between">
-        <h4 class="mb-0">
-            Dashboard
-        </h4>
-        <div>
-            Welcome Admin
-        </div>
-    </div>
+    <?php
+        include 'static/topbar.php';
+    ?>
 
     <div class="container-fluid p-4">
 

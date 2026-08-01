@@ -31,8 +31,7 @@ $classes_result = mysqli_query(
 |--------------------------------------------------------------------------
 */
 
-if($_SERVER['REQUEST_METHOD'] == 'POST')
-{
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $chapter_id =
         (int)$_POST['chapter_id'];
 
@@ -66,11 +65,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
     |--------------------------------------------------------------------------
     */
 
-    if(
+    if (
         isset($_FILES['notes_file']) &&
         $_FILES['notes_file']['error'] == 0
-    )
-    {
+    ) {
         $notes_file =
             time() .
             '_notes_' .
@@ -81,7 +79,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         move_uploaded_file(
             $_FILES['notes_file']['tmp_name'],
             '../../uploads/notes/' .
-            $notes_file
+                $notes_file
         );
     }
 
@@ -91,11 +89,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
     |--------------------------------------------------------------------------
     */
 
-    if(
+    if (
         isset($_FILES['pdf_file']) &&
         $_FILES['pdf_file']['error'] == 0
-    )
-    {
+    ) {
         $pdf_file =
             time() .
             '_pdf_' .
@@ -106,7 +103,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         move_uploaded_file(
             $_FILES['pdf_file']['tmp_name'],
             '../../uploads/pdfs/' .
-            $pdf_file
+                $pdf_file
         );
     }
 
@@ -150,16 +147,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         $status
     );
 
-    if(mysqli_stmt_execute($stmt))
-    {
+    if (mysqli_stmt_execute($stmt)) {
         $_SESSION['success'] =
             "Lesson added successfully.";
 
         header("Location:list.php");
         exit;
-    }
-    else
-    {
+    } else {
         $error_message =
             "Unable to add lesson.";
     }
@@ -171,357 +165,351 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
 <head>
 
-<title>Add Lesson</title>
+    <title>Add Lesson</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
-<link href="../css/sidebar_design.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../css/sidebar_design.css" rel="stylesheet">
 
-<style>
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .main-content {
+            margin-left: 250px;
+        }
 
-.main-content{
-    margin-left:250px;
-}
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-
-.form-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-</style>
+        .form-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-<div class="topbar">
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Add Lesson";
+            include '../static/topbar.php';
+        ?>
 
-    <h4>
-        Add Lesson
-    </h4>
+        <div class="container-fluid p-4">
 
-</div>
+            <div class="card form-card">
 
-<div class="container-fluid p-4">
+                <div class="card-body">
 
-<div class="card form-card">
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data">
 
-<div class="card-body">
+                        <div class="row">
+                            <!-- Class -->
 
-<form
-    method="POST"
-    enctype="multipart/form-data">
+                            <div class="col-md-4 mb-3">
 
-    <div class="row">
-        <!-- Class -->
+                                <label class="form-label">
+                                    Class
+                                </label>
 
-        <div class="col-md-4 mb-3">
+                                <select
+                                    id="class_id"
+                                    class="form-select">
 
-            <label class="form-label">
-                Class
-            </label>
+                                    <option value="">
+                                        Select Class
+                                    </option>
 
-            <select
-                id="class_id"
-                class="form-select">
+                                    <?php
+                                    while (
+                                        $class =
+                                        mysqli_fetch_assoc(
+                                            $classes_result
+                                        )
+                                    ) {
+                                    ?>
 
-                <option value="">
-                    Select Class
-                </option>
+                                        <option
+                                            value="<?php echo $class['id']; ?>">
 
-                <?php
-                while(
-                    $class =
-                    mysqli_fetch_assoc(
-                        $classes_result
+                                            <?php
+                                            echo htmlspecialchars(
+                                                $class['class_name']
+                                            );
+                                            ?>
+
+                                        </option>
+
+                                    <?php } ?>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Subject -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Subject
+                                </label>
+
+                                <select
+                                    id="subject_id"
+                                    class="form-select"
+                                    disabled>
+
+                                    <option>
+                                        Select Subject
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Chapter -->
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Chapter
+                                </label>
+
+                                <select
+                                    name="chapter_id"
+                                    id="chapter_id"
+                                    class="form-select"
+                                    required
+                                    disabled>
+
+                                    <option>
+                                        Select Chapter
+                                    </option>
+
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>
+                                    Lesson No
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="lesson_no"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>
+                                    Lesson Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="lesson_title"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+                                Short Description
+                            </label>
+
+                            <textarea
+                                name="short_description"
+                                class="form-control"
+                                rows="3"></textarea>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+                                Quick Notes
+                            </label>
+
+                            <textarea
+                                name="quick_notes"
+                                class="form-control"
+                                rows="4"></textarea>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+                                Lesson Content
+                            </label>
+
+                            <textarea
+                                name="lesson_content"
+                                class="form-control"
+                                rows="10"></textarea>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+
+                                <label>
+                                    Notes File
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="notes_file"
+                                    class="form-control">
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>
+                                    PDF File
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="pdf_file"
+                                    class="form-control">
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+
+                                <label>
+                                    Video URL
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="video_url"
+                                    class="form-control">
+
+                            </div>
+
+
+
+                            <div class="col-md-6 mb-4">
+
+                                <label>
+                                    Status
+                                </label>
+
+                                <select
+                                    name="status"
+                                    class="form-select">
+
+                                    <option value="Inactive" selected>
+                                        Inactive
+                                    </option>
+
+                                    <option value="Active">
+                                        Active
+                                    </option>
+
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
+
+                            Save Lesson
+
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document
+            .getElementById('class_id')
+            .addEventListener('change', function() {
+
+                let classId = this.value;
+
+                fetch(
+                        '../ajax/get-subjects.php?class_id=' +
+                        classId
                     )
-                )
-                {
-                ?>
+                    .then(r => r.text())
+                    .then(data => {
 
-                <option
-                    value="<?php echo $class['id']; ?>">
+                        document.getElementById(
+                            'subject_id'
+                        ).innerHTML = data;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $class['class_name']
-                    );
-                    ?>
+                        document.getElementById(
+                            'subject_id'
+                        ).disabled = false;
 
-                </option>
+                    });
 
-                <?php } ?>
+            });
 
-            </select>
+        document
+            .getElementById('subject_id')
+            .addEventListener('change', function() {
 
-        </div>
+                let subjectId = this.value;
 
-        <!-- Subject -->
+                fetch(
+                        '../ajax/get-chapters.php?subject_id=' +
+                        subjectId
+                    )
+                    .then(r => r.text())
+                    .then(data => {
 
-        <div class="col-md-4 mb-3">
+                        document.getElementById(
+                            'chapter_id'
+                        ).innerHTML = data;
 
-            <label class="form-label">
-                Subject
-            </label>
+                        document.getElementById(
+                            'chapter_id'
+                        ).disabled = false;
 
-            <select
-                id="subject_id"
-                class="form-select"
-                disabled>
+                    });
 
-                <option>
-                    Select Subject
-                </option>
-
-            </select>
-
-        </div>
-
-        <!-- Chapter -->
-
-        <div class="col-md-4 mb-3">
-
-            <label class="form-label">
-                Chapter
-            </label>
-
-            <select
-                name="chapter_id"
-                id="chapter_id"
-                class="form-select"
-                required
-                disabled>
-
-                <option>
-                    Select Chapter
-                </option>
-
-            </select>
-
-        </div>
-    </div>
-
-    <div class="row">
-
-        <div class="col-md-6 mb-3">
-
-            <label>
-                Lesson No
-            </label>
-
-            <input
-                type="number"
-                name="lesson_no"
-                class="form-control"
-                required>
-
-        </div>
-
-        <div class="col-md-6 mb-3">
-
-            <label>
-                Lesson Title
-            </label>
-
-            <input
-                type="text"
-                name="lesson_title"
-                class="form-control"
-                required>
-
-        </div>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>
-            Short Description
-        </label>
-
-        <textarea
-            name="short_description"
-            class="form-control"
-            rows="3"></textarea>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>
-            Quick Notes
-        </label>
-
-        <textarea
-            name="quick_notes"
-            class="form-control"
-            rows="4"></textarea>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label>
-            Lesson Content
-        </label>
-
-        <textarea
-            name="lesson_content"
-            class="form-control"
-            rows="10"></textarea>
-
-    </div>
-
-    <div class="row">
-        <div class="col-md-6 mb-3">
-
-            <label>
-                Notes File
-            </label>
-
-            <input
-                type="file"
-                name="notes_file"
-                class="form-control">
-
-        </div>
-
-        <div class="col-md-6 mb-3">
-
-            <label>
-                PDF File
-            </label>
-
-            <input
-                type="file"
-                name="pdf_file"
-                class="form-control">
-
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-6 mb-3">
-
-            <label>
-                Video URL
-            </label>
-
-            <input
-                type="text"
-                name="video_url"
-                class="form-control">
-
-        </div>
-
-        
-
-        <div class="col-md-6 mb-4">
-
-            <label>
-                Status
-            </label>
-
-            <select
-                name="status"
-                class="form-select">
-
-                <option value="Inactive" selected>
-                    Inactive
-                </option>
-
-                <option value="Active">
-                    Active
-                </option>
-
-            </select>
-
-        </div>
-    </div>
-
-    <button
-        type="submit"
-        class="btn btn-primary">
-
-        Save Lesson
-
-    </button>
-
-</form>
-
-</div>
-</div>
-</div>
-</div>
-
-<script>
-
-document
-.getElementById('class_id')
-.addEventListener('change', function(){
-
-    let classId = this.value;
-
-    fetch(
-        '../ajax/get-subjects.php?class_id=' +
-        classId
-    )
-    .then(r => r.text())
-    .then(data => {
-
-        document.getElementById(
-            'subject_id'
-        ).innerHTML = data;
-
-        document.getElementById(
-            'subject_id'
-        ).disabled = false;
-
-    });
-
-});
-
-document
-.getElementById('subject_id')
-.addEventListener('change', function(){
-
-    let subjectId = this.value;
-
-    fetch(
-        '../ajax/get-chapters.php?subject_id=' +
-        subjectId
-    )
-    .then(r => r.text())
-    .then(data => {
-
-        document.getElementById(
-            'chapter_id'
-        ).innerHTML = data;
-
-        document.getElementById(
-            'chapter_id'
-        ).disabled = false;
-
-    });
-
-});
-
-</script>
+            });
+    </script>
 
 </body>
+
 </html>
