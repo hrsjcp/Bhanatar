@@ -49,328 +49,320 @@ $active_chapter_count = $row['total'];
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Manage Chapters</title>
+    <title>Manage Chapters</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
+    <link href="../css/sidebar_design.css"
+        rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="../css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .page-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.main-content{
-    margin-left:250px;
-}
+        .count-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
+        .count-card h2 {
+            font-weight: 700;
+        }
 
-.page-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-.count-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-.count-card h2{
-    font-weight:700;
-}
-
-.table th{
-    background:#f8f9fa;
-}
-
-</style>
+        .table th {
+            background: #f8f9fa;
+        }
+        
+        .table td {
+            vertical-align: middle;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <!-- Top Bar -->
-    <?php
+        <!-- Top Bar -->
+        <?php
         $pageTitle = "Manage Chapters";
         include '../static/topbar.php';
-    ?>
+        ?>
 
-    <div class="container-fluid p-4">
+        <div class="container-fluid p-4">
 
-        <!-- Messages -->
+            <!-- Messages -->
 
-        <?php if(isset($_SESSION['success'])) { ?>
+            <?php if (isset($_SESSION['success'])) { ?>
 
-            <div class="alert alert-success">
+                <div class="alert alert-success">
 
-                <?php
-                echo $_SESSION['success'];
-                unset($_SESSION['success']);
-                ?>
+                    <?php
+                    echo $_SESSION['success'];
+                    unset($_SESSION['success']);
+                    ?>
 
-            </div>
+                </div>
 
-        <?php } ?>
+            <?php } ?>
 
-        <?php if(isset($_SESSION['error'])) { ?>
+            <?php if (isset($_SESSION['error'])) { ?>
 
-            <div class="alert alert-danger">
+                <div class="alert alert-danger">
 
-                <?php
-                echo $_SESSION['error'];
-                unset($_SESSION['error']);
-                ?>
+                    <?php
+                    echo $_SESSION['error'];
+                    unset($_SESSION['error']);
+                    ?>
 
-            </div>
+                </div>
 
-        <?php } ?>
+            <?php } ?>
 
-        <!-- Count -->
+            <!-- Count -->
 
-        <div class="row mb-4">
+            <div class="row mb-4">
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Total Chapters</h6>
-                        <h2 class="text-primary">
-                            <?php echo $chapter_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Total Chapters</h6>
+                            <h2 class="text-primary">
+                                <?php echo $chapter_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Active Chapters</h6>
-                        <h2 class="text-success">
-                            <?php echo $active_chapter_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Active Chapters</h6>
+                            <h2 class="text-success">
+                                <?php echo $active_chapter_count; ?>
+                            </h2>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card count-card">
-                    <div class="card-body">
-                        <h6>Inactive Chapters</h6>
-                        <h2 class="text-warning">
-                            <?php echo $chapter_count - $active_chapter_count; ?>
-                        </h2>
+                <div class="col-md-4">
+                    <div class="card count-card">
+                        <div class="card-body">
+                            <h6>Inactive Chapters</h6>
+                            <h2 class="text-warning">
+                                <?php echo $chapter_count - $active_chapter_count; ?>
+                            </h2>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Table -->
-
-        <div class="card page-card">
-
-            <div class="card-header bg-white">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-6">
-
-                        <h5 class="mb-0">
-                            Chapter List
-                        </h5>
-
-                    </div>
-
-                    <div class="col-md-6 text-end">
-
-                        <a
-                            href="add.php"
-                            class="btn btn-primary">
-
-                            <i class="bi bi-plus-circle"></i>
-
-                            Add Chapter
-
-                        </a>
-
-                    </div>
-
                 </div>
 
             </div>
 
-            <div class="card-body">
+            <!-- Table -->
 
-                <div class="row mb-3">
+            <div class="card page-card">
 
-                    <div class="col-md-4">
+                <div class="card-header bg-white">
 
-                        <input
-                            type="text"
-                            id="searchInput"
-                            class="form-control"
-                            placeholder="Search Chapter...">
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6">
+
+                            <h5 class="mb-0">
+                                Chapter List
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6 text-end">
+
+                            <a
+                                href="add.php"
+                                class="btn btn-primary">
+
+                                <i class="bi bi-plus-circle"></i>
+
+                                Add Chapter
+
+                            </a>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div class="table-responsive">
+                <div class="card-body">
 
-                    <table
-                        class="table table-bordered table-hover"
-                        id="chapterTable">
+                    <div class="row mb-3">
 
-                        <thead>
+                        <div class="col-md-4">
 
-                            <tr>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="form-control"
+                                placeholder="Search Chapter...">
 
-                                <th width="80">
-                                    ID
-                                </th>
+                        </div>
 
-                                <th width="150">
-                                    Class
-                                </th>
+                    </div>
 
-                                <th width="180">
-                                    Subject
-                                </th>
+                    <div class="table-responsive">
 
-                                <th width="220">
-                                    Chapter Name
-                                </th>
+                        <table
+                            class="table table-bordered table-hover"
+                            id="chapterTable">
 
-                                <th>
-                                    Description
-                                </th>
+                            <thead>
 
-                                <th width="120">
-                                    Status
-                                </th>
+                                <tr>
 
-                                <th width="180">
-                                    Actions
-                                </th>
+                                    <th width="80">
+                                        ID
+                                    </th>
 
-                            </tr>
+                                    <th width="150">
+                                        Class
+                                    </th>
 
-                        </thead>
+                                    <th width="180">
+                                        Subject
+                                    </th>
 
-                        <tbody>
+                                    <th width="220">
+                                        Chapter Name
+                                    </th>
 
-                        <?php
-                        if(mysqli_num_rows($result) > 0)
-                        {
-                            while($row = mysqli_fetch_assoc($result))
-                            {
-                        ?>
+                                    <th>
+                                        Description
+                                    </th>
 
-                            <tr>
+                                    <th width="120">
+                                        Status
+                                    </th>
 
-                                <td>
-                                    <?php echo $row['id']; ?>
-                                </td>
+                                    <th width="180">
+                                        Actions
+                                    </th>
 
-                                <td>
+                                </tr>
 
-                                    <span class="badge bg-primary">
+                            </thead>
 
-                                        <?php
-                                        echo htmlspecialchars(
-                                            $row['class_name']
-                                        );
-                                        ?>
+                            <tbody>
 
-                                    </span>
+                                <?php
+                                if (mysqli_num_rows($result) > 0) {
+                                    while ($row = mysqli_fetch_assoc($result)) {
+                                ?>
 
-                                </td>
+                                        <tr>
 
-                                <td>
+                                            <td>
+                                                <?php echo $row['id']; ?>
+                                            </td>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['subject_name']
-                                    );
-                                    ?>
+                                            <td>
 
-                                </td>
+                                                <span class="badge bg-primary">
 
-                                <td>
+                                                    <?php
+                                                    echo htmlspecialchars(
+                                                        $row['class_name']
+                                                    );
+                                                    ?>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['chapter_name']
-                                    );
-                                    ?>
+                                                </span>
 
-                                </td>
+                                            </td>
 
-                                <td>
+                                            <td>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $row['description']
-                                    );
-                                    ?>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['subject_name']
+                                                );
+                                                ?>
 
-                                </td>
+                                            </td>
 
-                                <td>
+                                            <td>
 
-                                    <?php
-                                    if($row['status'] == 'Active')
-                                    {
-                                    ?>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['chapter_name']
+                                                );
+                                                ?>
 
-                                        <span class="badge bg-success">
+                                            </td>
 
-                                            Active
+                                            <td>
 
-                                        </span>
+                                                <?php
+                                                echo htmlspecialchars(
+                                                    $row['description']
+                                                );
+                                                ?>
 
-                                    <?php
-                                    }
-                                    else
-                                    {
-                                    ?>
+                                            </td>
 
-                                        <span class="badge bg-danger">
+                                            <td>
 
-                                            Inactive
+                                                <?php
+                                                if ($row['status'] == 'Active') {
+                                                ?>
 
-                                        </span>
+                                                    <span class="badge bg-success">
 
-                                    <?php
-                                    }
-                                    ?>
+                                                        Active
 
-                                </td>
+                                                    </span>
 
-                                <td>
+                                                <?php
+                                                } else {
+                                                ?>
 
-                                    <!-- <a
+                                                    <span class="badge bg-danger">
+
+                                                        Inactive
+
+                                                    </span>
+
+                                                <?php
+                                                }
+                                                ?>
+
+                                            </td>
+
+                                            <td>
+
+                                                <!-- <a
                                         href="edit.php?id=<?php echo $row['id']; ?>"
                                         class="btn btn-warning btn-sm">
 
@@ -378,44 +370,44 @@ body{
 
                                     </a> -->
 
-                                    <a
-                                        href="delete.php?id=<?php echo $row['id']; ?>"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Are you sure you want to delete this chapter?');">
+                                                <a
+                                                    href="delete.php?id=<?php echo $row['id']; ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Are you sure you want to delete this chapter?');">
 
-                                        <i class="bi bi-trash"></i>
+                                                    <i class="bi bi-trash"></i>
 
-                                    </a>
+                                                </a>
 
-                                </td>
+                                            </td>
 
-                            </tr>
+                                        </tr>
 
-                        <?php
-                            }
-                        }
-                        else
-                        {
-                        ?>
+                                    <?php
+                                    }
+                                } else {
+                                    ?>
 
-                            <tr>
+                                    <tr>
 
-                                <td colspan="7"
-                                    class="text-center">
+                                        <td colspan="7"
+                                            class="text-center">
 
-                                    No Chapters Found
+                                            No Chapters Found
 
-                                </td>
+                                        </td>
 
-                            </tr>
+                                    </tr>
 
-                        <?php
-                        }
-                        ?>
+                                <?php
+                                }
+                                ?>
 
-                        </tbody>
+                            </tbody>
 
-                    </table>
+                        </table>
+
+                    </div>
 
                 </div>
 
@@ -425,37 +417,34 @@ body{
 
     </div>
 
-</div>
+    <script>
+        document
+            .getElementById('searchInput')
+            .addEventListener('keyup', function() {
 
-<script>
+                let filter =
+                    this.value.toLowerCase();
 
-document
-.getElementById('searchInput')
-.addEventListener('keyup', function(){
+                let rows =
+                    document.querySelectorAll(
+                        '#chapterTable tbody tr'
+                    );
 
-    let filter =
-        this.value.toLowerCase();
+                rows.forEach(function(row) {
 
-    let rows =
-        document.querySelectorAll(
-            '#chapterTable tbody tr'
-        );
+                    let text =
+                        row.innerText.toLowerCase();
 
-    rows.forEach(function(row){
+                    row.style.display =
+                        text.includes(filter) ?
+                        '' :
+                        'none';
 
-        let text =
-            row.innerText.toLowerCase();
+                });
 
-        row.style.display =
-            text.includes(filter)
-            ? ''
-            : 'none';
-
-    });
-
-});
-
-</script>
+            });
+    </script>
 
 </body>
+
 </html>

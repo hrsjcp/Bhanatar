@@ -42,8 +42,7 @@ $result = mysqli_query($conn, $sql);
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Manage Questions</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
 
     <style>
@@ -70,6 +69,10 @@ $result = mysqli_query($conn, $sql);
 
         .table th {
             background: #f8f9fa;
+        }
+
+        .table td {
+            vertical-align: middle;
         }
     </style>
 </head>

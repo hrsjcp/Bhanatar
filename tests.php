@@ -436,6 +436,8 @@ require_once 'common_files/auth_admin.php';
         }
     </script>
 
+    <?php include 'common_files/direct_access.php'; ?>
+
     <?php include 'common_files/footer.php'; ?>
 
 </body>

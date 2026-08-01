@@ -7,18 +7,14 @@ requireAdmin();
 $success_message = '';
 $error_message = '';
 
-if($_SERVER['REQUEST_METHOD'] == 'POST')
-{
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $class_name = trim($_POST['class_name']);
     $description = trim($_POST['description']);
     $status = trim($_POST['status']);
 
-    if(empty($class_name))
-    {
+    if (empty($class_name)) {
         $error_message = "Class Name is required.";
-    }
-    else
-    {
+    } else {
         // Check duplicate class
 
         $sql = "
@@ -40,13 +36,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
         mysqli_stmt_store_result($stmt);
 
-        if(mysqli_stmt_num_rows($stmt) > 0)
-        {
+        if (mysqli_stmt_num_rows($stmt) > 0) {
             $error_message =
                 "Class already exists.";
-        }
-        else
-        {
+        } else {
             $sql = "
             INSERT INTO classes
             (
@@ -73,15 +66,12 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
                 $status
             );
 
-            if(mysqli_stmt_execute($stmt))
-            {
+            if (mysqli_stmt_execute($stmt)) {
                 $success_message =
                     "Class added successfully.";
 
                 $_POST = [];
-            }
-            else
-            {
+            } else {
                 $error_message =
                     "Unable to add class.";
             }
@@ -92,211 +82,208 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Add Class</title>
+    <title>Add Class</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
+    <link href="../css/sidebar_design.css" rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="../css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .form-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.main-content{
-    margin-left:250px;
-}
-
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-
-.form-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-.required{
-    color:red;
-}
-
-</style>
+        .required {
+            color: red;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <!-- Top Bar -->
-    <?php
+        <!-- Top Bar -->
+        <?php
         $pageTitle = "Add New Class";
         include '../static/topbar.php';
-    ?>
+        ?>
 
-    <div class="container-fluid p-4">
+        <div class="container-fluid p-4">
 
-        <div class="row justify-content-center">
+            <div class="row justify-content-center">
 
-            <div class="col-lg-12 col-md-12">
+                <div class="col-lg-12 col-md-12">
 
-                <div class="card form-card">
+                    <div class="card form-card">
 
-                    <div class="card-header bg-white">
+                        <div class="card-header bg-white">
 
-                        <div class="d-flex justify-content-between">
+                            <div class="d-flex justify-content-between">
 
-                            <h5 class="mb-0">
-                                Class Information
-                            </h5>
+                                <h5 class="mb-0">
+                                    Class Information
+                                </h5>
 
-                            <a href="list.php"
-                               class="btn btn-secondary btn-sm">
+                                <a href="list.php"
+                                    class="btn btn-secondary btn-sm">
 
-                                <i class="bi bi-arrow-left"></i>
+                                    <i class="bi bi-arrow-left"></i>
 
-                                Back
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <?php if(!empty($success_message)) { ?>
-
-                            <div class="alert alert-success">
-
-                                <i class="bi bi-check-circle-fill"></i>
-
-                                <?php echo $success_message; ?>
-
-                            </div>
-
-                        <?php } ?>
-
-                        <?php if(!empty($error_message)) { ?>
-
-                            <div class="alert alert-danger">
-
-                                <i class="bi bi-exclamation-triangle-fill"></i>
-
-                                <?php echo $error_message; ?>
-
-                            </div>
-
-                        <?php } ?>
-
-                        <form method="POST">
-
-                            <!-- Class Name -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-
-                                    Class Name
-
-                                    <span class="required">*</span>
-
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="class_name"
-                                    class="form-control"
-                                    value="<?php echo $_POST['class_name'] ?? ''; ?>"
-                                    placeholder="Enter Class Name"
-                                    required>
-
-                            </div>
-
-                            <!-- Description -->
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-
-                                    Description
-
-                                </label>
-
-                                <textarea
-                                    name="description"
-                                    rows="4"
-                                    class="form-control"
-                                    placeholder="Enter Description"><?php echo $_POST['description'] ?? ''; ?></textarea>
-
-                            </div>
-
-                            <!-- Status -->
-
-                            <div class="mb-4">
-
-                                <label class="form-label">
-
-                                    Status
-
-                                </label>
-
-                                <select
-                                    name="status"
-                                    class="form-select">
-
-                                    <option value="Active">
-                                        Active
-                                    </option>
-
-                                    <option value="Inactive" selected>
-                                        Inactive
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- Buttons -->
-
-                            <div class="d-flex gap-2">
-
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary">
-
-                                    <i class="bi bi-plus-circle"></i>
-
-                                    Add Class
-
-                                </button>
-
-                                <a
-                                    href="list.php"
-                                    class="btn btn-outline-secondary">
-
-                                    Cancel
+                                    Back
 
                                 </a>
 
                             </div>
 
-                        </form>
+                        </div>
+
+                        <div class="card-body">
+
+                            <?php if (!empty($success_message)) { ?>
+
+                                <div class="alert alert-success">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    <?php echo $success_message; ?>
+
+                                </div>
+
+                            <?php } ?>
+
+                            <?php if (!empty($error_message)) { ?>
+
+                                <div class="alert alert-danger">
+
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                                    <?php echo $error_message; ?>
+
+                                </div>
+
+                            <?php } ?>
+
+                            <form method="POST">
+
+                                <!-- Class Name -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Class Name
+
+                                        <span class="required">*</span>
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="class_name"
+                                        class="form-control"
+                                        value="<?php echo $_POST['class_name'] ?? ''; ?>"
+                                        placeholder="Enter Class Name"
+                                        required>
+
+                                </div>
+
+                                <!-- Description -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Description
+
+                                    </label>
+
+                                    <textarea
+                                        name="description"
+                                        rows="4"
+                                        class="form-control"
+                                        placeholder="Enter Description"><?php echo $_POST['description'] ?? ''; ?></textarea>
+
+                                </div>
+
+                                <!-- Status -->
+
+                                <div class="mb-4">
+
+                                    <label class="form-label">
+
+                                        Status
+
+                                    </label>
+
+                                    <select
+                                        name="status"
+                                        class="form-select">
+
+                                        <option value="Active">
+                                            Active
+                                        </option>
+
+                                        <option value="Inactive" selected>
+                                            Inactive
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- Buttons -->
+
+                                <div class="d-flex gap-2">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary">
+
+                                        <i class="bi bi-plus-circle"></i>
+
+                                        Add Class
+
+                                    </button>
+
+                                    <a
+                                        href="list.php"
+                                        class="btn btn-outline-secondary">
+
+                                        Cancel
+
+                                    </a>
+
+                                </div>
+
+                            </form>
+
+                        </div>
 
                     </div>
 
@@ -308,7 +295,6 @@ body{
 
     </div>
 
-</div>
-
 </body>
+
 </html>

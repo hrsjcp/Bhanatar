@@ -1,4 +1,7 @@
 <!-- Navbar -->
+<?php
+    $currentPage = basename($_SERVER['PHP_SELF']);
+?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm fixed-top">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php">
@@ -23,39 +26,20 @@
                 ?>
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="index.php">Home</a>
+                    <a class="nav-link <?= ($currentPage == 'index.php') ? 'active' : '' ?>" href="index.php">Home</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="learning.php">Learning</a>
+                    <a class="nav-link <?= in_array($currentPage, ['learning.php', 'subjects.php', 'chapters.php', 'lesson.php']) ? 'active' : '' ?>" href="learning.php">Learning</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="tests.php">Tests</a>
+                    <a class="nav-link <?= ($currentPage == 'tests.php') ? 'active' : '' ?>" href="tests.php">Tests</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="contact.php">Contact</a>
+                    <a class="nav-link <?= ($currentPage == 'contact.php') ? 'active' : '' ?>" href="contact.php">Contact</a>
                 </li>
-
-                <?php
-                function isStudentConfig()
-                {
-                    return
-                        isset($_SESSION['is_logged_in'])
-                        &&
-                        $_SESSION['is_logged_in'] === true
-                        &&
-                        isset($_SESSION['user_type'])
-                        &&
-                        $_SESSION['user_type'] === 'student';
-                }
-                if (isAdmin() || isStudentConfig()) {
-                ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="profile.php">Profile</a>
-                    </li>
-                <?php } ?>
 
                 <?php if (isLoggedIn()) { ?>
 
@@ -77,7 +61,7 @@
                             aria-labelledby="profileDropdown">
                             <li class="dropdown-header">
                                 <div class="fw-bold">
-                                    <?= htmlspecialchars($_SESSION['student_name'] ?? 'Admininstrator') ?>
+                                    <?= htmlspecialchars($_SESSION['student_name'] ?? 'Administrator') ?>
                                 </div>
                                 <small class="text-muted">
                                     <?= htmlspecialchars($_SESSION['student_id'] ?? '') ?>
