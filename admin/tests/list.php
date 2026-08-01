@@ -88,14 +88,7 @@ $premium_tests_count = $row['total'];
         Manage Tests
     </title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-        rel="stylesheet">
-
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link
         href="../css/sidebar_design.css"
         rel="stylesheet">
@@ -126,6 +119,10 @@ $premium_tests_count = $row['total'];
             background: #f8f9fa;
         }
 
+        .table td {
+            vertical-align: middle;
+        }
+
         .action-btn {
             padding: 5px 10px;
         }
@@ -139,15 +136,11 @@ $premium_tests_count = $row['total'];
 
     <div class="main-content">
 
-        <!-- Topbar -->
-        <div class="topbar d-flex justify-content-between">
-            <h4 class="mb-0">
-                Manage Tests
-            </h4>
-            <div>
-                Welcome Admin
-            </div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+        $pageTitle = "Manage Tests";
+        include '../static/topbar.php';
+        ?>
 
         <div class="container-fluid p-4">
 

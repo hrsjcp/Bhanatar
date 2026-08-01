@@ -70,8 +70,7 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
 <head>
     <meta charset="utf-8">
     <title>Add Question</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
     <style>
         body {
@@ -99,10 +98,11 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
 <body>
     <?php include '../static/admin_sidebar.php'; ?>
     <div class="main-content">
-        <div class="topbar d-flex justify-content-between">
-            <h4>Add Question</h4>
-            <div>Welcome Admin</div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+            $pageTitle = "Add Question";
+            include '../static/topbar.php';
+        ?>
 
         <div class="container-fluid p-4">
             <?php if (isset($_SESSION['success'])) { ?><div class="alert alert-success"><?= $_SESSION['success'];

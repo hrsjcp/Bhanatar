@@ -22,8 +22,8 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Manage Queries</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
     <style>
         body {
@@ -50,16 +50,22 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
         .table th {
             background: #f8f9fa
         }
+
+        .table td {
+            vertical-align: middle;
+        }
     </style>
 </head>
 
 <body>
     <?php include '../static/admin_sidebar.php'; ?>
     <div class="main-content">
-        <div class="topbar d-flex justify-content-between">
-            <h4>Manage Queries</h4>
-            <div>Welcome Admin</div>
-        </div>
+        <!-- Top Bar -->
+        <?php
+        $pageTitle = "Manage Queries";
+        include '../static/topbar.php';
+        ?>
+
         <div class="container-fluid p-4">
             <div class="row mb-4">
                 <div class="col-md-3">

@@ -32,14 +32,11 @@ $totalQuestions = count($questions);
 $totalMarks = count($questions);
 $obtained = 0;
 $review = [];
-$answerSheet = [];
 
 foreach ($questions as $q) {
 
     $qid = $q['id'];
     $selected = $userAnswers[$qid] ?? '';
-
-    $answerSheet[$qid] = $selected;
 
     // Try common answer column names
     $correctAnswer = '';
@@ -66,30 +63,15 @@ foreach ($questions as $q) {
     }
 
     $review[] = [
-        'question_id' => $qid,
-        'question' => $q['question'],
+        'qid' => $qid,
         'selected' => $selected,
-        'correct' => $correctAnswer,
-        'is_correct' => $isCorrect
+        'correct' => $correctAnswer
     ];
 }
 
 $percentage = $totalMarks ? round(($obtained / $totalMarks) * 100, 2) : 0;
 
-$_SESSION['result_' . $test_id] = [
-    'test_id' => $test_id,
-    'correct' => $correct,
-    'wrong' => $wrong,
-    'not_answered' => $notAnswered,
-    'obtained_marks' => $obtained,
-    'total_marks' => $totalMarks,
-    'percentage' => $percentage,
-    'submitted_at' => date('Y-m-d H:i:s'),
-    'review' => $review
-];
-
 $student_id = $_SESSION['student_id'] ?? 'USR000000';
-
 $started_at = $_SESSION['test_started_at'];
 $submitted_at = date('Y-m-d H:i:s');
 $time_taken = time() - strtotime($started_at);
@@ -105,7 +87,7 @@ if (preg_match('/mobile/i', $userAgent)) {
     $device_type = 'Desktop';
 }
 
-$answerJson = json_encode($answerSheet);
+$answerJson = json_encode($review);;
 
 $stmt = $conn->prepare("
 INSERT INTO test_attempts

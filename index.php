@@ -9,11 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home | <?php echo SITE_NAME; ?></title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body{
@@ -46,16 +42,13 @@
             font-weight:700;
         }
     </style>
-
-    <!-- Footer CSS -->
-    <link rel="stylesheet" href="assets/css/footer.css">
 </head>
 <body>
 
 <?php include 'common_files/navbar.php'; ?>
 
 <!-- Hero Section -->
-<section class="hero-section text-center">
+<section class="hero-section text-center mt-5">
     <div class="container">
         <h1 class="display-4 fw-bold">
             Welcome to Learning Portal

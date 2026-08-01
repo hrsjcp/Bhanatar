@@ -13,8 +13,7 @@ $records_per_page = 32;
 
 $page = (int)($_GET['page'] ?? 1);
 
-if($page <= 0)
-{
+if ($page <= 0) {
     $page = 1;
 }
 
@@ -60,7 +59,7 @@ $total_records =
 $total_pages =
     ceil(
         $total_records /
-        $records_per_page
+            $records_per_page
     );
 
 /*
@@ -112,243 +111,230 @@ $result =
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Study Notes</title>
+    <title>Study Notes</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
 
-<style>
+        .page-title {
+            font-weight: 700;
+        }
 
-body{
-    background:#f8f9fa;
-}
+        .note-card {
+            border: none;
+            border-radius: 15px;
+            transition: .3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
 
-.page-title{
-    font-weight:700;
-}
+        .note-card:hover {
+            transform: translateY(-5px);
+        }
 
-.note-card{
-    border:none;
-    border-radius:15px;
-    transition:.3s;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-.note-card:hover{
-    transform:translateY(-5px);
-}
-
-.chapter-title{
-    font-size:18px;
-    font-weight:600;
-}
-
-</style>
-
-<!-- Footer CSS -->
-    <link rel="stylesheet" href="assets/css/footer.css">
+        .chapter-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include 'common_files/navbar.php'; ?>
+    <?php include 'common_files/navbar.php'; ?>
 
-<div class="container py-5">
+    <div class="container py-5 mt-5">
 
-    <div class="text-center mb-5">
+        <div class="text-center mb-5">
 
-        <h1 class="page-title">
+            <h1 class="page-title">
 
-            Study Notes
+                Study Notes
 
-        </h1>
+            </h1>
 
-        <p class="text-muted">
+            <p class="text-muted">
 
-            Browse notes and improve your learning.
+                Browse notes and improve your learning.
 
-        </p>
+            </p>
 
-    </div>
+        </div>
 
-    <div class="row g-4">
+        <div class="row g-4">
 
-        <?php
+            <?php
 
-        if(mysqli_num_rows($result) > 0)
-        {
-            while(
-                $row =
-                mysqli_fetch_assoc(
-                    $result
-                )
-            )
-            {
-        ?>
+            if (mysqli_num_rows($result) > 0) {
+                while (
+                    $row =
+                    mysqli_fetch_assoc(
+                        $result
+                    )
+                ) {
+            ?>
 
-        <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6">
 
-            <div class="card note-card h-100">
+                        <div class="card note-card h-100">
 
-                <div class="card-body">
+                            <div class="card-body">
 
-                    <div class="text-center mb-3">
+                                <div class="text-center mb-3">
 
-                        <i class="bi bi-journal-bookmark-fill
+                                    <i class="bi bi-journal-bookmark-fill
                                   text-primary"
-                           style="font-size:50px;">
-                        </i>
+                                        style="font-size:50px;">
+                                    </i>
+
+                                </div>
+
+                                <hr>
+
+                                <p class="mb-2">
+
+                                    <strong>
+                                        Class:
+                                    </strong>
+
+                                    <?php
+                                    echo htmlspecialchars(
+                                        $row['class_name']
+                                    );
+                                    ?>
+
+                                </p>
+
+                                <p class="mb-2">
+
+                                    <strong>
+                                        Subject:
+                                    </strong>
+
+                                    <?php
+                                    echo htmlspecialchars(
+                                        $row['subject_name']
+                                    );
+                                    ?>
+
+                                </p>
+
+                                <p class="mb-2">
+
+                                    <strong>
+                                        Chapter:
+                                    </strong>
+
+                                    <?php
+                                    echo htmlspecialchars(
+                                        $row['chapter_name']
+                                    );
+                                    ?>
+
+                                </p>
+
+                            </div>
+
+                            <div class="card-footer bg-white border-0">
+
+                                <a
+                                    href="uploads/notes/<?php echo $row['notes_file']; ?>"
+                                    target="_blank"
+                                    class="btn btn-primary w-100">
+
+                                    <i class="bi bi-eye"></i>
+
+                                    View Notes
+
+                                </a>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
-                    <hr>
+                <?php
+                }
+            } else {
+                ?>
 
-                    <p class="mb-2">
+                <div class="col-12">
 
-                        <strong>
-                            Class:
-                        </strong>
+                    <div class="alert alert-warning text-center">
 
-                        <?php
-                        echo htmlspecialchars(
-                            $row['class_name']
-                        );
-                        ?>
+                        No study notes available.
 
-                    </p>
-
-                    <p class="mb-2">
-
-                        <strong>
-                            Subject:
-                        </strong>
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['subject_name']
-                        );
-                        ?>
-
-                    </p>
-
-                    <p class="mb-2">
-
-                        <strong>
-                            Chapter:
-                        </strong>
-
-                        <?php
-                        echo htmlspecialchars(
-                            $row['chapter_name']
-                        );
-                        ?>
-
-                    </p>
+                    </div>
 
                 </div>
 
-                <div class="card-footer bg-white border-0">
-
-                    <a
-                        href="uploads/notes/<?php echo $row['notes_file']; ?>"
-                        target="_blank"
-                        class="btn btn-primary w-100">
-
-                        <i class="bi bi-eye"></i>
-
-                        View Notes
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <?php
+            <?php
             }
-        }
-        else
-        {
-        ?>
-
-        <div class="col-12">
-
-            <div class="alert alert-warning text-center">
-
-                No study notes available.
-
-            </div>
+            ?>
 
         </div>
 
-        <?php
-        }
-        ?>
+        <!-- Pagination -->
+
+        <?php if ($total_pages > 1) { ?>
+
+            <nav class="mt-5">
+
+                <ul class="pagination justify-content-center">
+
+                    <?php
+
+                    for (
+                        $i = 1;
+                        $i <= $total_pages;
+                        $i++
+                    ) {
+                    ?>
+
+                        <li
+                            class="page-item
+                <?php
+                        echo ($i == $page)
+                            ? 'active'
+                            : '';
+                ?>">
+
+                            <a
+                                class="page-link"
+                                href="?page=<?php echo $i; ?>">
+
+                                <?php echo $i; ?>
+
+                            </a>
+
+                        </li>
+
+                    <?php
+                    }
+                    ?>
+
+                </ul>
+
+            </nav>
+
+        <?php } ?>
 
     </div>
 
-    <!-- Pagination -->
+    <?php include 'common_files/direct_access.php' ?>
 
-    <?php if($total_pages > 1) { ?>
-
-    <nav class="mt-5">
-
-        <ul class="pagination justify-content-center">
-
-            <?php
-
-            for(
-                $i = 1;
-                $i <= $total_pages;
-                $i++
-            )
-            {
-            ?>
-
-            <li
-                class="page-item
-                <?php
-                echo ($i == $page)
-                    ? 'active'
-                    : '';
-                ?>">
-
-                <a
-                    class="page-link"
-                    href="?page=<?php echo $i; ?>">
-
-                    <?php echo $i; ?>
-
-                </a>
-
-            </li>
-
-            <?php
-            }
-            ?>
-
-        </ul>
-
-    </nav>
-
-    <?php } ?>
-
-</div>
-
-<?php include 'common_files/direct_access.php' ?>
-
-<?php include 'common_files/footer.php'; ?>
+    <?php include 'common_files/footer.php'; ?>
 
 </body>
+
 </html>

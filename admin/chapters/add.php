@@ -31,8 +31,7 @@ $classes_result = mysqli_query(
 |--------------------------------------------------------------------------
 */
 
-if($_SERVER['REQUEST_METHOD'] == 'POST')
-{
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $subject_id = (int)$_POST['subject_id'];
 
     $chapter_name = trim(
@@ -47,16 +46,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         $_POST['status']
     );
 
-    if(
+    if (
         empty($subject_id) ||
         empty($chapter_name)
-    )
-    {
+    ) {
         $error_message =
             "Please fill all required fields.";
-    }
-    else
-    {
+    } else {
         $sql = "
         INSERT INTO chapters
         (
@@ -85,16 +81,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
             $status
         );
 
-        if(mysqli_stmt_execute($stmt))
-        {
+        if (mysqli_stmt_execute($stmt)) {
             $_SESSION['success'] =
                 "Chapter added successfully.";
 
             header("Location:list.php");
             exit;
-        }
-        else
-        {
+        } else {
             $error_message =
                 "Unable to add chapter.";
         }
@@ -107,248 +100,236 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Add Chapter</title>
+    <title>Add Chapter</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
+    <link href="../css/sidebar_design.css"
+        rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="../css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
-
-.main-content{
-    margin-left:250px;
-}
-
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-
-.form-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-</style>
+        .form-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <div class="topbar d-flex justify-content-between">
+        <!-- Top Bar -->
+        <?php
+        $pageTitle = "Add Chapter";
+        include '../static/topbar.php';
+        ?>
 
-        <h4 class="mb-0">
-            Add Chapter
-        </h4>
+        <div class="container-fluid p-4">
 
-        <div>
-            Welcome Admin
-        </div>
+            <div class="card form-card">
 
-    </div>
+                <div class="card-header bg-white">
 
-    <div class="container-fluid p-4">
+                    <h5 class="mb-0">
+                        Chapter Information
+                    </h5>
 
-        <div class="card form-card">
+                </div>
 
-            <div class="card-header bg-white">
+                <div class="card-body">
 
-                <h5 class="mb-0">
-                    Chapter Information
-                </h5>
+                    <?php if (!empty($error_message)) { ?>
 
-            </div>
+                        <div class="alert alert-danger">
 
-            <div class="card-body">
+                            <?php echo $error_message; ?>
 
-                <?php if(!empty($error_message)) { ?>
+                        </div>
 
-                    <div class="alert alert-danger">
+                    <?php } ?>
 
-                        <?php echo $error_message; ?>
+                    <form method="POST">
 
-                    </div>
+                        <!-- Class -->
 
-                <?php } ?>
+                        <div class="row">
 
-                <form method="POST">
+                            <div class="col-md-6 mb-3">
 
-                    <!-- Class -->
+                                <label class="form-label">
 
-                    <div class="row">
+                                    Class
 
-                        <div class="col-md-6 mb-3">
+                                </label>
 
-                            <label class="form-label">
+                                <select
+                                    id="class_id"
+                                    class="form-select">
 
-                                Class
-
-                            </label>
-
-                            <select
-                                id="class_id"
-                                class="form-select">
-
-                                <option value="">
-                                    Select Class
-                                </option>
-
-                                <?php
-                                while(
-                                    $class =
-                                    mysqli_fetch_assoc(
-                                        $classes_result
-                                    )
-                                )
-                                {
-                                ?>
-
-                                    <option
-                                        value="<?php echo $class['id']; ?>">
-
-                                        <?php
-                                        echo htmlspecialchars(
-                                            $class['class_name']
-                                        );
-                                        ?>
-
+                                    <option value="">
+                                        Select Class
                                     </option>
 
-                                <?php
-                                }
-                                ?>
+                                    <?php
+                                    while (
+                                        $class =
+                                        mysqli_fetch_assoc(
+                                            $classes_result
+                                        )
+                                    ) {
+                                    ?>
 
-                            </select>
+                                        <option
+                                            value="<?php echo $class['id']; ?>">
+
+                                            <?php
+                                            echo htmlspecialchars(
+                                                $class['class_name']
+                                            );
+                                            ?>
+
+                                        </option>
+
+                                    <?php
+                                    }
+                                    ?>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Subject -->
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Subject
+
+                                </label>
+
+                                <select
+                                    name="subject_id"
+                                    id="subject_id"
+                                    class="form-select"
+                                    disabled
+                                    required>
+
+                                    <option value="">
+                                        Select Subject
+                                    </option>
+
+                                </select>
+
+                            </div>
 
                         </div>
 
-                        <!-- Subject -->
+                        <!-- Chapter Name -->
 
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3">
 
                             <label class="form-label">
 
-                                Subject
+                                Chapter Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="chapter_name"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Description
+
+                            </label>
+
+                            <textarea
+                                name="description"
+                                class="form-control"
+                                rows="3"></textarea>
+
+                        </div>
+
+                        <!-- Status -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Status
 
                             </label>
 
                             <select
-                                name="subject_id"
-                                id="subject_id"
-                                class="form-select"
-                                disabled
-                                required>
+                                name="status"
+                                class="form-select">
 
-                                <option value="">
-                                    Select Subject
+                                <option value="Active">
+                                    Active
+                                </option>
+
+                                <option value="Inactive" selected>
+                                    Inactive
                                 </option>
 
                             </select>
 
                         </div>
 
-                    </div>
+                        <button
+                            type="submit"
+                            class="btn btn-warning">
 
-                    <!-- Chapter Name -->
+                            <i class="bi bi-plus-circle"></i>
 
-                    <div class="mb-3">
+                            Add Chapter
 
-                        <label class="form-label">
+                        </button>
 
-                            Chapter Name
+                        <a
+                            href="list.php"
+                            class="btn btn-secondary">
 
-                        </label>
+                            Cancel
 
-                        <input
-                            type="text"
-                            name="chapter_name"
-                            class="form-control"
-                            required>
+                        </a>
 
-                    </div>
+                    </form>
 
-                    <!-- Description -->
-
-                    <div class="mb-3">
-
-                        <label class="form-label">
-
-                            Description
-
-                        </label>
-
-                        <textarea
-                            name="description"
-                            class="form-control"
-                            rows="3"></textarea>
-
-                    </div>
-
-                    <!-- Status -->
-
-                    <div class="mb-4">
-
-                        <label class="form-label">
-
-                            Status
-
-                        </label>
-
-                        <select
-                            name="status"
-                            class="form-select">
-
-                            <option value="Active">
-                                Active
-                            </option>
-
-                            <option value="Inactive" selected>
-                                Inactive
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="btn btn-warning">
-
-                        <i class="bi bi-plus-circle"></i>
-
-                        Add Chapter
-
-                    </button>
-
-                    <a
-                        href="list.php"
-                        class="btn btn-secondary">
-
-                        Cancel
-
-                    </a>
-
-                </form>
+                </div>
 
             </div>
 
@@ -356,52 +337,48 @@ body{
 
     </div>
 
-</div>
+    <script>
+        document
+            .getElementById('class_id')
+            .addEventListener('change', function() {
 
-<script>
+                let classId = this.value;
 
-document
-.getElementById('class_id')
-.addEventListener('change', function(){
+                let subjectDropdown =
+                    document.getElementById(
+                        'subject_id'
+                    );
 
-    let classId = this.value;
+                subjectDropdown.innerHTML =
+                    '<option>Loading...</option>';
 
-    let subjectDropdown =
-        document.getElementById(
-            'subject_id'
-        );
+                subjectDropdown.disabled = true;
 
-    subjectDropdown.innerHTML =
-        '<option>Loading...</option>';
+                if (classId === '') {
+                    subjectDropdown.innerHTML =
+                        '<option value="">Select Subject</option>';
 
-    subjectDropdown.disabled = true;
+                    return;
+                }
 
-    if(classId === '')
-    {
-        subjectDropdown.innerHTML =
-            '<option value="">Select Subject</option>';
+                fetch(
+                        '../ajax/get-subjects.php?class_id=' +
+                        classId
+                    )
+                    .then(response => response.text())
+                    .then(data => {
 
-        return;
-    }
+                        subjectDropdown.innerHTML =
+                            data;
 
-    fetch(
-        '../ajax/get-subjects.php?class_id=' +
-        classId
-    )
-    .then(response => response.text())
-    .then(data => {
+                        subjectDropdown.disabled =
+                            false;
 
-        subjectDropdown.innerHTML =
-            data;
+                    });
 
-        subjectDropdown.disabled =
-            false;
-
-    });
-
-});
-
-</script>
+            });
+    </script>
 
 </body>
+
 </html>

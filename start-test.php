@@ -115,7 +115,7 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
 
     <title><?= htmlspecialchars($test['test_name']) ?></title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php include 'common_files/third_party_urls.php'; ?>
 
     <style>
         body {

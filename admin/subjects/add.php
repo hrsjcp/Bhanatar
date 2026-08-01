@@ -32,8 +32,7 @@ $classes_result = mysqli_query(
 |--------------------------------------------------------------------------
 */
 
-if($_SERVER['REQUEST_METHOD'] == 'POST')
-{
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $class_id = (int)$_POST['class_id'];
 
     $subject_name = trim(
@@ -56,16 +55,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
         $_POST['status']
     );
 
-    if(
+    if (
         empty($class_id) ||
         empty($subject_name)
-    )
-    {
+    ) {
         $error_message =
             "Please fill all required fields.";
-    }
-    else
-    {
+    } else {
         $sql = "
         INSERT INTO subjects
         (
@@ -98,16 +94,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
             $status
         );
 
-        if(mysqli_stmt_execute($stmt))
-        {
+        if (mysqli_stmt_execute($stmt)) {
             $_SESSION['success'] =
                 "Subject added successfully.";
 
             header("Location:list.php");
             exit;
-        }
-        else
-        {
+        } else {
             $error_message =
                 "Unable to add subject.";
         }
@@ -120,302 +113,290 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>Add Subject</title>
+    <title>Add Subject</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <?php require_once '../../common_files/third_party_urls.php'; ?>
+    <link href="../css/sidebar_design.css"
+        rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
-      rel="stylesheet">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-<link href="../css/sidebar_design.css"
-      rel="stylesheet">
+        .main-content {
+            margin-left: 250px;
+        }
 
-<style>
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
 
-body{
-    background:#f4f6f9;
-}
-
-.main-content{
-    margin-left:250px;
-}
-
-.topbar{
-    background:#fff;
-    padding:15px 25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-
-.form-card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
-
-</style>
+        .form-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<?php include '../static/admin_sidebar.php'; ?>
+    <?php include '../static/admin_sidebar.php'; ?>
 
-<div class="main-content">
+    <div class="main-content">
 
-    <div class="topbar d-flex justify-content-between">
+        <!-- Top Bar -->
+        <?php
+        $pageTitle = "Add Subject";
+        include '../static/topbar.php';
+        ?>
 
-        <h4 class="mb-0">
-            Add Subject
-        </h4>
+        <div class="container-fluid p-4">
 
-        <div>
-            Welcome Admin
-        </div>
+            <div class="card form-card">
 
-    </div>
+                <div class="card-header bg-white">
 
-    <div class="container-fluid p-4">
+                    <h5 class="mb-0">
+                        Subject Information
+                    </h5>
 
-        <div class="card form-card">
+                </div>
 
-            <div class="card-header bg-white">
+                <div class="card-body">
 
-                <h5 class="mb-0">
-                    Subject Information
-                </h5>
+                    <?php if (!empty($error_message)) { ?>
 
-            </div>
-
-            <div class="card-body">
-
-                <?php if(!empty($error_message)) { ?>
-
-                    <div class="alert alert-danger">
-
-                        <?php
-                        echo $error_message;
-                        ?>
-
-                    </div>
-
-                <?php } ?>
-
-                <form method="POST">
-
-                    <!-- Class -->
-
-                    <div class="mb-3">
-
-                        <label class="form-label">
-
-                            Class
-
-                            <span class="text-danger">
-                                *
-                            </span>
-
-                        </label>
-
-                        <select
-                            name="class_id"
-                            class="form-select"
-                            required>
-
-                            <option value="">
-                                Select Class
-                            </option>
+                        <div class="alert alert-danger">
 
                             <?php
-                            while(
-                                $class =
-                                mysqli_fetch_assoc(
-                                    $classes_result
-                                )
-                            )
-                            {
+                            echo $error_message;
                             ?>
 
-                                <option
-                                    value="<?php echo $class['id']; ?>">
+                        </div>
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $class['class_name']
-                                    );
-                                    ?>
+                    <?php } ?>
 
+                    <form method="POST">
+
+                        <!-- Class -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Class
+
+                                <span class="text-danger">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <select
+                                name="class_id"
+                                class="form-select"
+                                required>
+
+                                <option value="">
+                                    Select Class
                                 </option>
 
-                            <?php
-                            }
-                            ?>
+                                <?php
+                                while (
+                                    $class =
+                                    mysqli_fetch_assoc(
+                                        $classes_result
+                                    )
+                                ) {
+                                ?>
 
-                        </select>
+                                    <option
+                                        value="<?php echo $class['id']; ?>">
 
-                    </div>
+                                        <?php
+                                        echo htmlspecialchars(
+                                            $class['class_name']
+                                        );
+                                        ?>
 
-                    <!-- Subject Name -->
+                                    </option>
 
-                    <div class="mb-3">
+                                <?php
+                                }
+                                ?>
 
-                        <label class="form-label">
+                            </select>
 
-                            Subject Name
+                        </div>
 
-                        </label>
+                        <!-- Subject Name -->
 
-                        <input
-                            type="text"
-                            name="subject_name"
-                            class="form-control"
-                            required>
+                        <div class="mb-3">
 
-                    </div>
+                            <label class="form-label">
 
-                    <!-- Description -->
+                                Subject Name
 
-                    <div class="mb-3">
+                            </label>
 
-                        <label class="form-label">
+                            <input
+                                type="text"
+                                name="subject_name"
+                                class="form-control"
+                                required>
 
-                            Description
+                        </div>
 
-                        </label>
+                        <!-- Description -->
 
-                        <textarea
-                            name="description"
-                            class="form-control"
-                            rows="3"></textarea>
+                        <div class="mb-3">
 
-                    </div>
+                            <label class="form-label">
 
-                    <!-- Icon -->
+                                Description
 
-                    <div class="mb-3">
+                            </label>
 
-                        <label class="form-label">
+                            <textarea
+                                name="description"
+                                class="form-control"
+                                rows="3"></textarea>
 
-                            Bootstrap Icon
+                        </div>
 
-                        </label>
+                        <!-- Icon -->
 
-                        <select
-                            name="icon"
-                            class="form-select">
+                        <div class="mb-3">
 
-                            <option value="bi-book">
-                                bi-book
-                            </option>
+                            <label class="form-label">
 
-                            <option value="bi-calculator">
-                                bi-calculator
-                            </option>
+                                Bootstrap Icon
 
-                            <option value="bi-flask">
-                                bi-flask
-                            </option>
+                            </label>
 
-                            <option value="bi-laptop">
-                                bi-laptop
-                            </option>
+                            <select
+                                name="icon"
+                                class="form-select">
 
-                            <option value="bi-globe">
-                                bi-globe
-                            </option>
+                                <option value="bi-book">
+                                    bi-book
+                                </option>
 
-                        </select>
+                                <option value="bi-calculator">
+                                    bi-calculator
+                                </option>
 
-                    </div>
+                                <option value="bi-flask">
+                                    bi-flask
+                                </option>
 
-                    <!-- Color -->
+                                <option value="bi-laptop">
+                                    bi-laptop
+                                </option>
 
-                    <div class="mb-3">
+                                <option value="bi-globe">
+                                    bi-globe
+                                </option>
 
-                        <label class="form-label">
+                            </select>
 
-                            Color
+                        </div>
 
-                        </label>
+                        <!-- Color -->
 
-                        <select
-                            name="color"
-                            class="form-select">
+                        <div class="mb-3">
 
-                            <option value="primary">
-                                Blue
-                            </option>
+                            <label class="form-label">
 
-                            <option value="success">
-                                Green
-                            </option>
+                                Color
 
-                            <option value="danger">
-                                Red
-                            </option>
+                            </label>
 
-                            <option value="warning">
-                                Yellow
-                            </option>
+                            <select
+                                name="color"
+                                class="form-select">
 
-                            <option value="dark">
-                                Black
-                            </option>
+                                <option value="primary">
+                                    Blue
+                                </option>
 
-                        </select>
+                                <option value="success">
+                                    Green
+                                </option>
 
-                    </div>
+                                <option value="danger">
+                                    Red
+                                </option>
 
-                    <!-- Status -->
+                                <option value="warning">
+                                    Yellow
+                                </option>
 
-                    <div class="mb-4">
+                                <option value="dark">
+                                    Black
+                                </option>
 
-                        <label class="form-label">
+                            </select>
 
-                            Status
+                        </div>
 
-                        </label>
+                        <!-- Status -->
 
-                        <select
-                            name="status"
-                            class="form-select">
+                        <div class="mb-4">
 
-                            <option value="Active">
-                                Active
-                            </option>
+                            <label class="form-label">
 
-                            <option value="Inactive" selected>
-                                Inactive
-                            </option>
+                                Status
 
-                        </select>
+                            </label>
 
-                    </div>
+                            <select
+                                name="status"
+                                class="form-select">
 
-                    <button
-                        type="submit"
-                        class="btn btn-success">
+                                <option value="Active">
+                                    Active
+                                </option>
 
-                        <i class="bi bi-plus-circle"></i>
+                                <option value="Inactive" selected>
+                                    Inactive
+                                </option>
 
-                        Add Subject
+                            </select>
 
-                    </button>
+                        </div>
 
-                    <a
-                        href="list.php"
-                        class="btn btn-secondary">
+                        <button
+                            type="submit"
+                            class="btn btn-success">
 
-                        Cancel
+                            <i class="bi bi-plus-circle"></i>
 
-                    </a>
+                            Add Subject
 
-                </form>
+                        </button>
+
+                        <a
+                            href="list.php"
+                            class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
 
             </div>
 
@@ -423,7 +404,6 @@ body{
 
     </div>
 
-</div>
-
 </body>
+
 </html>
