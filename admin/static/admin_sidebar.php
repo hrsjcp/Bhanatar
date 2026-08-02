@@ -1,13 +1,10 @@
 <!-- Sidebar -->
-
 <div class="sidebar">
-
     <div class="logo">
         🎓 Learning Admin
     </div>
 
     <ul>
-
         <li>
             <a href="<?php echo ADMIN_URL; ?>dashboard.php">
                 <i class="bi bi-speedometer2"></i>&nbsp;&nbsp;Dashboard
@@ -85,7 +82,5 @@
                 <i class="bi-box-arrow-right"></i>&nbsp;&nbsp;Logout
             </a>
         </li>
-
     </ul>
-
 </div>

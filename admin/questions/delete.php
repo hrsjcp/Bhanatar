@@ -1,65 +1,50 @@
 <?php
-
 require_once '../../config/constants.php';
 require_once '../../config/db.php';
 require_once '../../common_files/auth_admin.php';
-
 requireAdmin();
-
 /*
 |--------------------------------------------------------------------------
 | Validate Question ID
 |--------------------------------------------------------------------------
 */
-
 $id = (int)($_GET['id'] ?? 0);
-
 if ($id <= 0) {
     $_SESSION['error'] = "Invalid Question ID.";
     header("Location: list.php");
     exit;
 }
-
 /*
 |--------------------------------------------------------------------------
 | Check Question Exists
 |--------------------------------------------------------------------------
 */
-
 $stmt = mysqli_prepare(
     $conn,
     "SELECT id FROM questions WHERE id = ?"
 );
-
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
-
 $result = mysqli_stmt_get_result($stmt);
-
 if (mysqli_num_rows($result) == 0) {
     $_SESSION['error'] = "Question not found.";
     header("Location: list.php");
     exit;
 }
-
 /*
 |--------------------------------------------------------------------------
 | Delete Question
 |--------------------------------------------------------------------------
 */
-
 $stmt = mysqli_prepare(
     $conn,
     "DELETE FROM questions WHERE id = ?"
 );
-
 mysqli_stmt_bind_param($stmt, "i", $id);
-
 if (mysqli_stmt_execute($stmt)) {
     $_SESSION['success'] = "Question deleted successfully.";
 } else {
     $_SESSION['error'] = "Unable to delete question.";
 }
-
 header("Location: list.php");
 exit;

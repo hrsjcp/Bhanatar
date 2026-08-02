@@ -3,60 +3,44 @@ require_once '../../config/constants.php';
 require_once '../../config/db.php';
 require_once '../../common_files/auth_admin.php';
 requireAdmin();
-
 $success_message = '';
 $error_message   = '';
-
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $class_id =
         (int)($_POST['class_id'] ?? 0);
-
     $subject_id =
         (int)($_POST['subject_id'] ?? 0);
-
     $chapter_id =
         !empty($_POST['chapter_id'])
         ?
         (int)$_POST['chapter_id']
         :
         NULL;
-
     $test_name =
         trim($_POST['test_name']);
-
     $short_description =
         trim($_POST['short_description']);
-
     $instructions =
         trim($_POST['instructions']);
-
     $test_type =
         trim($_POST['test_type']);
-
     $total_questions =
         (int)$_POST['total_questions'];
-
     $total_marks =
         (int)$_POST['total_marks'];
-
     $passing_marks =
         (int)$_POST['passing_marks'];
-
     $duration_minutes =
         (int)$_POST['duration_minutes'];
-
     $is_premium =
         (int)$_POST['access_type'];
-
     $status =
         trim($_POST['status']);
-
     /*
     |--------------------------------------------------------------------------
     | Validation
     |--------------------------------------------------------------------------
     */
-
     if (
         empty($class_id)
         ||
@@ -101,13 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ?
         )
         ";
-
         $stmt =
             mysqli_prepare(
                 $conn,
                 $sql
             );
-
         mysqli_stmt_bind_param(
             $stmt,
             "iiissssiiiisi",
@@ -125,7 +107,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $status,
             $is_premium
         );
-
         if (
             mysqli_stmt_execute(
                 $stmt
@@ -133,7 +114,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         ) {
             $success_message =
                 "Test added successfully.";
-
             $_POST = [];
         } else {
             $error_message =
@@ -142,27 +122,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0">
-
     <title>
         Add Test
     </title>
-
     <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link
         href="../css/sidebar_design.css"
         rel="stylesheet">
-
     <style>
         body {
             background: #f4f6f9;
@@ -188,105 +162,63 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             color: red;
         }
     </style>
-
 </head>
 
 <body>
-
     <?php include '../static/admin_sidebar.php'; ?>
-
     <div class="main-content">
-
         <!-- Top Bar -->
         <?php
         $pageTitle = "Add New Test";
         include '../static/topbar.php';
         ?>
-
         <div class="container-fluid p-4">
-
             <div class="row justify-content-center">
-
                 <div class="col-lg-12">
-
                     <div class="card form-card">
-
                         <div class="card-header bg-white">
-
                             <div class="d-flex justify-content-between">
-
                                 <h5 class="mb-0">
                                     Test Information
                                 </h5>
-
                                 <a
                                     href="list.php"
                                     class="btn btn-secondary btn-sm">
-
                                     <i class="bi bi-arrow-left"></i>
-
                                     Back
-
                                 </a>
-
                             </div>
-
                         </div>
-
                         <div class="card-body">
-
                             <?php if (!empty($success_message)) { ?>
-
                                 <div class="alert alert-success">
-
                                     <i class="bi bi-check-circle-fill"></i>
-
                                     <?php echo $success_message; ?>
-
                                 </div>
-
                             <?php } ?>
-
                             <?php if (!empty($error_message)) { ?>
-
                                 <div class="alert alert-danger">
-
                                     <i class="bi bi-exclamation-triangle-fill"></i>
-
                                     <?php echo $error_message; ?>
-
                                 </div>
-
                             <?php } ?>
-
                             <form method="POST">
-
                                 <div class="row">
-
                                     <!-- Class -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Class
-
                                             <span class="required">*</span>
-
                                         </label>
-
                                         <select
                                             name="class_id"
                                             id="classSelect"
                                             class="form-select"
                                             required>
-
                                             <option value="">
                                                 Select Class
                                             </option>
-
                                             <?php
-
                                             $sql = "
                                         SELECT
                                             id,
@@ -294,13 +226,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         FROM classes
                                         ORDER BY class_name
                                         ";
-
                                             $result =
                                                 mysqli_query(
                                                     $conn,
                                                     $sql
                                                 );
-
                                             while (
                                                 $row =
                                                 mysqli_fetch_assoc(
@@ -308,91 +238,58 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                                 )
                                             ) {
                                             ?>
-
                                                 <option
                                                     value="<?php echo $row['id']; ?>">
-
                                                     <?php
                                                     echo htmlspecialchars(
                                                         $row['class_name']
                                                     );
                                                     ?>
-
                                                 </option>
-
                                             <?php
                                             }
                                             ?>
-
                                         </select>
-
                                     </div>
-
                                     <!-- Subject -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Subject
-
                                             <span class="required">*</span>
-
                                         </label>
-
                                         <select
                                             name="subject_id"
                                             id="subjectSelect"
                                             class="form-select"
                                             disabled
                                             required>
-
                                             <option value="">
                                                 Select Subject
                                             </option>
-
                                         </select>
-
                                     </div>
-
                                     <!-- Chapter -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Chapter
-
                                         </label>
-
                                         <select
                                             name="chapter_id"
                                             id="chapterSelect"
                                             class="form-select"
                                             disabled>
-
                                             <option value="">
                                                 Select Chapter
                                             </option>
-
                                         </select>
-
                                     </div>
-
                                 </div>
-
                                 <!-- Test Name -->
-
                                 <div class="mb-3">
-
                                     <label class="form-label">
-
                                         Test Name
-
                                         <span class="required">*</span>
-
                                     </label>
-
                                     <input
                                         type="text"
                                         name="test_name"
@@ -400,95 +297,60 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         value="<?php echo $_POST['test_name'] ?? ''; ?>"
                                         placeholder="Enter Test Name"
                                         required>
-
                                 </div>
-
                                 <!-- Short Description -->
-
                                 <div class="mb-3">
-
                                     <label class="form-label">
-
                                         Short Description
-
                                     </label>
-
                                     <textarea
                                         name="short_description"
                                         rows="3"
                                         class="form-control"
                                         placeholder="Enter Short Description"><?php echo $_POST['short_description'] ?? ''; ?></textarea>
-
                                 </div>
-
                                 <!-- Instructions -->
-
                                 <div class="mb-3">
-
                                     <label class="form-label">
-
                                         Instructions
-
                                     </label>
-
                                     <textarea
                                         name="instructions"
                                         rows="4"
                                         class="form-control"
                                         placeholder="Enter Instructions"><?php echo $_POST['instructions'] ?? ''; ?></textarea>
-
                                 </div>
-
                                 <div class="row">
-
                                     <!-- Test Type -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Test Type
-
                                         </label>
-
                                         <select
                                             name="test_type"
                                             class="form-select">
-
                                             <option value="Practice">
                                                 Practice
                                             </option>
-
                                             <option value="Mock Test">
                                                 Mock Test
                                             </option>
-
                                             <option value="Unit Test">
                                                 Unit Test
                                             </option>
-
                                             <option value="Chapter Test">
                                                 Chapter Test
                                             </option>
-
                                             <option value="Final Test">
                                                 Final Test
                                             </option>
-
                                         </select>
-
                                     </div>
-
                                     <!-- Total Questions -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Total Questions
-
                                         </label>
-
                                         <input
                                             type="number"
                                             min="1"
@@ -496,19 +358,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                             class="form-control"
                                             value="<?php echo $_POST['total_questions'] ?? '20'; ?>"
                                             required>
-
                                     </div>
-
                                     <!-- Total Marks -->
-
                                     <div class="col-md-4 mb-3">
-
                                         <label class="form-label">
-
                                             Total Marks
-
                                         </label>
-
                                         <input
                                             type="number"
                                             min="1"
@@ -516,23 +371,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                             class="form-control"
                                             value="<?php echo $_POST['total_marks'] ?? '20'; ?>"
                                             required>
-
                                     </div>
-
                                 </div>
-
                                 <div class="row">
-
                                     <!-- Passing Marks -->
-
                                     <div class="col-md-6 mb-3">
-
                                         <label class="form-label">
-
                                             Passing Marks
-
                                         </label>
-
                                         <input
                                             type="number"
                                             min="0"
@@ -540,19 +386,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                             class="form-control"
                                             value="<?php echo $_POST['passing_marks'] ?? '7'; ?>"
                                             required>
-
                                     </div>
-
                                     <!-- Duration -->
-
                                     <div class="col-md-6 mb-3">
-
                                         <label class="form-label">
-
                                             Duration (Minutes)
-
                                         </label>
-
                                         <input
                                             type="number"
                                             min="1"
@@ -560,14 +399,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                             class="form-control"
                                             value="<?php echo $_POST['duration_minutes'] ?? '30'; ?>"
                                             required>
-
                                     </div>
-
                                 </div>
-
                                 <div class="row">
-
-                                <!-- Access Type -->
+                                    <!-- Access Type -->
                                     <div class="col-md-6 mb-4">
                                         <label class="form-label">
                                             Access Type
@@ -580,13 +415,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                                 selected>
                                                 Free
                                             </option>
-
                                             <option value=1>
                                                 Premium
                                             </option>
                                         </select>
                                     </div>
-
                                     <!-- Status -->
                                     <div class="col-md-6 mb-4">
                                         <label class="form-label">
@@ -606,67 +439,45 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         </select>
                                     </div>
                                 </div>
-
                                 <!-- Buttons -->
-
                                 <div class="d-flex gap-2">
-
                                     <button
                                         type="submit"
                                         class="btn btn-primary">
-
                                         <i class="bi bi-plus-circle"></i>
-
                                         Add Test
-
                                     </button>
-
                                     <a
                                         href="list.php"
                                         class="btn btn-outline-secondary">
-
                                         Cancel
-
                                     </a>
-
                                 </div>
-
                             </form>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
     <script>
         const classSelect =
             document.getElementById(
                 "classSelect"
             );
-
         const subjectSelect =
             document.getElementById(
                 "subjectSelect"
             );
-
         const chapterSelect =
             document.getElementById(
                 "chapterSelect"
             );
-
         /*
         |--------------------------------------------------------------------------
         | Load Subjects
         |--------------------------------------------------------------------------
         */
-
         classSelect.addEventListener(
             "change",
             async function() {
@@ -677,56 +488,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             '../ajax/get-subjects.php?class_id=' +
                             classId
                         );
-
                     const text =
                         await response.text();
-
                     subjectSelect.disabled = false;
-
                     subjectSelect.innerHTML = text;
                 } catch (error) {
                     console.error(error);
                 }
             }
         );
-
         /*
         |--------------------------------------------------------------------------
         | Load Chapters
         |--------------------------------------------------------------------------
         */
-
         subjectSelect.addEventListener(
             "change",
             async function() {
                 let subjectId =
                     this.value;
-
                 chapterSelect.innerHTML =
                     '<option value="">Select Chapter</option>';
-
                 if (subjectId === "") {
                     chapterSelect.disabled =
                         true;
-
                     return;
                 }
-
                 const response =
                     await fetch(
                         '../ajax/get-chapters.php?subject_id=' +
                         subjectId
                     );
-
                 const chapters =
                     await response.text();
-
                 chapterSelect.disabled = false;
                 chapterSelect.innerHTML = chapters;
             }
         );
     </script>
-
 </body>
 
 </html>

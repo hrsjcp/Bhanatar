@@ -3,13 +3,11 @@ require_once '../../config/constants.php';
 require_once '../../config/db.php';
 require_once '../../common_files/auth_admin.php';
 requireAdmin();
-
 $sql = "SELECT q.*, s.student_id AS student_code, s.name
 FROM queries q
 INNER JOIN students s ON s.id=q.student_id
 ORDER BY q.id DESC";
 $result = mysqli_query($conn, $sql);
-
 $total = mysqli_num_rows($result);
 $new = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM queries WHERE status='New'"))['total'];
 $wip = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM queries WHERE status='Work In Progress'"))['total'];
@@ -22,7 +20,6 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Manage Queries</title>
-
     <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
     <style>
@@ -65,7 +62,6 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
         $pageTitle = "Manage Queries";
         include '../static/topbar.php';
         ?>
-
         <div class="container-fluid p-4">
             <div class="row mb-4">
                 <div class="col-md-3">
@@ -101,37 +97,24 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
                     </div>
                 </div>
             </div>
-
             <?php if (isset($_SESSION['success'])) { ?>
-
                 <div class="alert alert-success">
-
                     <i class="bi bi-check-circle-fill"></i>
-
                     <?php
                     echo $_SESSION['success'];
                     unset($_SESSION['success']);
                     ?>
-
                 </div>
-
             <?php } ?>
-
             <?php if (isset($_SESSION['error'])) { ?>
-
                 <div class="alert alert-danger">
-
                     <i class="bi bi-exclamation-triangle-fill"></i>
-
                     <?php
                     echo $_SESSION['error'];
                     unset($_SESSION['error']);
                     ?>
-
                 </div>
-
             <?php } ?>
-
             <div class="card page-card">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Query List</h5>
@@ -172,31 +155,22 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
                                             <td>
                                                 <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#m<?= $row['id'] ?>"><i class="bi bi-eye"></i></button>
                                                 <?php if ($row['status'] == 'Completed') { ?>
-
                                                     <a href="delete.php?id=<?= $row['id'] ?>"
                                                         class="btn btn-danger btn-sm"
                                                         title="Delete Query"
                                                         onclick="return confirm('Are you sure you want to delete this completed query?');">
-
                                                         <i class="bi bi-trash"></i>
-
                                                     </a>
-
                                                 <?php } else { ?>
-
                                                     <button
                                                         class="btn btn-danger btn-sm"
                                                         disabled
                                                         title="Only completed queries can be deleted">
-
                                                         <i class="bi bi-trash"></i>
-
                                                     </button>
-
                                                 <?php } ?>
                                             </td>
                                         </tr>
-
                                         <div class="modal fade" id="m<?= $row['id'] ?>" tabindex="-1">
                                             <div class="modal-dialog modal-lg">
                                                 <div class="modal-content">
@@ -250,7 +224,6 @@ $completed = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM 
                                                 </div>
                                             </div>
                                         </div>
-
                                     <?php }
                                 } else { ?>
                                     <tr>

@@ -3,35 +3,29 @@ require_once '../../config/constants.php';
 require_once '../../config/db.php';
 require_once '../../common_files/auth_admin.php';
 requireAdmin();
-
 $selected_class = "";
 $selected_subject = "";
 $selected_chapter = "";
 $selected_test = "";
-
 $question = $option1 = $option2 = $option3 = $option4 = "";
 $answer = "";
-
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $selected_class = (int)$_POST['class_id'];
     $selected_subject = (int)$_POST['subject_id'];
     $selected_chapter = (int)$_POST['chapter_id'];
     $selected_test = $_POST['test_id'] == "" ? NULL : (int)$_POST['test_id'];
-
     $question = trim($_POST['question']);
     $option1 = trim($_POST['option1']);
     $option2 = trim($_POST['option2']);
     $option3 = trim($_POST['option3']);
     $option4 = trim($_POST['option4']);
     $answer = (int)$_POST['answer'];
-
     if (
         $selected_class && $selected_subject && $selected_chapter &&
         $question != "" && $option1 != "" && $option2 != "" && $answer >= 1 && $answer <= 4
     ) {
         $stmt = mysqli_prepare($conn, "INSERT INTO questions(test_id,class_id,subject_id,chapter_id,question,option1,option2,option3,option4,answer,status)
         VALUES(?,?,?,?,?,?,?,?,?,?,'Active')");
-
         mysqli_stmt_bind_param(
             $stmt,
             "iiiisssssi",
@@ -46,10 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             $option4,
             $answer
         );
-
         if (mysqli_stmt_execute($stmt)) {
             $_SESSION['success'] = "Question added successfully.";
-
             // clear only question fields
             $question = $option1 = $option2 = $option3 = $option4 = "";
             $answer = "";
@@ -60,7 +52,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $_SESSION['error'] = "Please fill all required fields.";
     }
 }
-
 $classes = mysqli_query($conn, "SELECT id,class_name FROM classes WHERE status='Active' ORDER BY class_name");
 $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Active' ORDER BY test_name");
 ?>
@@ -100,23 +91,20 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
     <div class="main-content">
         <!-- Top Bar -->
         <?php
-            $pageTitle = "Add Question";
-            include '../static/topbar.php';
+        $pageTitle = "Add Question";
+        include '../static/topbar.php';
         ?>
-
         <div class="container-fluid p-4">
             <?php if (isset($_SESSION['success'])) { ?><div class="alert alert-success"><?= $_SESSION['success'];
                                                                                         unset($_SESSION['success']); ?></div><?php } ?>
             <?php if (isset($_SESSION['error'])) { ?><div class="alert alert-danger"><?= $_SESSION['error'];
-                                                                                    unset($_SESSION['error']); ?></div><?php } ?>
-
+                                                                                        unset($_SESSION['error']); ?></div><?php } ?>
             <div class="card">
                 <div class="card-header">
                     <h5 class="mb-0">Question Details</h5>
                 </div>
                 <div class="card-body">
                     <form method="post">
-
                         <div class="row mb-3">
                             <div class="col-md-3">
                                 <label class="form-label">Class *</label>
@@ -127,21 +115,18 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
                                     <?php } ?>
                                 </select>
                             </div>
-
                             <div class="col-md-3">
                                 <label class="form-label">Subject *</label>
                                 <select name="subject_id" id="subject_id" class="form-select" required>
                                     <option value="">Select Subject</option>
                                 </select>
                             </div>
-
                             <div class="col-md-3">
                                 <label class="form-label">Chapter *</label>
                                 <select name="chapter_id" id="chapter_id" class="form-select" required>
                                     <option value="">Select Chapter</option>
                                 </select>
                             </div>
-
                             <div class="col-md-3">
                                 <label class="form-label">Test (Optional)</label>
                                 <select name="test_id" class="form-select">
@@ -152,19 +137,16 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
                                 </select>
                             </div>
                         </div>
-
                         <div class="mb-3">
                             <label>Question *</label>
                             <textarea name="question" class="form-control" rows="4" required><?= htmlspecialchars($question) ?></textarea>
                         </div>
-
                         <div class="row">
                             <div class="col-md-6 mb-3"><label>Option 1 *</label><input class="form-control" name="option1" value="<?= htmlspecialchars($option1) ?>" required></div>
                             <div class="col-md-6 mb-3"><label>Option 2 *</label><input class="form-control" name="option2" value="<?= htmlspecialchars($option2) ?>" required></div>
                             <div class="col-md-6 mb-3"><label>Option 3</label><input class="form-control" name="option3" value="<?= htmlspecialchars($option3) ?>"></div>
                             <div class="col-md-6 mb-3"><label>Option 4</label><input class="form-control" name="option4" value="<?= htmlspecialchars($option4) ?>"></div>
                         </div>
-
                         <div class="mb-3">
                             <label class="form-label">Correct Answer *</label><br>
                             <?php for ($i = 1; $i <= 4; $i++) { ?>
@@ -174,16 +156,13 @@ $tests = mysqli_query($conn, "SELECT id,test_name FROM tests WHERE status='Activ
                                 </div>
                             <?php } ?>
                         </div>
-
                         <button class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Question</button>
                         <a href="list.php" class="btn btn-secondary">Back</a>
-
                     </form>
                 </div>
             </div>
         </div>
     </div>
-
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
         var selectedSubject = "<?= $selected_subject ?>";

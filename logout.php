@@ -1,18 +1,11 @@
 <?php
-
 session_start();
-
 $_SESSION = [];
-
-if(session_id() != "")
-{
+if (session_id() != "") {
     session_destroy();
 }
-
-if(ini_get("session.use_cookies"))
-{
+if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
-
     setcookie(
         session_name(),
         '',
@@ -23,9 +16,7 @@ if(ini_get("session.use_cookies"))
         $params["httponly"]
     );
 }
-
 header(
     "Location: index.php"
 );
-
 exit;

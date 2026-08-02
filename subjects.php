@@ -2,14 +2,11 @@
 require_once 'config/constants.php';
 require_once 'config/db.php';
 require_once 'common_files/auth_admin.php';
-
 $class_id = (int)($_GET['class_id'] ?? 0);
-
 if ($class_id <= 0) {
     header("Location: learning.php");
     exit;
 }
-
 $sql = "
     SELECT *
     FROM classes
@@ -17,25 +14,18 @@ $sql = "
     AND status = 'Active'
     LIMIT 1
     ";
-
 $stmt = mysqli_prepare($conn, $sql);
-
 mysqli_stmt_bind_param(
     $stmt,
     "i",
     $class_id
 );
-
 mysqli_stmt_execute($stmt);
-
 $class_result = mysqli_stmt_get_result($stmt);
-
 $class = mysqli_fetch_assoc($class_result);
-
 if (!$class) {
     die("Invalid Class");
 }
-
 $sql = "
     SELECT
         id,
@@ -48,17 +38,13 @@ $sql = "
     AND status = 'Active'
     ORDER BY subject_name ASC
     ";
-
 $stmt = mysqli_prepare($conn, $sql);
-
 mysqli_stmt_bind_param(
     $stmt,
     "i",
     $class_id
 );
-
 mysqli_stmt_execute($stmt);
-
 $subjects_result = mysqli_stmt_get_result($stmt);
 ?>
 <!DOCTYPE html>
@@ -68,9 +54,7 @@ $subjects_result = mysqli_stmt_get_result($stmt);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subjects | <?php echo SITE_NAME; ?></title>
-
     <?php include 'common_files/third_party_urls.php'; ?>
-
     <style>
         body {
             background: #f8f9fa;
@@ -110,131 +94,88 @@ $subjects_result = mysqli_stmt_get_result($stmt);
 </head>
 
 <body>
-
     <?php include 'common_files/navbar.php'; ?>
-
     <!-- Header -->
     <section class="page-header mt-5">
         <div class="container text-center">
-
             <h1 class="fw-bold">
                 <?php echo htmlspecialchars($class['class_name']); ?>
             </h1>
-
             <p class="lead mb-0">
                 Select a subject to start learning
             </p>
-
         </div>
     </section>
-
     <!-- Breadcrumb -->
     <div class="container mt-4">
-
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="index.php">Home</a>
                 </li>
-
                 <li class="breadcrumb-item">
                     <a href="learning.php">Learning</a>
                 </li>
-
                 <li class="breadcrumb-item active">
                     <?php echo htmlspecialchars($class['class_name']); ?>
                 </li>
             </ol>
         </nav>
-
     </div>
-
     <!-- Subjects -->
     <section class="py-5">
-
         <div class="container">
-
             <div class="text-center mb-5">
-
                 <h2 class="section-title">
                     Available Subjects
                 </h2>
-
                 <p class="text-muted">
                     Choose a subject and start your learning journey.
                 </p>
-
             </div>
-
             <div class="row g-4">
-
                 <?php
                 if (mysqli_num_rows($subjects_result) > 0) {
                     while ($subject = mysqli_fetch_assoc($subjects_result)) {
                 ?>
-
                         <div class="col-lg-3 col-md-4 col-sm-6">
-
                             <div class="card subject-card">
-
                                 <div class="card-body text-center p-4">
-
                                     <i class="bi <?php echo $subject['icon']; ?>
                                       text-<?php echo $subject['color']; ?>
                                       subject-icon">
                                     </i>
-
                                     <h5 class="mt-3">
                                         <?php echo $subject['subject_name']; ?>
                                     </h5>
-
                                     <p class="text-muted small">
                                         <?php echo $subject['description']; ?>
                                     </p>
-
                                     <a href="chapters.php?class_id=<?php echo $class['id']; ?>&subject_id=<?php echo $subject['id']; ?>"
                                         class="btn btn-outline-<?php echo $subject['color']; ?>">
-
                                         View Chapters
-
                                     </a>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     <?php
                     }
                 } else {
                     ?>
                     <div class="col-12">
-
                         <div class="alert alert-warning text-center">
-
                             <i class="bi bi-exclamation-triangle-fill me-2"></i>
-
                             No subjects available for this class.
-
                         </div>
-
                     </div>
-
                 <?php
                 }
                 ?>
-
             </div>
-
         </div>
-
     </section>
-
     <?php include 'common_files/direct_access.php'; ?>
-
     <?php include 'common_files/footer.php'; ?>
-
 </body>
 
 </html>
