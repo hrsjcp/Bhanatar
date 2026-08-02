@@ -394,20 +394,14 @@ $pageTitle = "My Profile";
                 <div class="text-end">
 
                     <button class="btn btn-primary disabled">
-
                         <i class="bi bi-pencil-square"></i>
-
                         Edit Profile
-
                     </button>
 
-                    <button class="btn btn-warning disabled">
-
+                    <a class="btn btn-warning" href="change-password.php">
                         <i class="bi bi-key-fill"></i>
-
                         Change Password
-
-                    </button>
+                    </a>
 
                 </div>
 
