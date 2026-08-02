@@ -2,21 +2,17 @@
 require_once 'config/constants.php';
 require_once 'config/db.php';
 require_once 'common_files/auth_admin.php';
-
 if (!isset($_SESSION['student_id'])) {
     header("Location: login.php");
     exit;
 }
-
 $stmt = $conn->prepare("SELECT student_id,name,email,mobile_number,standard,is_premium FROM students WHERE student_id=?");
 $stmt->bind_param("s", $_SESSION['student_id']);
 $stmt->execute();
 $student = $stmt->get_result()->fetch_assoc();
-
 $amount = 299;
 $message = "";
 $messageType = "";
-
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $student_id = $_SESSION['student_id'];
     $transaction_id = trim($_POST['transaction_id']);
@@ -73,10 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         }
     }
 }
-
 $paymentPending = false;
 $paymentDetails = null;
-
 $stmt = $conn->prepare("
 SELECT *
 FROM payment_details
@@ -84,11 +78,9 @@ WHERE student_id=?
 ORDER BY id DESC
 LIMIT 1
 ");
-
 $stmt->bind_param("s", $_SESSION['student_id']);
 $stmt->execute();
 $paymentDetails = $stmt->get_result()->fetch_assoc();
-
 if ($paymentDetails) {
     $paymentPending = true;
 }
@@ -120,7 +112,6 @@ if ($paymentDetails) {
 
 <body>
     <?php include 'common_files/navbar.php'; ?>
-
     <div class="container py-5 mt-5">
         <?php if (!$paymentPending) { ?>
             <div class="text-center mb-4">
@@ -128,7 +119,6 @@ if ($paymentDetails) {
                 <p class="text-muted">Complete the payment and submit the transaction details.</p>
             </div>
             <div class="row g-4">
-
                 <div class="col-lg-4">
                     <div class="card h-100">
                         <div class="card-header bg-primary text-white">
@@ -182,7 +172,6 @@ if ($paymentDetails) {
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4">
                     <div class="card h-100">
                         <div class="card-header bg-success text-white">
@@ -197,7 +186,6 @@ if ($paymentDetails) {
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4">
                     <div class="card h-100">
                         <div class="card-header bg-dark text-white">
@@ -243,10 +231,8 @@ if ($paymentDetails) {
                         </div>
                     </div>
                 </div>
-
             </div>
         <?php } else { ?>
-
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="card border-0 shadow-lg">
@@ -289,7 +275,6 @@ if ($paymentDetails) {
             </div>
         <?php } ?>
     </div>
-
     <?php include 'common_files/footer.php'; ?>
 </body>
 

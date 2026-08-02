@@ -3,19 +3,14 @@ require_once '../../config/constants.php';
 require_once '../../config/db.php';
 require_once '../../common_files/auth_admin.php';
 requireAdmin();
-
 $records_per_page = 200;
 $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $offset = ($page - 1) * $records_per_page;
-
 $total_row = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM questions"));
 $question_count = (int)$total_row['total'];
-
 $active_row = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) total FROM questions WHERE status='Active'"));
 $active_question_count = (int)$active_row['total'];
-
 $total_pages = max(1, ceil($question_count / $records_per_page));
-
 $sql = "
 SELECT
     q.id,
@@ -31,7 +26,6 @@ FROM questions q
 LEFT JOIN tests t ON t.id=q.test_id
 ORDER BY q.id DESC
 LIMIT $records_per_page OFFSET $offset";
-
 $result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
@@ -41,10 +35,8 @@ $result = mysqli_query($conn, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Manage Questions</title>
-
     <?php require_once '../../common_files/third_party_urls.php'; ?>
     <link href="../css/sidebar_design.css" rel="stylesheet">
-
     <style>
         body {
             background: #f4f6f9;
@@ -78,19 +70,14 @@ $result = mysqli_query($conn, $sql);
 </head>
 
 <body>
-
     <?php include '../static/admin_sidebar.php'; ?>
-
     <div class="main-content">
-
         <!-- Top Bar -->
         <?php
-            $pageTitle = "Manage Questions";
-            include '../static/topbar.php';
+        $pageTitle = "Manage Questions";
+        include '../static/topbar.php';
         ?>
-
         <div class="container-fluid p-4">
-
             <div class="row mb-4">
                 <div class="col-md-4">
                     <div class="card count-card">
@@ -100,7 +87,6 @@ $result = mysqli_query($conn, $sql);
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-4">
                     <div class="card count-card">
                         <div class="card-body">
@@ -109,7 +95,6 @@ $result = mysqli_query($conn, $sql);
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-4">
                     <div class="card count-card">
                         <div class="card-body">
@@ -119,24 +104,19 @@ $result = mysqli_query($conn, $sql);
                     </div>
                 </div>
             </div>
-
             <?php if (isset($_SESSION['success'])) { ?><div class="alert alert-success"><?= $_SESSION['success'];
                                                                                         unset($_SESSION['success']); ?></div><?php } ?>
             <?php if (isset($_SESSION['error'])) { ?><div class="alert alert-danger"><?= $_SESSION['error'];
-                                                                                    unset($_SESSION['error']); ?></div><?php } ?>
-
+                                                                                        unset($_SESSION['error']); ?></div><?php } ?>
             <div class="card page-card">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Question List</h5>
                     <a href="add.php" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Question</a>
                 </div>
-
                 <div class="card-body">
-
                     <div class="mb-3">
                         <input type="text" id="searchInput" class="form-control" placeholder="Search Question...">
                     </div>
-
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover" id="questionTable">
                             <thead>
@@ -150,7 +130,6 @@ $result = mysqli_query($conn, $sql);
                                 </tr>
                             </thead>
                             <tbody>
-
                                 <?php while ($row = mysqli_fetch_assoc($result)) { ?>
                                     <tr>
                                         <td><?= $row['id'] ?></td>
@@ -189,7 +168,6 @@ $result = mysqli_query($conn, $sql);
                                                 onclick="return confirm('Are you sure you want to delete this question?');">
                                                 <i class="bi bi-trash"></i>
                                             </a>
-
                                             <?php if ($row['status'] == 'Active') { ?>
                                                 <a href="change-status.php?id=<?= $row['id'] ?>&status=Inactive" class="btn btn-danger btn-sm"><i class="bi bi-x-lg"></i></a>
                                             <?php } else { ?>
@@ -198,17 +176,14 @@ $result = mysqli_query($conn, $sql);
                                         </td>
                                     </tr>
                                 <?php } ?>
-
                             </tbody>
                         </table>
                     </div>
-
                     <nav class="mt-4">
                         <ul class="pagination justify-content-center">
                             <?php if ($page > 1) { ?>
                                 <li class="page-item"><a class="page-link" href="?page=<?= $page - 1 ?>">Previous</a></li>
                             <?php } ?>
-
                             <?php
                             $start = max(1, $page - 3);
                             $end = min($total_pages, $page + 3);
@@ -218,18 +193,15 @@ $result = mysqli_query($conn, $sql);
                                     <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
                                 </li>
                             <?php } ?>
-
                             <?php if ($page < $total_pages) { ?>
                                 <li class="page-item"><a class="page-link" href="?page=<?= $page + 1 ?>">Next</a></li>
                             <?php } ?>
                         </ul>
                     </nav>
-
                 </div>
             </div>
         </div>
     </div>
-
     <script>
         document.getElementById("searchInput").addEventListener("keyup", function() {
             let f = this.value.toLowerCase();
@@ -238,7 +210,6 @@ $result = mysqli_query($conn, $sql);
             });
         });
     </script>
-
 </body>
 
 </html>

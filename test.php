@@ -3,19 +3,15 @@ require_once 'config/constants.php';
 require_once 'config/db.php';
 require_once 'common_files/auth_admin.php';
 require_once 'common_files/auth_student.php';
-
-if(!(isStudent() || isAdmin())) {
+if (!(isStudent() || isAdmin())) {
     header("Location: login.php");
     exit;
 }
-
 $test_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
 if ($test_id <= 0) {
     require 'page-not-found.php';
     exit;
 }
-
 $stmt = $conn->prepare("
 SELECT
 t.*,
@@ -31,18 +27,14 @@ WHERE t.id=? AND t.status='Active'
 $stmt->bind_param("i", $test_id);
 $stmt->execute();
 $result = $stmt->get_result();
-
 if ($result->num_rows == 0) {
     require 'page-not-found.php';
     exit;
 }
-
 $test = $result->fetch_assoc();
-
-if (($test['is_premium']===1) && !($_SESSION['subscription_type'] === 'premium-user')) {
+if (($test['is_premium'] === 1) && !($_SESSION['subscription_type'] === 'premium-user')) {
     header("Location: premium-subscription.php");
 }
-
 $instructions = trim($test['instructions']);
 if ($instructions == "") {
     $instructionList = [
@@ -66,9 +58,7 @@ if ($instructions == "") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($test['test_name']) ?></title>
-
     <?php include 'common_files/third_party_urls.php'; ?>
-
     <style>
         body {
             background: #f4f7fb
@@ -120,14 +110,12 @@ if ($instructions == "") {
 </head>
 
 <body>
-
     <div class="container py-5">
-
         <div class="hero mb-4">
             <div class="row align-items-center">
                 <div class="col-md-9">
                     <span class="badge bg-warning text-dark mb-3"><?= htmlspecialchars($test['test_type']) ?></span>
-                    <?php if($test['is_premium']===1) { ?>
+                    <?php if ($test['is_premium'] === 1) { ?>
                         <span class="badge bg-danger mb-3">Premium</span>
                     <?php } else { ?>
                         <span class="badge bg-warning text-dark mb-3">Free</span>
@@ -140,10 +128,8 @@ if ($instructions == "") {
                 </div>
             </div>
         </div>
-
         <div class="cardx">
             <h4 class="mb-4"><i class="bi bi-info-circle text-primary"></i> Test Information</h4>
-
             <div class="row g-3">
                 <?php
                 $items = [
@@ -167,24 +153,23 @@ if ($instructions == "") {
                 <?php } ?>
             </div>
         </div>
-
         <div class="cardx">
             <h4><i class="bi bi-card-text text-success"></i> Before You Start</h4>
             <p>Please read all the instructions carefully before beginning your examination.</p>
             <ul>
                 <!-- <?php foreach ($instructionList as $ins) {
-                    if (trim($ins) != "") { ?>
+                            if (trim($ins) != "") { ?>
                         <li><?= htmlspecialchars(trim($ins)) ?></li>
                 <?php }
-                } ?> -->
+                        } ?> -->
                 <li>Please read all questions carefully before answering.</li>
                 <li>Ensure you have a stable internet connection and complete the test within the allotted time.</li>
                 <li>You can navigate between questions and change your answers anytime before submitting the test.</li>
                 <li>Once submitted or when the time expires, your test will be automatically finalized and cannot be modified.</li>
-            </ul><hr>
+            </ul>
+            <hr>
             <p style="font-weight: bold; color: green; text-align: center;">We wish you all the best for your examination!</p>
         </div>
-
         <div class="cardx">
             <div class="form-check mb-4">
                 <input class="form-check-input" type="checkbox" id="agree">
@@ -192,14 +177,11 @@ if ($instructions == "") {
                     I have read and understood all the instructions.
                 </label>
             </div>
-
             <button class="btn btn-success w-100 start-btn" disabled id="startBtn">
                 <i class="bi bi-play-circle-fill"></i> Start Test
             </button>
         </div>
-
     </div>
-
     <div class="modal fade" id="confirmModal">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -218,19 +200,15 @@ if ($instructions == "") {
             </div>
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
         const agree = document.getElementById('agree');
         const btn = document.getElementById('startBtn');
         agree.addEventListener('change', () => btn.disabled = !agree.checked);
-
         btn.addEventListener('click', () => {
             new bootstrap.Modal(document.getElementById('confirmModal')).show();
         });
     </script>
-
 </body>
 
 </html>
