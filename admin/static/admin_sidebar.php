@@ -57,6 +57,12 @@
         </li>
 
         <li>
+            <a href="<?php echo ADMIN_URL; ?>subscription/payment-list.php">
+                <i class="bi bi-gem"></i></i>&nbsp;&nbsp;Subscription
+            </a>
+        </li>
+
+        <li>
             <a href="<?php echo ADMIN_URL; ?>bulk-insert.php">
                 <i class="bi bi-database-up"></i>&nbsp;&nbsp;Bulk Insert
             </a>
