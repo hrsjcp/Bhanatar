@@ -63,12 +63,7 @@ $active_subscriptions = $row['total'];
             box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
         }
 
-        .page-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
-        }
-
+        .page-card,
         .count-card {
             border: none;
             border-radius: 15px;
