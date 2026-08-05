@@ -2,21 +2,19 @@
 
 require_once __DIR__ . '/constants.php';
 
-$host = DB_HOST;
-$username = DB_USERNAME;
-$password = DB_PASSWORD;
-$database = DB_NAME;
-$port = DB_PORT;
+mysqli_report(MYSQLI_REPORT_OFF);
 
-$conn = mysqli_connect(
-    $host,
-    $username,
-    $password,
-    $database,
-    $port
+$conn = @mysqli_connect(
+    DB_HOST,
+    DB_USERNAME,
+    DB_PASSWORD,
+    DB_NAME,
+    DB_PORT
 );
 
-if(!$conn){
-    die("Database Connection Failed : " . mysqli_connect_error());
+if (!$conn) {
+
+    include __DIR__ . "/../common_files/database-error.php";
+    exit;
 }
 ?>
