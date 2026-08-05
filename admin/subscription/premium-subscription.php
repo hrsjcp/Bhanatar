@@ -59,6 +59,23 @@ $result = mysqli_query($conn, $sql);
         <?php $pageTitle = "Manage Premium Subscriptions";
         include '../static/topbar.php'; ?>
         <div class="container-fluid p-4">
+            <!-- Messages -->
+            <?php if (isset($_SESSION['success'])) { ?>
+                <div class="alert alert-success">
+                    <?php
+                    echo $_SESSION['success'];
+                    unset($_SESSION['success']);
+                    ?>
+                </div>
+            <?php } ?>
+            <?php if (isset($_SESSION['error'])) { ?>
+                <div class="alert alert-danger">
+                    <?php
+                    echo $_SESSION['error'];
+                    unset($_SESSION['error']);
+                    ?>
+                </div>
+            <?php } ?>
             <div class="row mb-4">
                 <div class="col-md-4">
                     <div class="card count-card">
@@ -139,11 +156,11 @@ $result = mysqli_query($conn, $sql);
                                             <?php } ?>
                                         </td>
                                         <td>
-                                            <a class="btn btn-danger btn-sm" href="delete.php?id=<?= $row['id'] ?>" onclick="return confirm('Delete subscription?')"><i class="bi bi-trash"></i></a>
+                                            <a class="btn btn-danger btn-sm" href="delete-subscription.php?id=<?= $row['id'] ?>" onclick="return confirm('Delete subscription?')"><i class="bi bi-trash"></i></a>
                                             <?php if ($row['status'] == 'Active') { ?>
-                                                <a class="btn btn-warning btn-sm" href="change-status.php?id=<?= $row['id'] ?>&status=Inactive"><i class="bi bi-x-lg"></i></a>
+                                                <a class="btn btn-warning btn-sm" href="change-subscription.php?id=<?= $row['id'] ?>&status=Inactive" onclick="return confirm('Are you sure you want to deactivate this subscription?')"><i class="bi bi-x-lg"></i></a>
                                             <?php } else { ?>
-                                                <a class="btn btn-success btn-sm" href="change-status.php?id=<?= $row['id'] ?>&status=Active"><i class="bi bi-check-lg"></i></a>
+                                                <a class="btn btn-success btn-sm" href="change-subscription.php?id=<?= $row['id'] ?>&status=Active" onclick="return confirm('Are you sure you want to activate this subscription?')"><i class="bi bi-check-lg"></i></a>
                                             <?php } ?>
                                         </td>
                                     </tr>

@@ -84,6 +84,15 @@
                                     Change Password
                                 </a>
                             </li>
+                            <?php if(isset($_SESSION['subscription_type']) && $_SESSION['subscription_type'] === 'premium-user') { ?>
+                                <li>
+                                    <a class="dropdown-item text-warning"
+                                        href="<?= SITE_URL ?>change-password.php">
+                                        <i class="bi bi-gem me-2"></i>
+                                        Premium Plan
+                                    </a>
+                                </li>
+                            <?php } ?>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>

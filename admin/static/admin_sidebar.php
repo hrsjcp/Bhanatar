@@ -13,7 +13,7 @@
 
         <li>
             <a href="<?php echo ADMIN_URL; ?>subscription/payment-list.php" style="padding:9px 20px;">
-                <i class="bi bi-gem"></i></i>&nbsp;&nbsp;Subscription
+                <i class="bi bi-gem"></i>&nbsp;&nbsp;Subscription
             </a>
         </li>
 
