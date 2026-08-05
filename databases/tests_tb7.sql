@@ -19,6 +19,7 @@ CREATE TABLE tests
     passing_marks INT NOT NULL DEFAULT 0,
     duration_minutes INT NOT NULL DEFAULT 30,
     status ENUM('Active', 'Inactive') DEFAULT 'Inactive',
+    is_premium TINYINT(1) NOT NULL DEFAULT 0,
     added_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     ON UPDATE CURRENT_TIMESTAMP,

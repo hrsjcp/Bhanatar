@@ -3,72 +3,60 @@ require_once '../config/constants.php';
 require_once '../config/db.php';
 require_once '../common_files/auth_admin.php';
 requireAdmin();
-
 /*
 |--------------------------------------------------------------------------
 | Dashboard Counts
 |--------------------------------------------------------------------------
 */
-
 $class_count = 0;
 $subject_count = 0;
 $chapter_count = 0;
 $student_count = 0;
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM classes WHERE status='Active'"
 );
 $class_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM subjects WHERE status='Active'"
 );
 $subject_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM chapters WHERE status='Active'"
 );
 $chapter_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM lessons WHERE status='Active'"
 );
 $lesson_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM tests WHERE status='Active'"
 );
 $test_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM questions WHERE status='Active'"
 );
 $question_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM students WHERE status='Active'"
 );
 $student_count = mysqli_fetch_assoc($result)['total'];
-
 $result = mysqli_query(
     $conn,
     "SELECT COUNT(*) total FROM queries WHERE status='New' OR status='Work In Progress'"
 );
 $query_count = mysqli_fetch_assoc($result)['total'];
-
 /*
 |--------------------------------------------------------------------------
 | Recent Students
 |--------------------------------------------------------------------------
 */
-
 $student_sql = "
 SELECT
     student_id,
@@ -80,7 +68,6 @@ FROM students
 ORDER BY id DESC
 LIMIT 10
 ";
-
 $student_result = mysqli_query(
     $conn,
     $student_sql
@@ -90,15 +77,11 @@ $student_result = mysqli_query(
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Admin Dashboard</title>
-
     <?php require_once '../common_files/third_party_urls.php'; ?>
     <link href="css/sidebar_design.css" rel="stylesheet">
-
     <style>
         body {
             background: #f4f6f9;
@@ -140,28 +123,19 @@ $student_result = mysqli_query(
             box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
         }
     </style>
-
 </head>
 
 <body>
-
     <?php include 'static/admin_sidebar.php'; ?>
-
     <!-- Main Content -->
-
     <div class="main-content">
-
         <!-- Top Bar -->
         <?php
         include 'static/topbar.php';
         ?>
-
         <div class="container-fluid p-4">
-
             <!-- Stats -->
-
             <div class="row g-4 mb-4">
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -172,7 +146,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -183,7 +156,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -194,7 +166,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -205,7 +176,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -216,7 +186,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -227,7 +196,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -238,7 +206,6 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="card dashboard-card">
                         <div class="card-body">
@@ -249,79 +216,59 @@ $student_result = mysqli_query(
                         </div>
                     </div>
                 </div>
-
             </div>
-
             <!-- Quick Actions -->
-
             <h4 class="mb-3">
                 Quick Actions
             </h4>
-
             <div class="row g-4 mb-5">
-
                 <div class="col-md-2">
                     <a href="classes/add.php"
                         class="btn btn-primary w-100 p-4 quick-action">
                         + Add Class
                     </a>
                 </div>
-
                 <div class="col-md-2">
                     <a href="subjects/add.php"
                         class="btn btn-success w-100 p-4 quick-action">
                         + Add Subject
                     </a>
                 </div>
-
                 <div class="col-md-2">
                     <a href="chapters/add.php"
                         class="btn btn-warning w-100 p-4 quick-action">
                         + Add Chapter
                     </a>
                 </div>
-
                 <div class="col-md-2">
                     <a href="lessons/add.php"
                         class="btn btn-secondary w-100 p-4 quick-action">
                         + Add Lesson
                     </a>
                 </div>
-
                 <div class="col-md-2">
                     <a href="tests/add.php"
                         class="btn btn-danger w-100 p-4 quick-action">
                         + Add Test
                     </a>
                 </div>
-
                 <div class="col-md-2">
                     <a href="questions/add.php"
                         class="btn btn-info w-100 p-4 quick-action">
                         + Add Question
                     </a>
                 </div>
-
             </div>
-
             <!-- Recent Students -->
-
             <div class="card table-card">
-
                 <div class="card-header bg-white">
-
                     <h5 class="mb-0">
                         Recent Student Registrations
                     </h5>
-
                 </div>
-
                 <div class="card-body">
-
                     <table class="table table-hover">
-
                         <thead>
-
                             <tr>
                                 <th>SID</th>
                                 <th>Name</th>
@@ -329,9 +276,7 @@ $student_result = mysqli_query(
                                 <th>Status</th>
                                 <th>Added Date</th>
                             </tr>
-
                         </thead>
-
                         <tbody>
                             <?php
                             if (mysqli_num_rows($student_result) > 0) {
@@ -343,15 +288,12 @@ $student_result = mysqli_query(
                                                 <?php echo htmlspecialchars($student['student_id']); ?>
                                             </span>
                                         </td>
-
                                         <td>
                                             <?php echo htmlspecialchars($student['name']); ?>
                                         </td>
-
                                         <td>
                                             <?php echo htmlspecialchars($student['standard']); ?>
                                         </td>
-
                                         <td>
                                             <?php if ($student['status'] == 'Active') { ?>
                                                 <span class="badge bg-success">Active</span>
@@ -359,7 +301,6 @@ $student_result = mysqli_query(
                                                 <span class="badge bg-danger">Inactive</span>
                                             <?php } ?>
                                         </td>
-
                                         <td>
                                             <?php echo date(
                                                 "d M Y",
@@ -385,7 +326,6 @@ $student_result = mysqli_query(
             </div>
         </div>
     </div>
-
 </body>
 
 </html>

@@ -8,6 +8,7 @@ CREATE TABLE students
     standard VARCHAR(20) NOT NULL,
     password VARCHAR(255) NOT NULL,
     reason_for_join TEXT,
+    is_premium TINYINT(1) NOT NULL DEFAULT 0,
     status ENUM('Active','Suspended') DEFAULT 'Active',
     added_date DATETIME NOT NULL
 );
