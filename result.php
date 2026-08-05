@@ -122,7 +122,7 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
             <div class="mb-3">
                 <label>Score</label>
                 <div class="progress" style="height:22px">
-                    <div class="progress-bar bg-success"
+                    <div class="progress-bar <?= $pass ? 'bg-success' : 'bg-danger' ?>" role="progressbar"
                         style="width:<?= $result['percentage'] ?>%">
                         <?= $result['percentage'] ?>%
                     </div>

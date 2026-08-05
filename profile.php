@@ -34,7 +34,7 @@ $stmt = $conn->prepare("
 SELECT COUNT(*) total
 FROM test_attempts
 WHERE student_id=?
-AND percentage>=35
+AND score >= (SELECT passing_marks FROM tests WHERE id=test_attempts.test_id)
 ");
 $stmt->bind_param("s", $student_id);
 $stmt->execute();
@@ -59,7 +59,8 @@ ta.total_questions,
 ta.percentage,
 ta.submitted_at,
 ta.id as attempt_id,
-ta.test_id
+ta.test_id,
+t.passing_marks
 FROM test_attempts ta
 LEFT JOIN tests t ON ta.test_id=t.id
 LEFT JOIN subjects s ON t.subject_id=s.id
@@ -363,7 +364,7 @@ $pageTitle = "My Profile";
                                                 </td>
                                                 <td>
                                                     <?php
-                                                    if ($test['percentage'] >= 35) {
+                                                    if ($test['score'] >= $test['passing_marks']) {
                                                         echo '<span class="badge bg-success">Passed</span>';
                                                     } else {
                                                         echo '<span class="badge bg-danger">Failed</span>';
