@@ -1,1 +1,2 @@
 ErrorDocument 404 /dashboard/LearnMe/page-not-found.php
+Options -Indexes
