@@ -215,12 +215,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <label class="form-label">Standard</label>
-                                                <select name="standard" class="form-select" required>
+                                                <!-- <select name="standard" class="form-select" required>
                                                     <option value="">Select Standard</option>
                                                     <?php for ($i = 1; $i <= 12; $i++) { ?>
                                                         <option value="Std <?php echo $i; ?>">Std <?php echo $i; ?></option>
                                                     <?php } ?>
-                                                </select>
+                                                </select> -->
+                                                <input type="text" name="standard" class="form-control" required>
                                             </div>
                                         </div>
                                         <div class="row">
