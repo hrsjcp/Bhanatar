@@ -236,9 +236,15 @@ $pageTitle = "My Profile";
                                 <td>
                                     <?php
                                     if ($student['status'] == "Active") {
-                                        echo '<span class="badge bg-success">Active</span>';
+                                        echo '<span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>';
                                     } else {
-                                        echo '<span class="badge bg-danger">Suspended</span>';
+                                        echo '<span class="badge bg-danger"><i class="bi bi-x-circle"></i> Suspended</span>';
+                                    }
+
+                                    if ($student['is_premium']===1) {
+                                        echo '<span class="badge bg-danger mx-2"><i class="bi bi-star-fill"></i> Premium</span>';
+                                    } else {
+                                        echo '<span class="badge bg-primary mx-2"><i class="bi bi-person-fill"></i> Normal</span>';
                                     }
                                     ?>
                                 </td>
@@ -247,11 +253,11 @@ $pageTitle = "My Profile";
                     </div>
                 </div>
                 <div class="text-end">
-                    <button class="btn btn-primary disabled">
+                    <!-- <button class="btn btn-primary disabled">
                         <i class="bi bi-pencil-square"></i>
                         Edit Profile
-                    </button>
-                    <a class="btn btn-warning" href="change-password.php">
+                    </button> -->
+                    <a class="btn btn-secondary btn-sm" href="change-password.php">
                         <i class="bi bi-key-fill"></i>
                         Change Password
                     </a>
