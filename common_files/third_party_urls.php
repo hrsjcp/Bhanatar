@@ -28,4 +28,11 @@
         transform:scale(1.08);
         background:#f8f9fa;
     }
+
+    footer {
+        background-color: #dbedff;
+        padding: 20px 0;
+        font-size: 14px;
+        color: #6c757d;
+    }
 </style>
