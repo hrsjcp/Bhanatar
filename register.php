@@ -1,6 +1,8 @@
 <?php
 require_once 'config/constants.php';
 require_once 'config/db.php';
+require_once 'common_files/send_welcome_email.php';
+
 session_start();
 $success = false;
 $generated_student_id = '';
@@ -58,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     mysqli_stmt_bind_param($stmt2, "si", $generated_student_id, $id);
                     mysqli_stmt_execute($stmt2);
                     $success = true;
+                    sendWelcomeEmail($email, $name, $generated_student_id, $password);
                 } else {
                     $_SESSION['error'] = "Registration failed. Please try again.";
                 }
