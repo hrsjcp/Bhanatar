@@ -67,6 +67,7 @@ JOIN classes c
     ON c.id = s.class_id
 WHERE
     l.status='Active'
+    AND l.notes_file != NULL
 LIMIT $offset,
       $records_per_page
 ";

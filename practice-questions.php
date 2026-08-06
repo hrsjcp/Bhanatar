@@ -52,15 +52,15 @@ $result = mysqli_query($conn, $sql);
         while ($row = mysqli_fetch_assoc($result)) {
             $opts = [1 => $row['option1'], 2 => $row['option2'], 3 => $row['option3'], 4 => $row['option4']];
             $letters = [1 => 'A', 2 => 'B', 3 => 'C', 4 => 'D']; ?>
-            <div class='card'>
+            <div class='card mb-2'>
                 <div class='card-body'>
-                    <h5>Question <?php echo $i; ?></h5>
-                    <p><strong><?php echo htmlspecialchars($row['question']); ?></strong></p>
-                    <div class='option'>A. <?php echo htmlspecialchars($row['option1']); ?></div>
-                    <div class='option'>B. <?php echo htmlspecialchars($row['option2']); ?></div>
-                    <div class='option'>C. <?php echo htmlspecialchars($row['option3']); ?></div>
-                    <div class='option'>D. <?php echo htmlspecialchars($row['option4']); ?></div>
-                    <button class='btn btn-sm btn-outline-success' onclick="toggleAnswer('a<?php echo $i; ?>')">Show Answer</button>
+                    <h5 style="display: inline-block;"><?php echo $i; ?>)</h5>&nbsp;&nbsp;<span><strong><?php echo htmlspecialchars($row['question']); ?></strong></span>
+                    
+                    <div>A. <?php echo htmlspecialchars($row['option1']); ?></div>
+                    <div>B. <?php echo htmlspecialchars($row['option2']); ?></div>
+                    <div>C. <?php echo htmlspecialchars($row['option3']); ?></div>
+                    <div>D. <?php echo htmlspecialchars($row['option4']); ?></div>
+                    <button class='btn btn-sm btn-outline-success mt-2' onclick="toggleAnswer('a<?php echo $i; ?>')">Show Answer</button>
                     <div class='answer' id='a<?php echo $i; ?>'><strong>Correct Answer: <?php echo $letters[$row['answer']] . '. ' . htmlspecialchars($opts[$row['answer']]); ?></strong></div>
                 </div>
             </div>
