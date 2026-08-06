@@ -148,7 +148,7 @@ $queryResult = $stmt->get_result();
                                 <i class="bi bi-envelope-fill me-3"></i>
                                 <div>
                                     <h6>Email</h6>
-                                    support@bhanatar.com
+                                    support.bhanatar@gmail.com
                                 </div>
                             </div>
                         </div>
