@@ -112,7 +112,7 @@ $result = mysqli_query($conn, $sql);
                             <div class="card class-card">
                                 <div class="card-body text-center p-4">
                                     <i class="bi bi-mortarboard-fill class-icon"></i>
-                                    <h4 class="mt-3">
+                                    <h4 class="mt-2">
                                         <?php echo htmlspecialchars($row['class_name']); ?>
                                     </h4>
                                     <p class="text-muted mb-2">
@@ -121,7 +121,7 @@ $result = mysqli_query($conn, $sql);
                                     <a
                                         href="subjects.php?class_id=<?php echo $row['id']; ?>"
                                         class="btn btn-primary mt-2">
-                                        Explore
+                                        Subjects
                                         <i class="bi bi-arrow-right ms-1"></i>
                                     </a>
                                 </div>

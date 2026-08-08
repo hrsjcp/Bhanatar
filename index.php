@@ -109,7 +109,7 @@ require_once 'common_files/auth_admin.php';
         </div>
     </section>
     <!-- About -->
-    <section class="bg-white py-5">
+    <section class="bg-white py-5 card m-2">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6">

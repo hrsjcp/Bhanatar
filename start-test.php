@@ -132,7 +132,7 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
             border: 1px solid #dee2e6;
             border-radius: 10px;
             padding: 9px;
-            margin: 0px 0px 11px 14px;
+            margin: 0px 0px 11px 0px;
             cursor: pointer;
             transition: all .2s ease;
         }
@@ -429,7 +429,8 @@ $_SESSION['test_started_at'] = date('Y-m-d H:i:s');
                                             type="radio"
                                             name="answers[<?= $question['id'] ?>]"
                                             id="q<?= $question['id'] . $key ?>"
-                                            value="<?= $key ?>">
+                                            value="<?= $key ?>"
+                                            style="display:none;">
                                         <label
                                             class="option-label"
                                             for="q<?= $question['id'] . $key ?>">

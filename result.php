@@ -147,7 +147,7 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
                 </tr>
             </table>
             <div class="d-flex gap-3 flex-wrap">
-                <a href="review-test.php?attempt_id=<?= $attempt_id ?>" class="btn btn-primary">
+                <a href="review-test.php?attempt_id=<?= $attempt_id ?>" class="btn btn-primary review-btn">
                     <i class="bi bi-eye"></i> Review Answers
                 </a>
                 <a href="tests.php" class="btn btn-success back-btn">
@@ -167,10 +167,13 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
         function downloadResult() {
             const downloadButton = document.querySelector(".no-print");
             const backButton = document.querySelector(".back-btn");
+            const reviewButton = document.querySelector(".review-btn");
             if (downloadButton)
                 downloadButton.classList.add("pdf-hide");
             if (backButton)
                 backButton.classList.add("pdf-hide");
+            if (reviewButton)
+                reviewButton.classList.add("pdf-hide");
             const element = document.getElementById("resultPDF");
             const opt = {
                 margin: 0.3,
@@ -199,6 +202,8 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
                         downloadButton.classList.remove("pdf-hide");
                     if (backButton)
                         backButton.classList.remove("pdf-hide");
+                    if (reviewButton)
+                        reviewButton.classList.remove("pdf-hide");
                 });
         }
     </script>

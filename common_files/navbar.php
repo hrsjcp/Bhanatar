@@ -7,8 +7,10 @@
         <a class="navbar-brand fw-bold" href="index.php">
             <i class="bi bi-mortarboard-fill"></i> <?php echo SITE_NAME; ?>
         </a>
-
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <?php if (isLoggedIn()) { ?>
+                <span><?php echo $_SESSION['student_name'] ?></span>
+            <?php } ?>
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -52,9 +54,7 @@
                             aria-expanded="false">
 
                             <div class="profile-avatar">
-                                <?php
-                                    echo '<i class="bi bi-person-fill"></i>';
-                                ?>
+                                <?php echo $_SESSION['student_name'][0]; ?>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0"
