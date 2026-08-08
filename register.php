@@ -2,8 +2,16 @@
 require_once 'config/constants.php';
 require_once 'config/db.php';
 require_once 'common_files/send_welcome_email.php';
-
 session_start();
+$sql = "
+SELECT
+    allow_registration
+FROM settings
+WHERE id = 1
+LIMIT 1
+";
+$result = mysqli_query($conn, $sql);
+$settings = mysqli_fetch_assoc($result);
 $success = false;
 $generated_student_id = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -197,69 +205,82 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         unset($_SESSION['error']);
                                     }
                                     ?>
-                                    <div class="alert alert-info">
-                                        Student ID will be generated automatically after registration.
-                                    </div>
-                                    <form method="POST">
-                                        <div class="row">
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Full Name</label>
-                                                <input type="text" name="name" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Mobile Number</label>
-                                                <input type="tel" name="mobile_number" class="form-control" maxlength="10" required>
-                                            </div>
+                                    <?php if ($settings['allow_registration'] == 'No') { ?>
+                                        <div class="alert alert-warning text-center p-4">
+                                            <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+                                            <h4 class="mt-3">
+                                                Registration is currently disabled.
+                                            </h4>
+                                            <p class="mb-0">
+                                                New user registration is not allowed at the moment.
+                                                Please try again later.
+                                            </p>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input type="email" name="email" class="form-control" required>
+                                    <?php } else { ?>
+                                        <div class="alert alert-info">
+                                            Student ID will be generated automatically after registration.
+                                        </div>
+                                        <form method="POST">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Full Name</label>
+                                                    <input type="text" name="name" class="form-control" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Mobile Number</label>
+                                                    <input type="tel" name="mobile_number" class="form-control" maxlength="10" required>
+                                                </div>
                                             </div>
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Standard</label>
-                                                <!-- <select name="standard" class="form-select" required>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Email</label>
+                                                    <input type="email" name="email" class="form-control" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Standard</label>
+                                                    <!-- <select name="standard" class="form-select" required>
                                                     <option value="">Select Standard</option>
                                                     <?php for ($i = 1; $i <= 12; $i++) { ?>
                                                         <option value="Std <?php echo $i; ?>">Std <?php echo $i; ?></option>
                                                     <?php } ?>
                                                 </select> -->
-                                                <input type="text" name="standard" class="form-control" required>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Password</label>
-                                                <div class="password-wrapper">
-                                                    <input type="password" id="password" name="password" class="form-control" minlength="6" required>
-                                                    <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('password',this)"></i>
+                                                    <input type="text" name="standard" class="form-control" required>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 mb-3">
-                                                <label class="form-label">Confirm Password</label>
-                                                <div class="password-wrapper">
-                                                    <input type="password" id="confirm_password" name="confirm_password" class="form-control" minlength="6" required>
-                                                    <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('confirm_password',this)"></i>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Password</label>
+                                                    <div class="password-wrapper">
+                                                        <input type="password" id="password" name="password" class="form-control" minlength="6" required>
+                                                        <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('password',this)"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Confirm Password</label>
+                                                    <div class="password-wrapper">
+                                                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" minlength="6" required>
+                                                        <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('confirm_password',this)"></i>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Reason For Joining</label>
-                                            <textarea name="reason_for_join" rows="4" class="form-control"></textarea>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary w-100 py-3">
-                                            <i class="bi bi-person-plus-fill"></i> Create Account
-                                        </button>
-                                        <div class="text-center mt-4">
-                                            Already have an account?
-                                            <a href="login.php">Login Here</a>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <a href="index.php" class="btn btn-outline-secondary">
-                                                <i class="bi bi-arrow-left"></i> Back To Home
-                                            </a>
-                                        </div>
-                                    </form>
+                                            <div class="mb-3">
+                                                <label class="form-label">Reason For Joining</label>
+                                                <textarea name="reason_for_join" rows="4" class="form-control"></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100 py-3">
+                                                <i class="bi bi-person-plus-fill"></i> Create Account
+                                            </button>
+                                            <div class="text-center mt-4">
+                                                Already have an account?
+                                                <a href="login.php">Login Here</a>
+                                            </div>
+                                            <div class="text-center mt-3">
+                                                <a href="index.php" class="btn btn-outline-secondary">
+                                                    <i class="bi bi-arrow-left"></i> Back To Home
+                                                </a>
+                                            </div>
+                                        </form>
+                                    <?php } ?>
                                 </div>
                             </div>
                         </div>

@@ -282,7 +282,7 @@ $premium_student_count = $row['total'];
                                     </a> -->
                                                 <a
                                                     href="delete.php?id=<?php echo $row['id']; ?>"
-                                                    class="btn btn-danger btn-sm"
+                                                    class="btn btn-danger btn-sm <?= $row['status'] === 'Active' ? 'disabled' : '' ?>"
                                                     onclick="return confirm('Delete this student?');">
                                                     <i class="bi bi-trash"></i>
                                                 </a>
