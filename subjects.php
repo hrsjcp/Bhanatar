@@ -145,7 +145,7 @@ $subjects_result = mysqli_stmt_get_result($stmt);
                                       text-<?php echo $subject['color']; ?>
                                       subject-icon">
                                     </i>
-                                    <h5 class="mt-3">
+                                    <h5 class="mt-2">
                                         <?php echo $subject['subject_name']; ?>
                                     </h5>
                                     <p class="text-muted small">

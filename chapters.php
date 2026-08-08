@@ -160,10 +160,10 @@ $chapters_result = mysqli_stmt_get_result($stmt);
                     <div class="col-lg-4 col-md-6">
                         <div class="card chapter-card h-100">
                             <div class="card-body text-center p-4">
-                                <div class="chapter-number">
+                                <!-- <div class="chapter-number">
                                     <?php echo $chapter['id']; ?>
-                                </div>
-                                <h5 class="mt-4">
+                                </div> -->
+                                <h5>
                                     <?php echo $chapter['chapter_name']; ?>
                                 </h5>
                                 <p class="text-muted">
@@ -198,40 +198,48 @@ $chapters_result = mysqli_stmt_get_result($stmt);
         <div class="container">
             <div class="row text-center">
                 <div class="col-md-3 mb-4">
-                    <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
-                    <h5 class="mt-3">
-                        Notes
-                    </h5>
-                    <p class="text-muted">
-                        Detailed chapter notes.
-                    </p>
+                    <a href="study-notes.php" class="text-decoration-none text-dark">
+                        <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                        <h5 class="mt-3">
+                            Notes
+                        </h5>
+                        <p class="text-muted">
+                            Detailed chapter notes.
+                        </p>
+                    </a>
                 </div>
                 <div class="col-md-3 mb-4">
-                    <i class="bi bi-play-circle fs-1 text-danger"></i>
-                    <h5 class="mt-3">
-                        Videos
-                    </h5>
-                    <p class="text-muted">
-                        Video lectures for concepts.
-                    </p>
+                    <a href="video-lessons.php" class="text-decoration-none text-dark">
+                        <i class="bi bi-play-circle fs-1 text-danger"></i>
+                        <h5 class="mt-3">
+                            Videos
+                        </h5>
+                        <p class="text-muted">
+                            Video lectures for concepts.
+                        </p>
+                    </a>
                 </div>
-                <div class="col-md-3 mb-4">
-                    <i class="bi bi-question-circle fs-1 text-success"></i>
-                    <h5 class="mt-3">
-                        MCQs
-                    </h5>
-                    <p class="text-muted">
-                        Practice questions.
-                    </p>
+                <div class="col-md-3 mb-4" class="text-decoration-none text-dark">
+                    <a href="practice-questions.php" class="text-decoration-none text-dark">
+                        <i class="bi bi-question-circle fs-1 text-success"></i>
+                        <h5 class="mt-3">
+                            MCQs
+                        </h5>
+                        <p class="text-muted">
+                            Practice questions.
+                        </p>
+                    </a>
                 </div>
-                <div class="col-md-3 mb-4">
-                    <i class="bi bi-award fs-1 text-warning"></i>
-                    <h5 class="mt-3">
-                        Tests
-                    </h5>
-                    <p class="text-muted">
-                        Subject-wise assessments.
-                    </p>
+                <div class="col-md-3 mb-4" class="text-decoration-none text-dark">
+                    <a href="tests.php" class="text-decoration-none text-dark">
+                        <i class="bi bi-award fs-1 text-warning"></i>
+                        <h5 class="mt-3">
+                            Tests
+                        </h5>
+                        <p class="text-muted">
+                            Give assessments.
+                        </p>
+                    </a>
                 </div>
             </div>
         </div>

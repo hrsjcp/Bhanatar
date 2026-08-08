@@ -1,5 +1,5 @@
 <!-- Features -->
-<section class="bg-white py-4" style="padding: 15px 0px 15px 0px;">
+<section class="bg-white py-4 card m-2" style="padding: 15px 0px 15px 0px;">
 
     <div class="container">
 
