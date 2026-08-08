@@ -1,6 +1,7 @@
 <?php
 require_once 'config/constants.php';
 require_once 'config/db.php';
+require_once 'common_files/test_maintenance.php';
 session_start();
 /*
  Compatible with the new start-test.php

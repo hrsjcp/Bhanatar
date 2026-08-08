@@ -256,6 +256,23 @@ $active_lesson_count = $row['total'];
                                                     onclick="return confirm('Are you sure you want to delete this lesson?');">
                                                     <i class="bi bi-trash"></i>
                                                 </a>
+                                                <?php if ($row['status'] == 'Active') { ?>
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Inactive"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Deactivate Class"
+                                                        onclick="return confirm('Are you sure you want to deactivate this class?');">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </a>
+                                                <?php } else { ?>
+                                                    <a
+                                                        href="change-status.php?id=<?php echo $row['id']; ?>&status=Active"
+                                                        class="btn btn-success btn-sm"
+                                                        title="Activate Class"
+                                                        onclick="return confirm('Are you sure you want to activate this class?');">
+                                                        <i class="bi bi-check-lg"></i>
+                                                    </a>
+                                                <?php } ?>
                                             </td>
                                         </tr>
                                     <?php
