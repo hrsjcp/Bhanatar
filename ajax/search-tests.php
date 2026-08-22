@@ -209,11 +209,11 @@ while (
     )
 ) {
 ?>
-    <div class="col-md-3">
+    <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100 shadow-sm">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-4 text-center mb-2">
+                    <!-- <div class="col-4 text-center mb-2">
                         <i
                             class="bi bi-pencil-square"
                             style="
@@ -221,7 +221,7 @@ while (
                         color:<?php echo $test['is_premium'] === 1 ? '#e9e914' : '#0d6efd'; ?>;
                     ">
                         </i>
-                    </div>
+                    </div> -->
                     <div class="col-8" style="display:flex; justify-content:center; flex-direction: column;">
                         <h6>
                             <?php
@@ -246,11 +246,12 @@ while (
                 <hr style="margin-top: 0px;">
                 <div class="small">
                     <div class="row">
-                        <p class="col-6">
-                            <strong>Type:</strong>
+                        <p style="margin-bottom: 7px;">
+                            <strong>Category:</strong>
                             <?php echo $test['test_type']; ?>
                         </p>
-                        <p class="col-6 text-center">
+                        <p style="margin-bottom: 7px;">
+                            <strong>Type:</strong>
                             <strong>
                                 <?php if ($test['is_premium'] === 1) { ?>
                                     <span class="badge bg-warning">Premium</span>
@@ -259,27 +260,23 @@ while (
                                 <?php } ?>
                             </strong>
                         </p>
-                    </div>
-                    <div class="row">
-                        <p class="col-6">
+                        <p style="margin-bottom: 7px;">
                             <strong>Que:</strong>
                             <?php echo $test['total_questions']; ?>
                         </p>
-                        <p class="col-6">
+                        <p style="margin-bottom: 7px;">
                             <strong>Time:</strong>
                             <?php echo $test['duration_minutes']; ?>
                             Min
                         </p>
-                    </div>
-                    <div class="row">
-                        <p class="col-6">
+                        <!-- <p style="margin-bottom: 7px;">
                             <strong>Marks:</strong>
                             <?php echo $test['total_marks']; ?>
-                        </p>
-                        <p class="col-6">
+                        </p> -->
+                        <!-- <p style="margin-bottom: 7px;">
                             <strong>Passing:</strong>
                             <?php echo $test['passing_marks']; ?>
-                        </p>
+                        </p> -->
                     </div>
                 </div>
                 <hr>
@@ -288,20 +285,19 @@ while (
                         <?php if (($test['is_premium'] === 1) && !($_SESSION['subscription_type'] === 'premium-user')) { ?>
                             <a
                                 href="premium-subscription.php"
-                                class="btn btn-warning">
+                                class="btn btn-warning btn-sm">
                                 Premium Subscription
                             </a>
                         <?php } else { ?>
                             <a
                                 href="test.php?id=<?php echo $test['id']; ?>"
-                                class="btn btn-primary">
+                                class="btn btn-primary btn-sm">
                                 Give Test
                             </a>
                         <?php }
                     } else { ?>
                         <a
-                            href="login.php"
-                            class="btn btn-outline-primary">
+                            href="login.php" style="text-decoration: none;">
                             Login to give test
                         </a>
                     <?php } ?>

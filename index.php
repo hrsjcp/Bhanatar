@@ -54,8 +54,11 @@ require_once 'common_files/auth_admin.php';
             <p class="lead mt-3">
                 Learn Subjects, Practice Tests and Improve Your Knowledge.
             </p>
-            <a href="learning.php" class="btn btn-light btn-lg mt-3">
+            <a href="learning.php" class="btn btn-light mt-3">
                 Start Learning
+            </a>
+            <a href="tests.php" class="btn btn-light mt-3">
+                Give Tests
             </a>
         </div>
     </section>

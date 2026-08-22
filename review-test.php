@@ -143,7 +143,8 @@ $result = [
         }
         ?>
         <div class="text-center mt-4">
-            <a href="tests.php" class="btn btn-success btn-lg">Back to Tests</a>
+            <a href="tests.php" class="btn btn-secondary">Back to Tests</a>
+            <a href="index.php" class="btn btn-secondary">Home</a>
         </div>
     </div>
 </body>
