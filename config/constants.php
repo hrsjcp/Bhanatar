@@ -30,6 +30,6 @@
 
 
 
-    define('SITE_EMAIL', 'admin@learnme.com');
+    define('SITE_EMAIL', 'support.bhanatar@gmail.com');
 
 ?>

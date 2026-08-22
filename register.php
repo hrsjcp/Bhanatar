@@ -1,7 +1,7 @@
 <?php
 require_once 'config/constants.php';
 require_once 'config/db.php';
-require_once 'common_files/send_welcome_email.php';
+require_once 'email_files/send_welcome_email.php';
 session_start();
 $sql = "
 SELECT
