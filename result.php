@@ -151,7 +151,7 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
                     <i class="bi bi-eye"></i> Review Answers
                 </a>
                 <a href="tests.php" class="btn btn-success back-btn">
-                    <i class="bi bi-house"></i> Back to Tests
+                    <i class="bi bi-pencil-square"></i> Back to Tests
                 </a>
                 <button
                     class="btn btn-danger no-print"
@@ -159,6 +159,9 @@ $pass = $result['score'] >= ($result['passing_marks'] ?? 0);
                     <i class="bi bi-file-earmark-pdf"></i>
                     Download Result
                 </button>
+                <a href="index.php" class="btn btn-secondary">
+                    <i class="bi bi-house"></i> Home
+                </a>
             </div>
         </div>
     </div>

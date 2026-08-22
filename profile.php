@@ -296,7 +296,7 @@ $pageTitle = "My Profile";
                             <?= $average ?>%
                         </h2>
                         <p class="mb-0">
-                            Average Percentage
+                            Average Correct
                         </p>
                     </div>
                 </div>
@@ -337,7 +337,7 @@ $pageTitle = "My Profile";
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>#</th>
+                                        <th>No</th>
                                         <th>Test</th>
                                         <th>Subject</th>
                                         <th>Score</th>
@@ -418,7 +418,7 @@ $pageTitle = "My Profile";
                             <table class="table table-hover mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>#</th>
+                                        <th>No</th>
                                         <th>Title</th>
                                         <th>Category</th>
                                         <th>Status</th>
