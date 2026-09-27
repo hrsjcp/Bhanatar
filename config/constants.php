@@ -32,4 +32,8 @@
 
     define('SITE_EMAIL', 'support.bhanatar@gmail.com');
 
+    // Razorpay API credentials
+    define('RAZORPAY_KEY_ID', 'rzp_test_TdWEiSVCn5rMY7');
+    define('RAZORPAY_KEY_SECRET', '3fk5BD72v5FFGPa5Vls09c2f');
+
 ?>
